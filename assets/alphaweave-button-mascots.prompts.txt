@@ -1,0 +1,9 @@
+Generated with the built-in image_gen tool on 2026-09-30.
+Reference: alphaweave-assistant-thumbs-up.png
+Use case: stylized-concept; compact transparent button portraits.
+
+AI Assistant — alphaweave-button-assistant.png
+Create one compact transparent PNG button icon of this exact AlphaWeave marshmallow mascot, head and shoulders, retaining its white rounded body, friendly black face, deep evergreen cap and shirt (#075644), and existing AW cap mark. Change the thumbs-up pose into a welcoming AI assistant: one small hand raised in a gentle open-palm wave beside its face, a subtle single-ear support headset with small microphone. Friendly helpful smile. Recognizable silhouette readable at only 30 pixels tall, large face and simple shapes. Square canvas, tightly composed with small transparent margin, entire cap and hand within frame. True transparent background, no setting, no words, no frame, no additional logo. Save the generated image for use as a website asset.
+
+Discuss — alphaweave-button-discuss.png
+Create one transparent PNG compact button icon of this exact AlphaWeave marshmallow mascot retaining its white rounded head and body, black friendly face, deep evergreen cap and shirt (#075644), and existing AW cap mark. New conversational listening pose for a Discuss button: head gently tilted, friendly attentive smile with open oval eyes, one small open hand cupped beside cheek as if listening, other hand gesturing toward a small simple sage-green speech bubble beside the shoulder, bubble has three dark-green dots. Head-and-shoulders portrait, face big, cap and hand fully visible. Tight square composition, tiny transparent margin. Recognizable at 30px height, uncomplicated silhouette. True transparent background no setting, no text, no card, no additional logo. Match reference 3D soft mascot style.

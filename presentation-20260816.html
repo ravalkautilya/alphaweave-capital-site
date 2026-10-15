@@ -115,7 +115,7 @@
     .subsections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px;}
     .subcard{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 12px 10px;box-shadow:0 6px 16px rgba(15,23,42,.06);}
     .subcard h4{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
-    .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ecfeff;border:1px solid #bae6fd;color:#0f172a;}
+    .pill{display:inline-block;flex-shrink:0;white-space:nowrap;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ecfeff;border:1px solid #bae6fd;color:#0f172a;}
     .pill.ref{background:#e0f2fe;border-color:#bae6fd;}
     .subcard ul{margin:0 0 0 18px;padding:0;}
     .submeta{color:var(--muted);font-size:12px;margin-top:8px;font-weight:700;}
@@ -367,24 +367,37 @@
 @media(max-width:700px){#quantconnect-composer .comparison{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="quantconnect-composer" aria-labelledby="workflow-comparison-title">
-<h3 id="workflow-comparison-title">QuantConnect, Composer and AlphaWeave: different ways to organize investment work</h3>
-<p class="caption">Reviewed September 28, 2026 against public product documentation. These are separate products. This comparison describes workflow and architecture choices, not a performance benchmark or an integration.</p>
+<h3 id="workflow-comparison-title">QuantConnect, Composer and AlphaWeave: what each offering brings</h3>
+<p class="caption">Reviewed September 28, 2026 against public product documentation. Comparisons describe packaged workflows and architecture, not a performance benchmark. Where no equivalent workflow was found in the reviewed documentation, that does not mean it cannot be built.</p>
+<p>AlphaWeave helps teams decide where capital should go, control how it is deployed, and measure which investment decisions earned their place in the portfolio. Its value comes from connecting asset selection, strategy selection, capital allocation, risk controls and evidence about the outcome.</p>
 <div class="comparison">
-<article class="comp"><span class="label">QuantConnect</span><strong>A code-first research and execution platform</strong>
-<p>A project brings together code, settings, libraries and results. Teams can organize projects in folders and collaborate within organizations. Shared libraries support code reuse; organization and member permissions are already part of the platform.</p>
-<p>Its project-centered history is a useful model: open a project, open Backtest Results, then select an execution. Strategy development and inspection of earlier results remain connected.</p>
-<p>Choose this approach when custom algorithm development and control over the implementation are central to the work. AlphaWeave does not claim broader engine capability or superior team administration.</p>
-<p class="caption">Sources: <a href="https://www.quantconnect.com/docs/v2/cloud-platform/projects/structure">project structure</a>, <a href="https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/getting-started">backtest history</a>, <a href="https://www.quantconnect.com/docs/v2/cloud-platform/organizations/members">team permissions</a>.</p></article>
-<article class="comp"><span class="label">Composer</span><strong>A visual strategy editor built around a saved symphony</strong>
-<p>A symphony combines assets, allocation weights, conditions, filters and groups. Nested blocks make the strategy's relationships visible. Users can edit the strategy and inspect a backtest; investing is a separate action.</p>
-<p>The lesson for AlphaWeave is to keep related choices together and make their connections understandable. A user changing a date should not have to rebuild the structure.</p>
-<p>Composer is a useful reference for approachable strategy construction. AlphaWeave's additional named structures are worthwhile only when reuse, portfolio constraints or decision evidence justify them.</p>
-<p class="caption">Sources: <a href="https://help.composer.trade/article/54-create-tutorial">building a symphony</a> and <a href="https://help.composer.trade/article/55-discover-tutorial">strategy details, editing and investing</a>.</p></article>
-<article class="comp"><span class="label">AlphaWeave</span><strong>Configuration-driven allocation and decision evidence</strong>
-<p>AlphaWeave makes sleeves, basket legs, allocation groups, asset groups and strategy groups explicit. Capital management decides how funds are distributed and positions are sized. Risk management constrains those decisions. Optional AI review and attribution provide evidence about what changed and its measured effect.</p>
-<p>The editable object is a configuration. A workspace organizes executions under a desk; a run records one execution and its configuration snapshot. Shared desk definitions can be reused across workspaces.</p>
-<p>This structure suits teams comparing allocation choices and inspecting their consequences. It adds concepts compared with a single visual strategy, and offers less open-ended customization than writing an algorithm. More layers alone do not make a better product.</p></article>
+<article class="comp"><span class="label">QuantConnect</span><strong>Flexible algorithm development; AlphaWeave assembles the portfolio decision workflow</strong>
+<p>QuantConnect provides a code-first research and execution platform. Its Algorithm Framework separates universe selection, alpha, portfolio construction, risk management and execution. Projects connect code, settings and results, and AI agents support research and strategy development.</p>
+<p>AlphaWeave packages a specific operating process around these investment decisions: reusable portfolio structures, candidate asset and strategy groups, configured allocation rules, decision review and attribution. Reproducing that particular process in QuantConnect would require choosing and connecting components and implementing the corresponding evidence conventions.</p>
+<p>For a portfolio team, AlphaWeave's potential advantage is less custom engineering between research, capital decisions and review. QuantConnect remains a strong choice when open-ended algorithm development and implementation control are central.</p>
+<p class="caption">Sources: <a href="https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview">Algorithm Framework</a>, <a href="https://www.quantconnect.com/docs/v2/ai-assistance/agents">AI agents</a>, <a href="https://www.quantconnect.com/docs/v2/cloud-platform/projects/structure">project structure</a>.</p></article>
+<article class="comp"><span class="label">Composer</span><strong>Approachable strategy construction; AlphaWeave adds depth to decision management</strong>
+<p>A Composer symphony combines assets, allocation weights, conditions, filters and groups in a visual editor. AI-assisted creation helps users build strategy logic, backtest it and prepare it for investing.</p>
+<p>AlphaWeave gives teams an explicit structure for selecting among candidate assets and strategies, distributing capital across sleeves, reviewing proposed decisions and examining their contribution afterward. This supports a broader operating requirement than constructing and running an individual symphony.</p>
+<p>The reviewed Composer documentation does not describe an equivalent packaged decomposition of baseline returns, strategy changes, asset changes, policy controls and AI sizing. AlphaWeave's additional structures are valuable when a team needs that evidence and shared portfolio control.</p>
+<p class="caption">Sources: <a href="https://help.composer.trade/article/54-create-tutorial">building a symphony</a> and <a href="https://help.composer.trade/article/108-create-with-ai">AI-assisted strategy creation</a>.</p></article>
+<article class="comp"><span class="label">AlphaWeave</span><strong>An integrated investment decision and evidence workflow</strong>
+<p>AlphaWeave connects candidate asset and strategy selection to sleeves, basket legs and allocation groups. Capital management determines how funds are distributed and positions are sized. Risk management independently constrains those decisions.</p>
+<p>Triage can route proposed trades for AI review using prior context. Proposed actions and position-size adjustments remain subject to configured controls. Decision records and attribution help the team examine what changed, what was executed and whether the change helped.</p>
+<p>A workspace organizes executions under a desk; each run records its configuration snapshot. Shared definitions support reuse. This gives teams operating multiple strategies a consistent way to deploy capital and review decisions, with less need to assemble their own workflow and reporting conventions.</p></article>
 </div>
+<h4>Where AlphaWeave adds value</h4>
+<ul>
+<li><b>Coordinated selection:</b> candidate asset and strategy groups connect what to trade with which strategy should trade it, within a reusable sleeve structure.</li>
+<li><b>Capital management:</b> the capital budget, sleeve allocations, position sizing and proposed sizing adjustments belong to one decision process. Risk limits constrain the resulting exposure.</li>
+<li><b>Selective decision review:</b> triage determines when AI review is needed. Recorded proposals can be compared with the actions that were actually executed.</li>
+<li><b>Evidence by decision layer:</b> attribution tooling distinguishes the baseline, strategy changes, asset changes, policy controls and AI sizing where supporting evidence exists. A headline return alone does not explain these contributions.</li>
+<li><b>Reusable team structures:</b> workspaces, sleeves, basket legs and groups provide a shared vocabulary for configuring, running and reviewing portfolios.</li>
+</ul>
+<h4>The question a portfolio team needs answered</h4>
+<p>The strategy made money, but did changing the assets help? Did switching strategies help? Did the AI sizing adjustment improve the result, or did risk controls prevent a loss?</p>
+<p>AlphaWeave is organized around investigating these questions through comparable runs, recorded decisions and attribution. Interacting decisions are not automatically independent causes; interpretation depends on the baseline and available evidence.</p>
+<p>For teams operating multiple strategies, the value is more disciplined capital deployment, less bespoke reporting work and a better basis for retaining or removing investment decisions. Higher investment returns still have to be demonstrated.</p>
 <h4>The workflow choices we made</h4>
 <ul>
 <li><b>One configuration view:</b> structure connections and run-setting summaries appear together. Existing configurations open here; changing dates or capital does not require a structure walkthrough.</li>
@@ -392,7 +405,7 @@
 <li><b>One save for the configuration:</b> structure edits are draft changes. Review and save the whole configuration, then check readiness and explicitly start the execution. Saving does not launch a backtest or place a trade.</li>
 <li><b>One place to inspect executions:</b> select a saved configuration and follow Run history to the filtered My runs list. Results, portfolio health, reports and discussion remain attached to the selected execution. Editing and rerunning uses a copy of the recorded configuration.</li>
 </ul>
-<p>History currently follows the saved configuration file path and retains access restrictions. A copied or renamed file has a separate history; this is not a version-control or strategy-lineage system. The design borrows familiar interaction patterns without requiring either competitor's service.</p>
+<p>History currently follows the saved configuration file path and retains access restrictions. A copied or renamed file has a separate history. Renaming is unavailable in the app. New saves record a configuration ID and revision fingerprint; copies retain their source configuration, and reruns retain their source run. Source links connect separate histories; this is not a full version-control system. The design borrows familiar interaction patterns without requiring either competitor's service.</p>
 </section>
 <section aria-labelledby="commercial-comparison-title" id="commercial-comparison">
 <h3 id="commercial-comparison-title">Other products and services</h3>

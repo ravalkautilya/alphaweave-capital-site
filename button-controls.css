@@ -38,7 +38,7 @@ body :is(.aw-assistant-launcher,.aw-discussion-launcher){
 body .aw-assistant-launcher{right:18px}
 body .aw-discussion-launcher{right:190px}
 /* Icon-only actions keep a square touch target. */
-body :is(.aw-assistant-close,button[aria-label="Close"],button[aria-label="Close dialog"]){
+body :is(button[aria-label="Close"],button[aria-label="Close dialog"]):not(.aw-assistant-close){
   width:48px;min-width:48px;padding:12px!important;
 }
 @media(max-width:600px),(pointer:coarse){
