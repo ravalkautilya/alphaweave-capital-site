@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 # Facts about the sample portfolio that a reason may mention although the answer does not.
-SAMPLE_FACTS = {'10', '60,000', '25'}
+SAMPLE_FACTS = {'10', '60,000', '90,000', '25'}
 NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 esc = html.escape
 ON = ' class="pr-on"'

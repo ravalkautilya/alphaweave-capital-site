@@ -109,6 +109,84 @@ Review and save in the separate drafts list. Unsaved until you confirm. Saved dr
 </article>
 <!-- /prompt-cards:use -->
 </div>
+<h3 id="find-a-skill" style="margin-top:44px">Which skill would you ask for?</h3>
+<div class="pr-grid pr-one pr-picker" data-prompt-picker>
+<!-- prompt-cards:find -->
+<article class="pr-card pr-type-text" id="answer-skill-attribution" data-label="What drove my returns?">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Which skill explains what drove my returns?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Segment attribution.</p><p class="pr-reason">One report: return and drawdown per asset, sleeve and portfolio, with fees and costs. It reads recorded accounting and changes nothing.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Skills you can use today
+
+Segment attribution
+Analyzes segment attribution to support human review.
+
+Usable today (Preview: research and review only, not qualified for live trading). Action type: analyzes. Used by: Performance Analyst, Portfolio Manager, Risk Manager.
+
+Catalogue match: attribution, segment. Example: Which skill helps me understand segment attribution?
+
+Limitations: Registered, unqualified analytical skill; not available, qualified or tradable. Read-only: reads run-recorded accounting only; proposes nothing that is applied; no orders, rebalances or ledger writes. One report: period return and drawdown per asset, sleeve and portfolio; fee and cost attribution against cash deltas; segment chaining (end NAV = next start NAV, history extended unchanged, capital counted once). Exact values use the account record; drawdown paths use the supplied price snapshot and report their difference from the record. Run-recorded marks, not custody or broker evidence.
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></details></div>
+</article>
+<article class="pr-card pr-type-text" id="answer-skill-trend" data-label="Trending or choppy?">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Which skill tells me if the market is trending or choppy?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Trend range regime, or Broad market trend filter.</p><p class="pr-reason">It names two skills that fit. Both are for research and review only, and neither was run.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Skills you can use today
+
+Trend range regime
+Analyzes trend range regime to support human review.
+
+Usable today (Preview: research and review only, not qualified for live trading) / Research only. Action type: analyzes. Used by: Market Strategist, Trader, Risk Manager.
+
+Catalogue match: range, regime, trend. Example: Which skill helps me understand trend range regime?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. Implemented as an entry gate (triage_filter). Var(q-bar return) uses overlapping q-bar returns.
+
+Broad market trend filter
+Analyzes broad market trend filter to support human review.
+
+Usable today (Preview: research and review only, not qualified for live trading) / Research only. Action type: analyzes. Used by: Market Strategist, Trader, Risk Manager.
+
+Catalogue match: market, trend. Example: Which skill helps me understand broad market trend filter?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. Market proxy must be in the portfolio&#x27;s authorized asset map (V5); otherwise the gate is unavailable and fails closed. Proxy symbol SPY and peak window n are unreviewed choices.
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></details></div>
+</article>
+<article class="pr-card pr-type-text" id="answer-skill-breakout" data-label="Is the breakout real?">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Which skill checks whether a breakout is real?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Breakout quality confirmation.</p><p class="pr-reason">Usable today for research and review only, by the trader or the risk manager.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Skills you can use today
+
+Breakout quality confirmation
+Analyzes breakout quality confirmation to support human review.
+
+Usable today (Preview: research and review only, not qualified for live trading). Action type: analyzes. Used by: Trader, Risk Manager.
+
+Catalogue match: breakout, confirmation, quality. Example: Which skill helps me understand breakout quality confirmation?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. Band-width constant cancels in q, so width = std_n/SMA_n. Range test uses the registry&#x27;s 14-bar ATR (unreviewed constant).
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></details></div>
+</article>
+<article class="pr-card pr-type-text" id="answer-skill-relative" data-label="Beating the market?">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Which skill shows whether a stock is beating the market?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Benchmark relative strength.</p><p class="pr-reason">It compares a stock with a benchmark. SPY is the default, and the answer says that choice is unreviewed.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Skills you can use today
+
+Benchmark relative strength
+Analyzes benchmark relative strength to support human review.
+
+Usable today (Preview: research and review only, not qualified for live trading). Action type: analyzes. Used by: Trader, Risk Manager.
+
+Catalogue match: benchmark, relative, strength. Example: Which skill helps me understand benchmark relative strength?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. v2 deviation: the registry has no log operator, so the price ratio replaces ln(ratio) and the relative return is the difference of simple L-bar returns. This is a different statistic, not a rewrite. Benchmark must be in the authorized asset map (V5); SPY is an unreviewed default.
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></details></div>
+</article>
+<!-- /prompt-cards:find -->
+</div>
 <p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
@@ -234,5 +312,6 @@ No history window was supplied, so streak and drawdown comparisons are not ranke
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
+<script src="prompts.js?v=1"></script>
 </body>
 </html>

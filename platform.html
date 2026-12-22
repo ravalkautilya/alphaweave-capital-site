@@ -134,6 +134,141 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </article>
 <!-- /prompt-cards:refused -->
 </div>
+</div>
+<div class="pr-section" id="more-limits" style="margin-top:44px">
+<h3>Pick a trade. See what set the size, or why there is none.</h3>
+<div class="pr-grid pr-picker" data-prompt-picker>
+<!-- prompt-cards:more-limits -->
+<article class="pr-card pr-type-size" id="answer-msft-nearly-full" data-label="Position nearly full">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, <mark>MSFT</mark> entry 400, stop 380, target 460, cash 200,000?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>500</s><strong>25</strong><span>MSFT shares</span></p><p class="pr-reason">The risk budget allows 500. The sample portfolio already holds $90,000 of MSFT, so the 10% position cap leaves room for 25.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Position cap (decides)</span><span>25 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:5.0%"></span></span></li><li><span class="pr-row"><span>Gross exposure cap</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$500</dd></div><div><dt>Gain at the target</dt><dd>$1,500</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$10,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">MSFT: 25 shares, decided by position cap.
+
+• Risk budget: $10,000.00
+• Risk per unit, with costs: $20.00
+• Position value: $10,000.00 (1.0% of the portfolio)
+• Loss at the stop: $500.00; gain at the target: $1,500.00
+• Reward-to-risk: 3.00; estimated costs: $0.00
+• Size before costs: 500 shares
+
+A price gap can lose more than the stop.
+
+Portfolio used: trade run sample-portfolio-1, marked 2026-12-22.
+
+Largest size each limit allows
+
+• Risk budget: 500 shares
+• Cash available: 500 shares
+• Position cap: 25 shares (decides)
+• Gross exposure cap: 500 shares
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-size" id="answer-xom-cash" data-label="Cash that is not there">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, XOM entry 100, stop 96, target 112, <mark>cash 500,000</mark>?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>2,500</s><strong>1,000</strong><span>XOM shares</span></p><p class="pr-reason">The full answer flags the cash: the question says $500,000, the account shows $200,000. The position cap sets the size.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>2,500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:50.0%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>5,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Position cap (decides)</span><span>1,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:20.0%"></span></span></li><li><span class="pr-row"><span>Gross exposure cap</span><span>2,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:40.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$4,000</dd></div><div><dt>Gain at the target</dt><dd>$12,000</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$100,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">XOM: 1,000 shares, decided by position cap.
+
+• Risk budget: $10,000.00
+• Risk per unit, with costs: $4.00
+• Position value: $100,000.00 (10.0% of the portfolio)
+• Loss at the stop: $4,000.00; gain at the target: $12,000.00
+• Reward-to-risk: 3.00; estimated costs: $0.00
+• Size before costs: 2,500 shares
+
+A price gap can lose more than the stop.
+
+Portfolio used: trade run sample-portfolio-1, marked 2026-12-22.
+
+Largest size each limit allows
+
+• Risk budget: 2,500 shares
+• Cash available: 5,000 shares
+• Position cap: 1,000 shares (decides)
+• Gross exposure cap: 2,000 shares
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Page settings that differ from the account
+
+• Cash available on this page is $500,000.00, but the account shows $200,000.00 (marked 2026-12-22).
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-size" id="answer-btc-size" data-label="Bitcoin">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 account, <mark>BTC</mark> entry 100,000, stop 92,000, target 124,000?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><strong>0.625</strong><span>BTC BTC</span></p><p class="pr-reason">$5,000 of risk at $8,000 a coin gives 0.625 BTC. Coins can be split; shares are rounded down.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li class="pr-on"><span class="pr-row"><span>Risk budget (decides)</span><span>0.625 BTC</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:6.2%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>10 BTC</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$5,000</dd></div><div><dt>Gain at the target</dt><dd>$15,000</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$62,500</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">BTC: 0.625 BTC, decided by risk budget.
+
+• Risk budget: $5,000.00
+• Risk per unit, with costs: $8,000.00
+• Position value: $62,500.00 (6.2% of the portfolio)
+• Loss at the stop: $5,000.00; gain at the target: $15,000.00
+• Reward-to-risk: 3.00; estimated costs: $0.00
+• Size before costs: 0.625 BTC
+
+A price gap can lose more than the stop.
+
+Portfolio used: no portfolio chosen, so the position and invested-total limits are not checked.
+
+Largest size each limit allows
+
+• Risk budget: 0.625 BTC (decides)
+• Cash available: 10 BTC
+• Position cap: Not checked: no account chosen.
+• Gross exposure cap: Not checked: no account chosen.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-refusal" id="answer-nvda-no-stop" data-label="No stop">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, NVDA <mark>entry 100, target 130</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">No size given yet.</p><p class="pr-reason">It asks for the stop price. Without one, there is no loss to size against.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">No size given yet. To size this trade I need the stop price. Ask on the Trade proposal page with its fields filled in, or include them, for example: &quot;What size should I trade if I risk 0.5% of a $250,000 portfolio, AAPL entry 230, stop 224, target 245?&quot;</p></details></div>
+</article>
+<article class="pr-card pr-type-refusal" id="answer-aapl-old-account" data-label="Out-of-date account">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, <mark>AAPL</mark> entry 200, stop 190, target 225, cash 200,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">AAPL: no size given.</p><p class="pr-reason">The account was last marked on 2026-12-17, more than 3 days before the question. It will not size from old holdings.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">AAPL: no size given. No size is given because some data is missing or old. Position cap: The account was last marked on 2026-12-17, more than 3 days ago. Gross exposure cap: The account was last marked on 2026-12-17, more than 3 days ago.
+
+Portfolio used: none. Trade run sample-portfolio-1 was chosen but could not be used, so no size is given.
+
+Largest size each limit allows
+
+• Risk budget: 500 shares
+• Cash available: 1,000 shares
+• Position cap: The account was last marked on 2026-12-17, more than 3 days ago.
+• Gross exposure cap: The account was last marked on 2026-12-17, more than 3 days ago.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<!-- /prompt-cards:more-limits -->
+</div>
 <p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
 </div>
 <p class="aw-note">Read how day-trading limits lock an account on <a href="skills.html#limits">the Skills page</a>. For how the reviewers and guardrails fit together, read <a href="architecture.html">How it is built</a>.</p>
@@ -152,9 +287,45 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </div>
 </div>
 <div class="container pr-section">
-<div class="pr-grid pr-one">
+<h3>How big can an order be before it is too much of the day's trading?</h3>
+<div class="pr-grid pr-one pr-picker" data-prompt-picker>
 <!-- prompt-cards:volume -->
-<article class="pr-card pr-type-refusal" id="answer-acme-volume">
+<article class="pr-card pr-type-text" id="answer-widgt-volume" data-label="5% of volume">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at <mark>5% of average daily volume</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">10,000 shares, about $400,000.</p><p class="pr-reason">Trading in this stock has slowed. It uses the lower 20-day average of $8,000,000 a day, not the 60-day average of $10,666,667.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">WIDGT: largest order at 5% of average daily dollar volume: 10,000 shares, about $400,000.
+
+• Average daily dollar volume, last 20 trading days (2026-11-24 to 2026-12-21): $8,000,000
+• Average daily dollar volume, last 60 trading days (2026-09-29 to 2026-12-21): $10,666,667
+• Used: the lower one, the 20-day average (2026-11-24 to 2026-12-21).
+• Largest order value: $400,000; at the last close of $40.00 (2026-12-21) that is 10,000 whole shares.
+
+Skill: Order size by volume (Preview, research only). It is the research version of the planned ADV participation cap, whose label stays Planned. Advice only. This does not create an order, change a risk limit or replace the risk checks, which still apply to any order. Research calculation; the skill is not qualified for live trading.
+
+If a trade recorded with this skill loses money, it goes through the existing post-mortem: any change is tested out of sample and needs human approval before promotion.</p></details></div>
+</article>
+<article class="pr-card pr-type-text" id="answer-widgt-three-days" data-label="Over 3 days">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at 5% of average daily volume <mark>over 3 days</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">30,000 shares, about $1,200,000.</p><p class="pr-reason">The same 5% share, spread over 3 days.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">WIDGT: largest order at 5% of average daily dollar volume over 3 days: 30,000 shares, about $1,200,000.
+
+• Average daily dollar volume, last 20 trading days (2026-11-24 to 2026-12-21): $8,000,000
+• Average daily dollar volume, last 60 trading days (2026-09-29 to 2026-12-21): $10,666,667
+• Used: the lower one, the 20-day average (2026-11-24 to 2026-12-21).
+• Largest order value: $1,200,000; at the last close of $40.00 (2026-12-21) that is 30,000 whole shares.
+
+Skill: Order size by volume (Preview, research only). It is the research version of the planned ADV participation cap, whose label stays Planned. Advice only. This does not create an order, change a risk limit or replace the risk checks, which still apply to any order. Research calculation; the skill is not qualified for live trading.
+
+If a trade recorded with this skill loses money, it goes through the existing post-mortem: any change is tested out of sample and needs human approval before promotion.</p></details></div>
+</article>
+<article class="pr-card pr-type-refusal" id="answer-widgt-too-much" data-label="25% of volume">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at <mark>25%</mark> of average daily volume?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">WIDGT: no order size given.</p><p class="pr-reason">This skill allows a share of daily volume from 1% to 10%. It will not calculate above that.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">WIDGT: no order size given. Choose a share of daily volume from 1% to 10%, the range this skill allows.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks, which still apply to any order. Research calculation; the skill is not qualified for live trading.</p></details></div>
+</article>
+<article class="pr-card pr-type-refusal" id="answer-acme-volume" data-label="No volume data">
 <div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my ACME order be at 5% of average daily volume?</h3></div>
 <div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">ACME: no order size given.</p><p class="pr-reason">Only 0 closed daily bars were found; 60 are needed. No number is given.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">ACME: no order size given. Only 0 closed daily bars were found; 60 are needed. No number is given.
@@ -163,7 +334,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </article>
 <!-- /prompt-cards:volume -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data, with made-up prices and volumes. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
 <section class="section band" id="runs-on" aria-labelledby="runs-on-title">
@@ -762,5 +933,6 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
+<script src="prompts.js?v=1"></script>
 </body>
 </html>
