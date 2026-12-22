@@ -6,4 +6,6 @@ footer.aw-site-footer{display:block;width:100%;margin:0;padding:28px 4%;border-t
 .aw-site-footer .footer-links a:hover{text-decoration:underline}
 .aw-site-footer a:focus-visible{outline:3px solid #b77d26;outline-offset:3px}
 .aw-site-footer p.footer-disclaimer{width:100%;max-width:1000px;margin:0;padding:0;color:#50615d;font:13px/1.6 Arial,Helvetica,sans-serif}
+.aw-site-footer .footer-more-title{color:#50615d;font-size:14px;font-weight:700}
 @media(max-width:600px){footer.aw-site-footer{padding:24px 6%}.aw-site-footer .footer-links{gap:4px 20px}}
+@media(max-width:600px){.aw-site-footer .footer-more-title{width:100%}}

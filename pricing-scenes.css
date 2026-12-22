@@ -6,8 +6,8 @@
 .pricing-grid .pricing-card:nth-child(3n+2)::before{background-position:center}
 @media(max-width:600px){.pricing-grid .pricing-card::before{background-position:center;opacity:.09}}
 
-[data-pricing-scene="base-platform"]{--pricing-scene:url("assets/pricing-base-platform-scene.png")}
-[data-pricing-scene="modules"]{--pricing-scene:url("assets/pricing-modules-scene.png")}
-[data-pricing-scene="usage"]{--pricing-scene:url("assets/pricing-usage-scene.png")}
-[data-pricing-scene="integration"]{--pricing-scene:url("assets/pricing-integration-scene.png")}
-[data-pricing-scene="performance-contract"]{--pricing-scene:url("assets/pricing-performance-contract-scene.png")}
+[data-pricing-scene="base-platform"]{--pricing-scene:url("assets/pricing-base-platform-scene-1016.webp")}
+[data-pricing-scene="modules"]{--pricing-scene:url("assets/pricing-modules-scene-1016.webp")}
+[data-pricing-scene="usage"]{--pricing-scene:url("assets/pricing-usage-scene-1016.webp")}
+[data-pricing-scene="integration"]{--pricing-scene:url("assets/pricing-integration-scene-1016.webp")}
+[data-pricing-scene="performance-contract"]{--pricing-scene:url("assets/pricing-performance-contract-scene-1016.webp")}
