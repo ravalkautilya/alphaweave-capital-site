@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
-<link rel="stylesheet" href="skills.css?v=1"/>
-<link rel="stylesheet" href="assistant.css?v=2"/>
+<link rel="stylesheet" href="assistant.css?v=3"/>
+<link rel="stylesheet" href="prompts.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -52,11 +52,11 @@
 <div class="assistant-scene-copy">
 <p class="eyebrow">Skills</p>
 <h1>Proven routines for your desk, run under your rules.</h1>
-<p class="hero-copy">A skill is a routine your team would otherwise do by hand or by judgement: checking the market backdrop, weighing candidates for capital, holding a trader to the day's limits, learning from a bad day, or chasing down a break in the books. AlphaWeave runs each one the same way every time, shows its evidence, and leaves the final decision with your risk rules and your people.</p>
+<p class="hero-copy">A skill is a routine your team would otherwise do by hand or by judgement: checking the market backdrop, weighing candidates for capital, holding a trader to the day's limits, learning from a bad day, or chasing down a break in the books. AlphaWeave runs each one the same way every time, shows its evidence, and leaves the decisions with your risk rules and your people.</p>
 </div>
 <figure class="assistant-scene-art">
 <img alt="Assistant reviewing risk checks before a decision" height="1086" src="assets/alphaweave-assistant-risk.png" width="1448"/>
-<figcaption>AI proposes, risk decides, you approve.</figcaption>
+<figcaption>AI proposes, risk decides, you stay in charge.</figcaption>
 </figure>
 </div>
 </section>
@@ -64,49 +64,52 @@
 <div class="container split">
 <div>
 <p class="eyebrow">How skills work</p>
-<h2>AI proposes, risk decides, you approve.</h2>
+<h2>AI proposes, risk decides, you stay in charge.</h2>
 </div>
 <div class="pricing-copy">
-<p>Ask the <a href="assistant.html">Assistant</a> which skill fits a job: it searches the skill catalogue, explains the matches with their labels and says which skills it used in any proposal. <a href="assistant.html#demo-choose-skill">Watch it answer a plain question about trading costs with a skill you can use today.</a></p>
-<p>A skill can suggest; it cannot act on its own. Whatever it proposes passes through your deterministic risk rules first, and those rules can refuse it outright. What survives is shown to a person, with the evidence behind it, before anything changes in the portfolio.</p>
+<p>Ask the <a href="assistant.html">Assistant</a> which skill fits a job: it searches the skill catalogue, explains the matches with their labels and says which skills it used in any proposal. <a href="#answer-skill-costs">See it answer a question about trading costs with a skill you can use today.</a></p>
+<p>A skill can suggest; it cannot act on its own. Whatever it proposes passes through your deterministic risk rules first, and those rules can refuse it outright. A person confirms each run before it starts, and every paper order in it passes those rules. The evidence stays on record for you to review.</p>
 <p>Skills are versioned. When a skill changes, the new version is tested on data it has never seen and has to earn its place against the version it would replace, so the routine your desk relies on does not quietly drift.</p>
 </div>
 </div>
 </section>
-<section class="section aw-recordings" id="skill-recordings" aria-labelledby="skill-recordings-title">
+<section class="section pr-section" id="skill-answers" aria-labelledby="skill-answers-title">
 <div class="container">
 <div class="section-heading">
-<p class="eyebrow">Skills in use</p>
-<h2 id="skill-recordings-title">Pick a skill and run it, or write your own.</h2>
-<p>Narrated screen recordings from the app in paper research mode, on cached historical prices. No account money and no orders.</p>
+<p class="eyebrow">Prompts and results</p>
+<h2 id="skill-answers-title">Find a skill, or draft your own.</h2>
+<p>Ask in plain words. It searches the skill catalogue or prepares a draft for you to review.</p>
 </div>
-<div class="video-gallery demo-video-gallery">
-<article class="video-tile" id="video-skill-finder">
-<div class="video-frame">
-<video aria-label="Choosing a moving-average strategy skill and running it on a paper portfolio" controls="" playsinline="" poster="assets/demos/skill-finder-poster.jpg" preload="none">
-<source src="assets/demos/skill-finder.mp4" type="video/mp4"/>
-                This video is unavailable in this browser.
-              </video>
-</div>
-<p class="aw-job">Skill job: choose a skill and run it</p>
-<h3>Choose a strategy skill and run it</h3>
-<p>The person picks a moving-average crossover skill, sets up a 50/50 Apple and Microsoft paper research portfolio with cached prices and trading costs, and runs it. The results show the portfolio curve, costs, the largest drawdown and a losing final day.</p>
-<p class="aw-decides"><strong>You decide:</strong> which skill to run and whether its results deserve a closer look. This is a research calculation, not a funded account.</p>
+<div class="pr-grid">
+<!-- prompt-cards:use -->
+<article class="pr-card pr-type-text" id="answer-skill-costs">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Which skill checks whether my edge covers trading costs?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Compare an edge with trading costs.</p><p class="pr-reason">It names a skill you can use for research today, and lists its limits. No skill was run.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Skills you can use today
+
+Compare an edge with trading costs
+Analyzes estimated edge against trading costs before an entry is considered.
+
+Usable today (Preview: research and review only, not qualified for live trading). Action type: analyzes. Used by: Trader, Risk Manager.
+
+Catalogue match: costs, edge, trading. Example: Which skill helps me compare an edge with trading costs?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. v2 deviation: order size Q and ADV are not visible to expressions, so the impact term is omitted; fee and half-spread are literal configuration (5 bps each, matching the crew-pair harness costs; unreviewed) and h = 1 bar.
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></details></div>
 </article>
-<article class="video-tile" id="video-strategy-editor">
-<div class="video-frame">
-<video aria-label="Writing a strategy skill in the formula editor, previewing it and saving two versions" controls="" playsinline="" poster="assets/demos/strategy-create-edit-poster.jpg" preload="none">
-<source src="assets/demos/strategy-create-edit.mp4" type="video/mp4"/>
-                This video is unavailable in this browser.
-              </video>
-</div>
-<p class="aw-job">Skill job: write your own skill</p>
-<h3>Write your own strategy skill and keep each version</h3>
-<p>In the strategy formula editor, the person writes buy and sell rules around a 10-bar moving average, has the editor check them, previews them on frozen Apple prices and saves version one. They change the average to 20 bars, preview again and save version two beside the first.</p>
-<p class="aw-decides"><strong>You decide:</strong> whether either version is worth more work. Saving creates a research draft only; it gives no permission to trade, and qualification and approval are separate steps.</p>
+<article class="pr-card pr-type-text" id="answer-draft-skill">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Draft a skill for avoiding trades in the first five minutes</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">Draft prepared.</p><p class="pr-reason">It is unsaved until you confirm. Keeping a draft does not promote it to trading or research.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Draft prepared: avoiding trades in the first five minutes.
+
+Proposes a skill for human review: avoiding trades in the first five minutes.
+
+Review and save in the separate drafts list. Unsaved until you confirm. Saved drafts expire after 30 days unless you keep them. Keeping a draft does not promote it; it cannot load in trading or research scopes.</p></details></div>
 </article>
+<!-- /prompt-cards:use -->
 </div>
-<div class="aw-links"><a href="assistant.html#recordings">Watch a proposed change fail its test</a><a href="assistant.html#demo-choose-skill">Demo: choose a skill</a><a href="assistant.html#demo-find">Demo: a breakout scan</a><a href="platform.html#demo-watch">Demo: an alert drafts a paper proposal</a></div>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
 <section class="section">
@@ -144,23 +147,33 @@
 <p>When a limit is reached, new orders are refused before they reach the broker, and the account stays locked until the owner, and only the owner, chooses to resume. Neither the AI nor the trader can talk their way past it.</p>
 </div>
 </div>
-<div class="container skill-video">
-<div class="video-gallery demo-video-gallery">
-<article class="video-tile">
-<div class="video-frame">
-<video aria-label="A daily loss limit locks a paper account and overrules an AI buy proposal" controls="" muted="" playsinline="" poster="assets/skill-limits-poster.jpg" preload="metadata">
-<source src="assets/skill-limits.webm" type="video/webm"/>
-<source src="assets/skill-limits.mp4" type="video/mp4"/>
-                This video is unavailable in this browser.
-              </video>
-</div>
-<p class="aw-job">Skill: day-trading limits</p>
-<h3>A daily loss limit overrules the AI</h3>
-<p>An owner sets a $500 daily loss limit on a paper account. Two losing trades take the day past it, so the account locks and the next order is refused before it reaches a broker. In a replay, the AI proposes a buy; the daily loss stop overrules it and closes the position, and the half-Kelly cap cuts proposed exposure from 50% to 12.5%.</p>
-<p class="aw-decides"><strong>You decide:</strong> only the account owner can lift the lock. Neither the trader nor the AI can.</p>
+<div class="container pr-section">
+<div class="pr-grid pr-one">
+<!-- prompt-cards:limits -->
+<article class="pr-card pr-type-refusal" id="answer-tlt-refused">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, TLT entry 100, stop 95, target 112, cash 200,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no position. The sample portfolio already holds 25% in TLT, above its 10% cap.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">TLT: no size given. Position cap allows no position.
+
+Largest size each limit allows
+
+• Risk budget: 1,000 shares
+• Cash available: 2,000 shares
+• Position cap: 0 shares (decides)
+• Gross exposure cap: 2,000 shares
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
 </article>
+<!-- /prompt-cards:limits -->
 </div>
-<div class="aw-links"><a href="platform.html#demo-protect">Demo: a 2% daily loss limit refuses the next trade</a></div>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
 <section class="section band" id="learning">
@@ -174,23 +187,19 @@
 <p>Most proposed fixes do not survive that test, and the ones that fail are simply not adopted. A fix that passes still has to prove itself in paper trading and be signed off by a person before it replaces anything.</p>
 </div>
 </div>
-<div class="container skill-video">
-<div class="video-gallery demo-video-gallery">
-<article class="video-tile">
-<div class="video-frame">
-<video aria-label="A losing day leads to one proposed change, which fails its test and is not adopted" controls="" muted="" playsinline="" poster="assets/skill-learning-poster.jpg" preload="metadata">
-<source src="assets/skill-learning.webm" type="video/webm"/>
-<source src="assets/skill-learning.mp4" type="video/mp4"/>
-                This video is unavailable in this browser.
-              </video>
-</div>
-<p class="aw-job">Skill: learning from losses</p>
-<h3>A losing day becomes one proposed change, which fails its test</h3>
-<p>In a replay, a strategy's losing day is recorded and a post-mortem proposes one change to a single setting. The change is tested on periods it was not tuned on, plus a final stretch held back untouched. It fails the walk-forward test, so it is not adopted.</p>
-<p class="aw-decides"><strong>You decide:</strong> nothing changes yet. A change that passed would still need 20 days of paper trading and a person's sign-off.</p>
+<div class="container pr-section">
+<div class="pr-grid pr-one">
+<!-- prompt-cards:learning -->
+<article class="pr-card pr-type-text" id="answer-losses">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>Learn from my losses in this run</h3></div>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">5 of 6 closed trades lost money.</p><p class="pr-reason">3 of the losing trades were profitable before costs. It points to a skill you already have: Compare an edge with trading costs.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">Read 6 reconciled closed trades from run sample-portfolio-1 (paper); 5 lost money.
+• 3 losing trade(s) were profitable before costs; costs, not the signal, made them losses. An existing skill fits: Compare an edge with trading costs (trader.edge_to_cost_filter).
+No history window was supplied, so streak and drawdown comparisons are not ranked against the past. Nothing was saved, registered or traded.</p></details></div>
 </article>
+<!-- /prompt-cards:learning -->
 </div>
-<div class="aw-links"><a href="assistant.html#demo-learn">Demo: a drafted fix fails on unseen data</a><a href="assistant.html#demo-remember">Demo: a note saved only after approval</a></div>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
 <section class="section">

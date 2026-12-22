@@ -85,10 +85,6 @@ button.timeline-item.is-active,
 .pipeline-item{border:1px solid #cad8ce;color:#142321}
 .presentation-copy{color:#142321}
 .presentation-copy p:first-child{color:#142321}
-.video-heading p:not(.eyebrow){color:#142321}
-.demo-video-section .video-frame{border-color:#cad8ce}
-.video-tile p{color:#142321}
-.video-copy p:not(.eyebrow){color:#142321}
 .video-frame{border:1px solid #cad8ce;background:linear-gradient(135deg, #eef2eb, #fafaf4),
     #eef2eb;box-shadow:none}
 .video-frame video{background:#eef2eb}

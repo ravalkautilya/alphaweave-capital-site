@@ -26,10 +26,6 @@
 .restored-home .proof-grid strong{font-size:19px}
 .restored-home .presentation-grid,.restored-home .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .restored-home .presentation-copy p:first-child{margin-top:0}
-.restored-home .video-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.restored-home .video-tile{padding:18px;background:#fffef9;border:1px solid #cad8ce;border-radius:16px;min-width:0}
-.restored-home .video-frame{border-radius:10px;overflow:hidden;background:#eef2eb}
-.restored-home video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
 .restored-home .interactive-demo{min-width:0}
 .restored-home .demo-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;margin:24px 0}
 .restored-home .control-label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
@@ -56,4 +52,4 @@
 .restored-home .cta-panel>div{max-width:900px}
 .restored-home .cta-panel .button{flex-shrink:0}
 @media(max-width:900px){.restored-home .pipeline-card{grid-template-columns:repeat(3,minmax(0,1fr))}.restored-home .demo-controls{grid-template-columns:1fr 1fr}.restored-home .demo-controls>.control-block:first-child{grid-column:1/-1}.restored-home .presentation-grid,.restored-home .split{grid-template-columns:1fr;gap:12px}}
-@media(max-width:600px){.restored-home{padding:36px 6%}.restored-home .grid.three,.restored-home .proof-grid,.restored-home .video-gallery,.restored-home .demo-run-card,.restored-home .demo-controls{grid-template-columns:1fr}.restored-home .pipeline-card{grid-template-columns:repeat(2,minmax(0,1fr))}.restored-home .pipeline-card button,.restored-home .card{padding:16px}.restored-home .demo-output{padding:14px}.restored-home .cta-panel{display:block}.restored-home .cta-panel .button{margin-top:16px}}
+@media(max-width:600px){.restored-home{padding:36px 6%}.restored-home .grid.three,.restored-home .proof-grid,.restored-home .demo-run-card,.restored-home .demo-controls{grid-template-columns:1fr}.restored-home .pipeline-card{grid-template-columns:repeat(2,minmax(0,1fr))}.restored-home .pipeline-card button,.restored-home .card{padding:16px}.restored-home .demo-output{padding:14px}.restored-home .cta-panel{display:block}.restored-home .cta-panel .button{margin-top:16px}}
