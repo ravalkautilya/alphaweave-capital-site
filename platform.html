@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
-<link rel="stylesheet" href="assistant.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=2"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -35,7 +35,8 @@
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
 <a href="assistant.html">Assistant</a>
-<a aria-current="page" href="platform.html">Platform</a><a href="skills.html">Skills</a>
+<a href="skills.html">Skills</a>
+<a aria-current="page" href="platform.html">Platform</a>
 <a href="pricing.html">Pricing</a>
 <a href="podcasts.html">Podcasts</a>
 <a href="portal.html">Demo portal</a>
@@ -106,6 +107,19 @@
 <tr><td>A signed-in person</td><td class="ok">must approve</td></tr>
 </table></div>
 </div>
+<article class="aw-demo aw-demo-solo" id="demo-protect">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: An owner sets a 2% daily loss limit and the next new trade is refused" controls="" playsinline="" poster="assets/demos/assistant-protect-poster.jpg" preload="none">
+<source src="assets/demos/assistant-protect.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-protect.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<div class="aw-demo-copy">
+<p class="aw-job">Demo 4 · illustration, made-up data</p>
+<h3>Protect: a 2% daily loss limit refuses the next trade</h3>
+<p>The Assistant cannot set limits, so the owner sets a 2% daily loss limit on the day-trading limits page. When the day's losses reach 2% of the starting equity, the next new entry is refused before it reaches the broker. Exits still work.</p>
+<p class="aw-decides"><strong>You decide:</strong> only the owner can resume early. Neither the AI nor the trader can override the lock.</p>
+</div>
+</article>
 <p class="aw-note">See a daily loss limit lock an account and overrule the AI in <a href="skills.html#limits">the Skills recording</a>. For how the reviewers and guardrails fit together, read <a href="architecture.html">How it is built</a>.</p>
 </div>
 </section>
@@ -119,6 +133,21 @@
 <p>Approvals come from a signed-in person. Requests from shared keys and from the Assistant are refused, so no AI and no script can approve its own proposal.</p>
 <p>The same applies to learning: a proposed change from a loss review is only a proposal until it passes its tests, runs in paper trading and is signed off.</p>
 </div>
+</div>
+<div class="container aw-recordings">
+<article class="aw-demo aw-demo-solo" id="demo-watch">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: A saved scan alert drafts a paper proposal into the approvals inbox, and the trader rejects it" controls="" playsinline="" poster="assets/demos/assistant-watch-poster.jpg" preload="none">
+<source src="assets/demos/assistant-watch.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-watch.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<div class="aw-demo-copy">
+<p class="aw-job">Demo 2 · illustration, made-up data</p>
+<h3>Watch: a scan alert drafts a paper proposal</h3>
+<p>The trader asks the Assistant to watch for the same breakout and draft a paper trade. It saves an alert in propose mode, which works on paper accounts only. When a stock matches at the close, a pending draft with no size and no order lands in the approvals inbox. Approving a draft places nothing: a trade still goes through sizing, risk checks and approval.</p>
+<p class="aw-decides"><strong>You decide:</strong> approve or reject the draft. Here the trader rejects it, and nothing is traded.</p>
+</div>
+</article>
 </div>
 </section>
 <section class="section band" id="runs-on" aria-labelledby="runs-on-title">
@@ -715,7 +744,8 @@
 </div></details>
 </div></section>
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
+<script src="aw-demos.js?v=1"></script>
 </body>
 </html>

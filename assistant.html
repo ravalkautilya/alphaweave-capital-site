@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
-<link rel="stylesheet" href="assistant.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=2"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -32,8 +32,8 @@
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
 <a aria-current="page" href="assistant.html">Assistant</a>
-<a href="platform.html">Platform</a>
 <a href="skills.html">Skills</a>
+<a href="platform.html">Platform</a>
 <a href="pricing.html">Pricing</a>
 <a href="podcasts.html">Podcasts</a>
 <a href="portal.html">Demo portal</a>
@@ -88,8 +88,8 @@
 </div>
 <div class="aw-group"><h3>Research</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Research a symbol</span><p class="aw-ask">“What's driving NVDA this month, and is volatility unusual?”</p><span class="aw-chip">news and earnings</span><span class="aw-chip">volatility check</span><p class="aw-out">A summary with its sources and a volatility reading. Research only: no proposal, no order.</p></div>
-<div class="aw-card"><span class="aw-chip">Screen a watchlist</span><p class="aw-ask">“Save a daily screen of my watchlist for closes above the 50-day average with rising volume.”</p><span class="aw-chip">saved screen</span><span class="aw-chip">daily bars</span><p class="aw-out">A saved screen over the list you named. A match is an idea to research, not a reason to trade.</p></div>
-<div class="aw-card"><span class="aw-chip">Explain a skill</span><p class="aw-ask">“Which skill helps me avoid chasing extended moves?”</p><span class="aw-chip">skill finder</span><span class="aw-chip gold">Preview</span><p class="aw-out">A plain explanation of the skill, with its label. A Preview skill has not been qualified.</p></div>
+<div class="aw-card"><span class="aw-chip">Screen a watchlist</span><p class="aw-ask">“Save a daily screen of my watchlist for closes above the 50-day average with rising volume.”</p><span class="aw-chip">saved screen</span><span class="aw-chip">daily bars</span><p class="aw-out">A saved screen over the list you named. A match is an idea to research, not a reason to trade.</p><a class="aw-watch" href="#demo-find">Watch a breakout scan</a></div>
+<div class="aw-card"><span class="aw-chip">Explain a skill</span><p class="aw-ask">“Which skill helps me avoid chasing extended moves?”</p><span class="aw-chip">skill finder</span><span class="aw-chip gold">Preview</span><p class="aw-out">A plain explanation of the skill, with its label. A Preview skill has not been qualified.</p><a class="aw-watch" href="#demo-choose-skill">Watch the skill finder</a></div>
 </div></div>
 <div class="aw-group"><h3>Propose</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Backtest an idea</span><p class="aw-ask">“Backtest a 5/13 moving-average crossover on AAPL and MSFT with five basis points of cost.”</p><span class="aw-chip">prepared run</span><span class="aw-chip">edge against costs</span><p class="aw-out">A prepared backtest. It starts only when you confirm it.</p></div>
@@ -97,12 +97,12 @@
 <div class="aw-card"><span class="aw-chip">Copy a fund, then try to improve it</span><p class="aw-ask">“Rebuild ARK's latest public holdings and propose an improvement.”</p><span class="aw-chip">public 13F filings</span><span class="aw-chip red">held-back test</span><p class="aw-out">Only part of the fund can be matched, so the copy is partial. The proposed improvement failed its held-back test and was not promoted.</p></div>
 </div></div>
 <div class="aw-group"><h3>Risk and limits</h3><div class="aw-grid3">
-<div class="aw-card"><span class="aw-chip">Day-trading limits</span><p class="aw-ask">“How much can I still lose today before my limits lock?”</p><span class="aw-chip red">daily loss lock</span><span class="aw-chip red">regular hours</span><p class="aw-out">It points you to your limits page. The Assistant cannot read or change limits; only the account owner can.</p></div>
+<div class="aw-card"><span class="aw-chip">Day-trading limits</span><p class="aw-ask">“How much can I still lose today before my limits lock?”</p><span class="aw-chip red">daily loss lock</span><span class="aw-chip red">regular hours</span><p class="aw-out">It points you to your limits page. The Assistant cannot read or change limits; only the account owner can.</p><a class="aw-watch" href="platform.html#demo-protect">Watch a 2% limit refuse a trade</a></div>
 <div class="aw-card"><span class="aw-chip">Risk overruled the AI</span><p class="aw-ask">“The AI said BUY. Why didn't it trade?”</p><span class="aw-chip red">trailing stop</span><span class="aw-chip red">daily loss stop</span><p class="aw-out">The stops overruled the recorded BUY, and a data-provider failure stopped the order from being sent.</p></div>
 </div></div>
 <div class="aw-group"><h3>Learn from losses</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Draft a fix</span><p class="aw-ask">“Draft skills from this run's losses.”</p><span class="aw-chip">closed trades (your runs only)</span><span class="aw-chip">loss review</span><p class="aw-out">It recommends an existing skill when one fits, or drafts a new one. Drafts stay unsaved until you save them, and only a signed-in person can approve one.</p></div>
-<div class="aw-card"><span class="aw-chip">Did the fix pass?</span><p class="aw-ask">“Did the proposed fix for the February loss pass validation?”</p><span class="aw-chip">walk-forward test</span><span class="aw-chip red">held-back test</span><p class="aw-out">One loss, one proposed change, a missed held-back test. 0 approvals, 0 promotions.</p></div>
+<div class="aw-card"><span class="aw-chip">Did the fix pass?</span><p class="aw-ask">“Did the proposed fix for the February loss pass validation?”</p><span class="aw-chip">walk-forward test</span><span class="aw-chip red">held-back test</span><p class="aw-out">One loss, one proposed change, a missed held-back test. 0 approvals, 0 promotions.</p><a class="aw-watch" href="#demo-learn">Watch a fix fail its test</a></div>
 </div></div>
 <div class="aw-group"><h3>Operations</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Reconcile positions</span><p class="aw-ask">“Reconcile my paper positions with the broker records for this run.”</p><span class="aw-chip">trading records</span><span class="aw-chip">reconciliation breaks</span><p class="aw-out">The breaks it found and a proposed plan for you to review. It reads; it does not change records.</p></div>
@@ -110,9 +110,53 @@
 <div class="aw-card"><span class="aw-chip">Compare two runs</span><p class="aw-ask">“Compare these two runs: which one took more risk for its return?”</p><span class="aw-chip">run comparison</span><p class="aw-out">A side-by-side with exact numbers and where each came from.</p></div>
 </div></div>
 <div class="aw-group"><h3>Memory</h3><div class="aw-grid3">
-<div class="aw-card"><span class="aw-chip">Remember a preference</span><p class="aw-ask">“Remember that I want numbers first and plain words.”</p><span class="aw-chip green">your approval</span><p class="aw-out">Nothing is saved until you approve it, signed in. A preference changes how it answers, never what it is allowed to do.</p></div>
+<div class="aw-card"><span class="aw-chip">Remember a preference</span><p class="aw-ask">“Remember that I want numbers first and plain words.”</p><span class="aw-chip green">your approval</span><p class="aw-out">Nothing is saved until you approve it, signed in. A preference changes how it answers, never what it is allowed to do.</p><a class="aw-watch" href="#demo-remember">Watch a note wait for approval</a></div>
 </div></div>
 <p class="aw-note">Examples run in paper mode or on recorded runs. They show the kind of question and the kind of answer; they are not investment advice.</p>
+</div>
+</section>
+<section class="section aw-recordings" id="see-it-work" aria-labelledby="see-it-work-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">See it work</p>
+<h2 id="see-it-work-title">Question, skill, result, risk rules, your decision.</h2>
+<p>Short animated illustrations with made-up data. Each shows the question in plain words, the skill the Assistant picks and why, what comes back, what the risk rules decide, and what you approve or refuse. Two more are on the Platform page: <a href="platform.html#demo-protect">a loss limit refusing a trade</a> and <a href="platform.html#demo-watch">an alert drafting a paper proposal</a>.</p>
+</div>
+<div class="aw-demos">
+<article class="aw-demo" id="demo-find">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: A trader asks which stocks just broke out on strong volume; the Assistant runs a breakout scan" controls="" playsinline="" poster="assets/demos/assistant-find-poster.jpg" preload="none">
+<source src="assets/demos/assistant-find.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-find.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<p class="aw-job">Demo 1 · illustration, made-up data</p>
+<h3>Find: “Which stocks just broke out on strong volume?”</h3>
+<p>The Assistant picks a market scan and reads the rule back in plain words: a close above the recent trading range, on volume above the 20-day average. Two of eight watchlist stocks match, and one that broke out on weak volume is left out. The scan saves nothing and places no order.</p>
+<p class="aw-decides"><strong>You decide:</strong> save the scan as an alert, or leave it. Here the trader saves it.</p>
+</article>
+<article class="aw-demo" id="demo-choose-skill">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: The skill finder finds and explains the skill that caps an order by trading volume" controls="" playsinline="" poster="assets/demos/assistant-choose-skill-poster.jpg" preload="none">
+<source src="assets/demos/assistant-choose-skill.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-choose-skill.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<p class="aw-job">Demo 3 · illustration, made-up data</p>
+<h3>Choose a skill: cap an order by trading volume</h3>
+<p>To keep an order from moving the price, the trader asks which skill caps an order by average volume participation. The skill finder matches words in the question to skill titles and explains the top match: an order stays under a set share of the stock's average daily trading value. Its label is Planned, so it is not yet usable, and the lookup runs nothing.</p>
+<p class="aw-decides"><strong>You decide:</strong> open the skill's entry, or ask about another. Nothing ran, so there is nothing to approve.</p>
+</article>
+<article class="aw-demo" id="demo-learn">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: A loss leads to a drafted fix that fails its test on unseen data and is not promoted" controls="" playsinline="" poster="assets/demos/assistant-learn-poster.jpg" preload="none">
+<source src="assets/demos/assistant-learn.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-learn.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<p class="aw-job">Demo 5 · illustration, made-up data</p>
+<h3>Learn: a drafted fix fails its test on unseen data</h3>
+<p>After a losing paper run, the Assistant reads the closed trades and drafts one change to one setting. On a held-back period it never saw, the change does worse after costs. It fails the test, so it cannot be promoted, by the Assistant or by the owner.</p>
+<p class="aw-decides"><strong>You decide:</strong> reject the draft. The current version keeps running, and the failed test stays on record.</p>
+</article>
+</div>
 </div>
 </section>
 <section class="section aw-recordings" id="recordings" aria-labelledby="recordings-title">
@@ -151,7 +195,7 @@
 <div class="aw-links"><a href="skills.html#skill-recordings">See a skill chosen, run and written from scratch</a><a href="skills.html#limits">See risk rules overrule the AI</a></div>
 </div>
 </section>
-<section class="section band">
+<section class="section band" id="memory">
 <div class="container split">
 <div>
 <p class="eyebrow">Memory</p>
@@ -161,6 +205,21 @@
 <p>Ask the Assistant to remember a preference, such as numbers first or plain words, and it proposes a note. Nothing is kept until you approve it while signed in. A remembered preference changes how it answers, never what it is allowed to do.</p>
 <p>When it searches past conversations, it searches only your own.</p>
 </div>
+</div>
+<div class="container aw-recordings">
+<article class="aw-demo aw-demo-solo" id="demo-remember">
+<div class="aw-demo-frame"><video aria-label="Animated illustration with made-up data: A trader asks the Assistant to remember a preference, which is saved only after approval" controls="" playsinline="" poster="assets/demos/assistant-remember-poster.jpg" preload="none">
+<source src="assets/demos/assistant-remember.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="assets/demos/assistant-remember.vtt" srclang="en"/>
+This video is unavailable in this browser.
+</video></div>
+<div class="aw-demo-copy">
+<p class="aw-job">Demo 6 · illustration, made-up data</p>
+<h3>Remember: “I never hold through earnings”</h3>
+<p>The Assistant proposes the note and saves nothing. The note waits on the preferences page until the signed-in owner approves it. A saved note shapes answers; it is never a permission or a risk rule.</p>
+<p class="aw-decides"><strong>You decide:</strong> approve or discard. Here the trader approves it, and it can be removed later.</p>
+</div>
+</article>
 </div>
 </section>
 <section class="section">
@@ -179,7 +238,8 @@
 </div>
 </section>
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
+<script src="aw-demos.js?v=1"></script>
 </body>
 </html>

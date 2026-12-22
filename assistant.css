@@ -55,3 +55,22 @@
 .aw-job { margin:14px 0 2px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#075644; }
 .aw-job + h3 { margin-top:2px !important; }
 .aw-note a, .aw-links a, .aw-loop a, .aw-recordings .pricing-copy a { color:#075644; text-decoration:underline; text-underline-offset:3px; }
+
+/* Assistant demos: square animated illustrations with made-up data */
+.aw-demos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; margin-top:24px; }
+.aw-demo { --aw-green:#075644; background:#fafaf4; border:1px solid #cad8ce; border-radius:18px; padding:14px 14px 18px; }
+.aw-demo h3 { margin:2px 0 8px; font-size:20px; line-height:1.25; color:#142321; }
+.aw-demo p { font-size:15px; line-height:1.5; color:#40564b; margin:0 0 8px; }
+.aw-demo-frame { position:relative; border-radius:12px; overflow:hidden; border:1px solid #cad8ce; background:#eef2eb; }
+.aw-demo-frame video { display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; background:#fafaf4; }
+.aw-demo .aw-job { color:#896117; font-size:13px; line-height:1.4; margin:14px 0 4px; }
+.aw-demo-solo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:center; margin-top:28px; }
+.aw-demo-solo .aw-demo-copy h3 { font-size:24px; }
+.aw-demo-solo .aw-demo-copy p { font-size:16px; }
+.aw-replay { position:absolute; inset:auto 12px 56px auto; padding:10px 18px; border-radius:999px; border:0; background:#075644; color:#fff; font:700 15px/1 inherit; cursor:pointer; box-shadow:0 6px 18px rgba(20,35,33,.25); }
+.aw-replay[hidden] { display:none !important; }
+.aw-card .aw-watch { display:inline-block; margin-top:10px; font-weight:700; color:#075644; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width: 900px) {
+  .aw-demos, .aw-demo-solo { grid-template-columns:1fr; }
+  .aw-demo h3 { font-size:19px; }
+}
