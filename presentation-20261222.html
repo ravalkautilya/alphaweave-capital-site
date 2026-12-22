@@ -428,7 +428,7 @@
   AlphaWeave is an <strong>institutional allocation intelligence system</strong>
   that measures, governs, and improves systematic trading decisions, with AI/PSM as a controlled
   execution overlay. The LLM contributes through action review, duration control, sizing, and
-  risk response; the system makes those contributions measurable by proving which layer added value.
+  risk response; the system makes those contributions measurable by comparing runs with and without each layer, so you can see where value was added in the periods tested.
 </p>
 <p>
   Popularity in open-source trading projects is not the same as demonstrated alpha. A bot framework,
@@ -618,7 +618,7 @@ flowchart TB
 <p>AlphaWeave retains investment decisions and PSM sizing. Its scoped paper bridge now returns reconciled allocation evidence to decision analysis, constructs share targets using LEAN, and checks proposed trades against account holdings and pending orders. Portfolio construction supports final AlphaWeave weights, equal weighting, and opt-in native LEAN confidence, sector, risk-parity, mean-variance and Black-Litterman choices. Model inputs and raw/bounded weights are retained with the request; optimization requires fresh synchronized history. Run Setup exposes investment requirements in the existing run YAML. The normal portfolio stage selects an allocation method using explicit input precedence and available historical evidence, then retains existing conviction sizing and risk checks. Selection rationale is recorded; frozen-decision replays still preserve their input tape. The shared application allocator uses the existing statistical runtime; native LEAN construction remains available for explicit engine requests.</p>
 <p>Versioned controls include minimum and maximum weights per asset, gross and net exposure, cash reserves and a drawdown entry halt. Minimum weights apply to nonzero allocations; a full exit to zero is allowed. Target batches are checked and reserved atomically, and checks run again before placement. Native construction requires exclusive allocation ownership of its selected symbols.</p>
 <p>Optional exposure groups cover configured sectors, issuers or countries; sleeve and strategy caps aggregate allocations across runs. Native LEAN one-day normal-model VaR checks combined portfolio returns and pending-fill scenarios before order placement. Limits, confidence, lookback and history freshness are explicit; unavailable or state-mismatched evidence prevents placement. VaR is an estimate, not a guaranteed loss ceiling.</p>
-<p>Durable requests, risk explanations and fills support review; authenticated target reports remain available to the GUI and Assistant. Actual-engine tests verify all five additional allocation choices, target conversion and native VaR calculations. Bounds apply after allocation and can change the model objective; optimizer failures are rejected. Execution supports the internal simulator or opt-in Alpaca paper wiring with Alpaca data; the Alpaca plugin, its entitlement and authenticated account/feed checks remain deployment prerequisites. Real-money trading is not enabled.</p>
+<p>Durable requests, risk explanations and fills support review; authenticated target reports remain available to the GUI and Assistant. Actual-engine tests verify all five additional allocation choices, target conversion and native VaR calculations. Bounds apply after allocation and can change the model objective; optimizer failures are rejected. Execution supports the internal simulator or opt-in Alpaca paper wiring with Alpaca data; the Alpaca plugin, its entitlement and authenticated account/feed checks remain deployment prerequisites. This LEAN route sends paper orders only.</p>
 </details>
 <ul>
 <li><b>Coordinated selection:</b> candidate asset and strategy groups connect what to trade with which strategy should trade it, within a reusable sleeve structure.</li>
@@ -2073,7 +2073,7 @@ export DATA_SIM_PROFILES_YAML="data_simulator_profiles_aggressive.yaml"</code></
 <section id="tradecrew">
 <h2>TradeCrew: Live / Paper Trading Orchestration Layer</h2>
 <p>
-<strong>TradeCrew</strong> is AlphaWeave's trading orchestrator. It runs on paper by default, and live orders are refused unless the operator deliberately enables them.
+<strong>TradeCrew</strong> is AlphaWeave's trading orchestrator. It runs on paper by default. The controls for live orders are built in, and live orders are refused until the firm running AlphaWeave switches them on.
     It runs the decision stack in a <strong>sleeve-first</strong> execution pattern,
     supports <strong>dry run, simulate and paper</strong> modes, and coordinates
     strategy selection, asset selection, per-asset execution, sleeve-level portfolio construction,
@@ -2876,7 +2876,8 @@ flowchart TD
 <li>A protective stop with every entry, during regular US market hours only.</li>
 <li>New entries are refused when a limit is reached. These rules never block exits.</li></ul></div>
 <div class="card"><div class="title">Live trading</div><ul>
-<li>Live orders are refused unless the operator deliberately enables them.</li>
+<li>Live orders are off by default. They are refused until the firm running AlphaWeave switches them on.</li>
+<li>Every result on this site comes from paper runs, backtests or sample data. None of it is a real-money result.</li>
 <li>A platform-wide kill switch refuses new live orders, exits included. It does not close positions or cancel orders already placed.</li></ul></div>
 </div>
 <p class="caption">The protective stop is sent with the entry on the Alpaca paper stock route. It has been tested against a simulated broker. Testing at the paper venue itself is still to do.</p>
@@ -2946,7 +2947,7 @@ flowchart TD
 <section id="limits">
 <h2>What It Does Not Do Today</h2>
 <ul>
-<li><strong>It does not trade live by default.</strong> Live orders are refused unless the operator deliberately enables them.</li>
+<li><strong>It does not trade live by default.</strong> Live orders are refused until the firm running AlphaWeave switches them on, and this site shows no real-money results.</li>
 <li><strong>News headlines and company financials do not influence live trades.</strong> In backtest and paper runs, a few approved figures can inform the AI proposal. The risk checks still run afterwards.</li>
 <li><strong>No skill is qualified for trading,</strong> and passing a software test does not make it so.</li>
 <li><strong>It does not rewrite its own rules.</strong> A person approves every change to a strategy.</li>
