@@ -30,6 +30,7 @@
 <a aria-label="AlphaWeave Capital home" class="brand" href="./"><img alt="AlphaWeave Capital" height="62" src="assets/alphaweave-brand.svg?v=brand-colors-2" width="240"/></a>
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
+<a href="assistant.html">Assistant</a>
 <a href="platform.html">Platform</a><a href="skills.html">Skills</a>
 <a href="pricing.html">Pricing</a>
 <a aria-current="page" href="podcasts.html">Podcasts</a>
@@ -110,15 +111,14 @@
 <article class="podcast-episode-card alpha-case-card">
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Alpha case</span><span class="episode-badge">Report review</span></div>
-<h3>Actual Run Forensics: September 12-18, 2024.</h3>
-<p>The case starts with a static COIN/NVDA buy-and-hold book, then compares strategy review, asset switching, and AI/PSM overlay behavior. The strategy selector evaluated macd crossover as a shadow candidate, but the active strategy remained buy-and-hold; the meaningful changes came from asset selection and the executed overlay path.</p>
+<h3>Case study: one week in September 2024, stage by stage.</h3>
+<p>A narrated review of one recorded backtest week. It starts from a simple buy-and-hold book of two stocks and walks through the run's reports one stage at a time (strategy review, asset switching, then AI sizing) to show which stage changed the result. The decision audit and risk summaries are on screen.</p>
 <ul class="episode-points">
-<li>Static baseline: buy-and-hold COIN/NVDA</li>
-<li>Baseline strategy: buy-and-hold</li>
-<li>Strategy candidate before asset switching: macd crossover, not activated</li>
-<li>Asset switching: selected a broader asset book</li>
-<li>AI/PSM overlay: changed the executed participation path</li>
-<li>Report evidence: P and L dashboard, risk summaries, PSM ledger, and decision audit</li>
+<li>Starting point: buy-and-hold on COIN and NVDA</li>
+<li>Strategy review: a MACD candidate was tested but not switched on</li>
+<li>Asset switching: a broader set of stocks was chosen</li>
+<li>AI sizing: changed when positions were entered and exited</li>
+<li>On screen: profit-and-loss path, decision audit, sizing ledger and risk summaries</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -134,15 +134,14 @@
 <article class="podcast-episode-card alpha-case-card">
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Alpha case</span><span class="episode-badge">Capital reports</span></div>
-<h3>January 8-15, 2025 Capital Forensics Report.</h3>
-<p>This case is focused on capital reports only: staged P and L, position risk summary, decision risk summary, and the AI/PSM capital evidence. It starts with a static COIN/NVDA buy-and-hold book and shows how asset selection protected capital while the AI/PSM overlay remained conservative.</p>
+<h3>Case study: one week in January 2025, capital reports only.</h3>
+<p>A narrated review of one recorded backtest week, using only the capital reports: profit and loss by stage, the position and decision risk summaries, and the AI sizing ledger. It starts from a buy-and-hold book of two stocks and shows that the asset stage did most of the protecting while AI sizing made no size change.</p>
 <ul class="episode-points">
-<li>Starting capital: $1.0M</li>
-<li>Static baseline: buy-and-hold COIN/NVDA</li>
-<li>Strategy stage: no active strategy switch</li>
-<li>Asset stage: main capital protection</li>
-<li>AI/PSM overlay: reviewed the path with no executable resize</li>
-<li>Report evidence: staged P and L, position risk, decision risk, and PSM ledger</li>
+<li>Starting point: buy-and-hold on COIN and NVDA, simulated capital</li>
+<li>Strategy stage: no switch</li>
+<li>Asset stage: where most of the protection came from</li>
+<li>AI sizing: reviewed the path and made no size change</li>
+<li>On screen: staged profit and loss, position and decision risk summaries, sizing ledger</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -158,14 +157,13 @@
 <article class="podcast-episode-card alpha-case-card" id="trade-dashboard-specimen-play-forward">
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Dashboard specimen</span><span class="episode-badge">Play-forward replay</span></div>
-<h3>Trade Dashboard Specimen: Play-Forward Blotter.</h3>
-<p>This replay follows one directional sleeve from measured start: strategy state, asset switching, grouped BUY and SELL rotations, PSM-driven RESIZE events, changing risk-capped weights, and populated risk metrics. PSM means position size multiple.</p>
+<h3>Replay: one sleeve played forward, trade by trade.</h3>
+<p>A narrated screen recording of the play-forward trade blotter. One sleeve of stocks is stepped forward in time: buys, sells and size changes appear on the chart, the weights move but stay inside their risk caps, and the decision record and risk cards update at each step.</p>
 <ul class="episode-points">
-<li>Run id: trade_dashboard_specimen_20260903_082451</li>
-<li>Measured start: February 2, 2026 at 13:30</li>
-<li>Execution mix: 6 BUY, 3 SELL, and 3 RESIZE tracker events</li>
-<li>Risk-capped weights change across 20 allocation snapshots</li>
-<li>Risk cards are populated: PSM, drawdown, annual return, Sharpe, exposure, and capital</li>
+<li>Starts from February 2, 2026, in a simulated run</li>
+<li>Buys, sells and size changes marked on the chart</li>
+<li>Weights change step by step and stay inside risk caps</li>
+<li>Decision record and risk cards update with each step</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -185,20 +183,19 @@
 <div class="section-heading" id="presentation-walkthrough">
 <p class="eyebrow">Presentation walkthrough</p>
 <h2>AlphaWeave Capital presentation walkthrough.</h2>
-<p>This video is a deck review, not a dated alpha case. It walks through the current presentation section by section and states the conclusion of each section, including sampled-window returns, drawdown deltas, compact AI/PSM contribution, policy governance, simulator feedback, and the next-stage roadmap.</p>
+<p>This video is a deck review, not a dated case. It scrolls through the August 2026 presentation section by section.</p>
 </div>
 <article class="podcast-episode-card alpha-case-card" id="presentation-20260816-walkthrough">
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Presentation</span><span class="episode-badge">Deck walkthrough</span></div>
-<h3>AlphaWeave Capital Presentation Walkthrough.</h3>
-<p>This episode walks through the current presentation and states the findings: total sampled-window improvement, which layers added or hurt returns, where drawdown was reduced, why compact AI/PSM is measured over policy, and how the roadmap turns that evidence into policy simplification.</p>
+<h3>Presentation walkthrough, section by section.</h3>
+<p>A narrated scroll through the August 2026 presentation (the For Nerds page): the summary, the controls on strategy AI, the trade orchestration layer, mandate checks for each sleeve, and the next-stage roadmap. It explains how the system is built; it is not a product recording.</p>
 <ul class="episode-points">
 <li>Presentation version: August 16, 2026</li>
-<li>Total sampled-window improvement: +6.97%</li>
-<li>Return attribution: strategy +2.68%, asset -1.01%, AI execution/review +5.29%</li>
-<li>Compact AI/PSM is the preferred measured LLM path</li>
-<li>Drawdown deltas are discussed alongside return pickup</li>
-<li>Report evidence and simulator replay anchor the improvement loop</li>
+<li>How strategy, asset and AI sizing decisions are separated</li>
+<li>Controls that limit what the AI may change</li>
+<li>How each sleeve's mandate is checked</li>
+<li>What is planned next</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -225,11 +222,11 @@
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Episode 01</span><span class="episode-badge">Background</span></div>
 <h3>Why Finding Alpha Is Harder Than Generating Signals</h3>
-<p>Signals are only the beginning. This episode frames the real allocation problem: deciding whether a signal deserves capital, how it should be sized, and how to prove the decision added value.</p>
+<p>An animated explainer. A buy, sell or hold signal is not yet a decision: the episode separates the signal from the capital decision, shows why a result has to be explained and not just profitable, and why every claim needs a record behind it.</p>
 <ul class="episode-points">
 <li>Signal versus capital decision</li>
-<li>Baseline, strategy, asset, and AI attribution</li>
-<li>Why positive return alone is not proof of alpha</li>
+<li>Why a profit alone does not prove skill</li>
+<li>Make every claim checkable</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -243,11 +240,11 @@
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Episode 02</span><span class="episode-badge">Background</span></div>
 <h3>Alpha Needs a Benchmark, Not Always a Hedge</h3>
-<p>Market neutrality is useful, but not mandatory. This episode explains how directional strategies can still be judged honestly using a baseline, index, sector proxy, or beta-aware comparison.</p>
+<p>An animated explainer. A directional strategy can be judged fairly without a hedge: pick the right comparison (an index, a sector, or the spread for paired trades) and record each benchmark so the story stays honest.</p>
 <ul class="episode-points">
-<li>Directional versus market-neutral evidence</li>
-<li>Benchmarking instead of storytelling</li>
-<li>Spread, hedge, net, gross, and beta diagnostics</li>
+<li>Pick the right comparison</li>
+<li>A raw return is not the same as an edge</li>
+<li>Record every benchmark</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -261,11 +258,11 @@
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Episode 03</span><span class="episode-badge">Background</span></div>
 <h3>The Four Layers of Allocation Alpha</h3>
-<p>This episode introduces the staged framework: static baseline, strategy selection, asset selection, and AI-assisted review with position size multiple behavior.</p>
+<p>An animated explainer. The four layers (a fixed starting book, strategy choice, asset choice, and AI sizing) and how to rebuild the result layer by layer, so no layer takes credit it did not earn.</p>
 <ul class="episode-points">
 <li>What changed in the run?</li>
 <li>Which layer actually helped?</li>
-<li>How staged attribution prevents false credit</li>
+<li>If you cannot isolate the layer, you have not found the edge</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -279,11 +276,11 @@
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Episode 04</span><span class="episode-badge">Background</span></div>
 <h3>When AI Should Stay Out of the Trade</h3>
-<p>AI should not override clean strategy signals with weak confidence. This episode explains the do-no-harm rule: preserve exposure when the current model response is not strong enough to improve it.</p>
+<p>An animated explainer. A weak AI opinion should not overturn a strong strategy signal. It shows the sizing dial (the size the AI suggests versus the final size after risk caps), why a weak new reading should not undo an earlier accepted change, and why the final portfolio event is the record that counts.</p>
 <ul class="episode-points">
-<li>Weak AI should not erase strong strategy evidence</li>
-<li>PSM as the capital dial</li>
-<li>Final portfolio events as the source of truth</li>
+<li>Weak AI should not erase a strong signal</li>
+<li>Suggested size versus final size after risk caps</li>
+<li>The final portfolio event is the record that counts</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -297,11 +294,11 @@
 <div class="episode-copy">
 <div class="episode-kicker"><span class="episode-number">Episode 05</span><span class="episode-badge">Background</span></div>
 <h3>The Honest Backtest Is a Flight Recorder</h3>
-<p>A performance number is not enough. This episode focuses on audit trails, cache validation, final portfolio events, and the evidence needed to trust what a run claims.</p>
+<p>An animated explainer. A backtest should work like a flight recorder: record each decision, sizing step and portfolio event, so the run can be replayed, debugged and trusted.</p>
 <ul class="episode-points">
-<li>Decision records and run evidence</li>
-<li>Cache hits, fallbacks, and model calls</li>
-<li>Why attribution needs inspectable state transitions</li>
+<li>Record the whole decision path</li>
+<li>Trust the event log first</li>
+<li>Make debugging repeatable</li>
 </ul>
 </div>
 <div class="video-frame podcast-video-frame">
@@ -325,7 +322,7 @@
 </div>
 </section>
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=1"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -65,6 +66,7 @@
 <a aria-current="page" aria-label="AlphaWeave Capital home" class="brand" href="./"><img alt="AlphaWeave Capital" height="62" src="assets/alphaweave-brand.svg?v=brand-colors-2" width="240"/></a>
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a aria-current="page" href="./">Home</a>
+<a href="assistant.html">Assistant</a>
 <a href="platform.html">Platform</a><a href="skills.html">Skills</a>
 <a href="pricing.html">Pricing</a>
 <a href="podcasts.html">Podcasts</a>
@@ -79,12 +81,63 @@
 <section aria-labelledby="hero-title" class="hero">
 <div aria-hidden="true" class="hero-ribbon"></div>
 <div class="hero-copy">
-<p class="eyebrow">Allocation intelligence software for systematic trading teams</p>
-<h1 id="hero-title">Optimize your<br/>trading strategy<br/>for peak performance.</h1>
-<p class="intro">AlphaWeave Capital is plug-and-play allocation intelligence software for systematic trading teams. It connects to the data, models, risk controls, execution records, and reporting components institutions already use, then helps decide which assets, strategies, sleeves, and AI-assisted sizing changes deserve capital.</p>
-<div class="hero-actions"><a class="button" data-content-icon="contact" href="contact.html"><svg aria-hidden="true" class="action-icon" data-icon="contact" focusable="false" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 5l9 8 9-8"></path></svg>Book a walkthrough <span aria-hidden="true">→</span></a><a class="button secondary" data-content-icon="workflow" href="platform.html"><svg aria-hidden="true" class="action-icon" data-icon="workflow" focusable="false" viewBox="0 0 24 24"><path d="M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M9 6h9v9"></path></svg>See the platform</a></div>
+<p class="eyebrow">AI Assistant for systematic traders</p>
+<h1 id="hero-title">Ask. It researches and proposes.<br/>Risk decides.<br/>You approve.</h1>
+<p class="intro">The AlphaWeave Assistant reads markets, filings and your own runs, cites what it used, and proposes changes with named skills. Fixed risk rules check every proposal and can overrule it, and nothing changes until you approve. Underneath, AlphaWeave Capital connects to the data, models, risk controls, execution records and reports your team already uses.</p>
+<div class="hero-actions"><a class="button" href="assistant.html">Meet the Assistant <span aria-hidden="true">→</span></a><a class="button secondary" data-content-icon="contact" href="contact.html"><svg aria-hidden="true" class="action-icon" data-icon="contact" focusable="false" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 5l9 8 9-8"></path></svg>Book a walkthrough <span aria-hidden="true">→</span></a><a class="button secondary" data-content-icon="workflow" href="platform.html"><svg aria-hidden="true" class="action-icon" data-icon="workflow" focusable="false" viewBox="0 0 24 24"><path d="M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M9 6h9v9"></path></svg>See the platform</a></div>
 </div>
 <figure class="hero-art market-history"><div class="market-scene"><img alt="AlphaWeave assistant presenting NVIDIA price history" class="market-assistant" src="assets/alphaweave-chart-assistant.png"/><img alt="NVIDIA daily candlesticks, 20-day Bollinger Bands and upper/lower band breakout markers, October to December 2025." class="market-chart" height="400" src="assets/nvda-history-2025.svg?v=2" width="610"/></div><figcaption>Oct-Dec 2025 daily candles, USD · <a href="https://finance.yahoo.com/quote/NVDA/history/">Yahoo Finance</a> · <a href="assets/nvda-history-2025.json">View source data</a><br/>Bollinger Bands (20, 2). Markers show historical band crossings, not executed trades.</figcaption></figure>
+</section>
+<section class="restored-home section aw-loop-section" aria-labelledby="loop-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">How it works</p>
+<h2 id="loop-title">One loop: research, propose, decide, approve, learn.</h2>
+</div>
+<ol class="aw-loop">
+<li><span class="aw-n">1</span><strong>The Assistant researches</strong><span class="aw-d">Plain-word questions. Answers cite market data, filings, news and your runs.</span><a href="assistant.html">Examples</a></li>
+<li><span class="aw-n">2</span><strong>AI proposes, using skills</strong><span class="aw-d">Named, versioned research methods. Every proposal says which it used.</span><a href="skills.html">About skills</a></li>
+<li><span class="aw-n">3</span><strong>Risk decides</strong><span class="aw-d">Stops, loss limits and size caps run as fixed rules and can overrule the AI.</span><a href="platform.html#risk-decides">See the checks</a></li>
+<li><span class="aw-n">4</span><strong>You approve</strong><span class="aw-d">A signed-in person approves. Shared keys and the Assistant cannot.</span><a href="platform.html#you-approve">Who can approve</a></li>
+<li><span class="aw-n">5</span><strong>It learns from losses</strong><span class="aw-d">A loss review, one proposed change, a test on held-back data. Fail means no change.</span><a href="assistant.html#recordings">Watch it</a></li>
+</ol>
+</div>
+</section>
+<section class="restored-home section band aw-examples" aria-labelledby="ask-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Ask the Assistant</p>
+<h2 id="ask-title">Three things people ask first.</h2>
+</div>
+<div class="aw-grid3">
+<div class="aw-card"><span class="aw-chip">Research</span><p class="aw-ask">“What's driving NVDA this month, and is volatility unusual?”</p><span class="aw-chip">news and earnings</span><span class="aw-chip">volatility check</span><p class="aw-out">A summary with its sources and a volatility reading. Research only: no proposal, no order.</p></div>
+<div class="aw-card"><span class="aw-chip">Risk</span><p class="aw-ask">“The AI said BUY. Why didn't it trade?”</p><span class="aw-chip red">trailing stop</span><span class="aw-chip red">daily loss stop</span><p class="aw-out">Fixed stops overruled the recorded BUY, and a data-provider failure stopped the order from being sent.</p></div>
+<div class="aw-card"><span class="aw-chip">Learn</span><p class="aw-ask">“Draft skills from this run's losses.”</p><span class="aw-chip">closed trades (your runs only)</span><span class="aw-chip">edge against costs</span><p class="aw-out">When costs caused the losses, it points to an existing skill. New ideas become drafts that only a signed-in person can approve.</p></div>
+</div>
+<div class="aw-links"><a href="assistant.html">See every example, grouped by job</a></div>
+</div>
+</section>
+<section class="restored-home section aw-examples" aria-labelledby="says-no-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">It learns from losses, and says no</p>
+<h2 id="says-no-title">A loss becomes a test, not a quiet change.</h2>
+</div>
+<div class="aw-grid2">
+<p>After a losing day, AlphaWeave records the loss, reviews what went wrong and proposes one specific change. The change is then tested on periods it was not tuned on, plus a stretch of data held back untouched.</p>
+<p>In the recorded replay, the proposed change missed on the held-back data. Result: 0 approvals, 0 promotions. A change that passes still needs 20 days of paper trading and a person's sign-off.</p>
+</div>
+<div class="hero-actions"><a class="button secondary" href="assistant.html#recordings">Watch the recordings</a></div>
+</div>
+</section>
+<section class="restored-home section" aria-labelledby="runs-on-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">What the loop runs on</p>
+<h2 id="runs-on-title">Allocation, sizing and reporting underneath.</h2>
+<p>The Assistant's proposals sit on the same allocation engine as before: strategy and asset selection, sleeve limits, sizing and reports.</p>
+</div>
+</div>
 </section>
 <nav aria-label="Explore platform capabilities" class="feature-strip">
 <a href="platform.html"><svg aria-hidden="true"><use href="#icon-chart"></use></svg><span>Multi-asset<br/>allocation</span></a>
@@ -213,48 +266,48 @@
 <div class="section-heading video-heading">
 <p class="eyebrow">Animated explainers</p>
 <h2>Show the allocation intelligence layer in motion.</h2>
-<p>Each narrated Remotion video gives a plain-English view of how AlphaWeave Capital turns trading ideas into governed, risk-aware allocation decisions.</p>
+<p>Short narrated animations of the allocation engine underneath the Assistant. They explain ideas; they are not recordings of the app.</p>
 </div>
 <div class="video-gallery">
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital allocation layer explainer" controls="" poster="assets/alphaweave-capital-explainer-poster.png?v=20260928-light" preload="none">
+<video aria-label="Animated explainer: from a trading signal to a capital decision in five steps" controls="" poster="assets/alphaweave-capital-explainer-poster.png?v=20260928-light" preload="none">
 <source src="assets/alphaweave-capital-explainer.mp4?v=20260928-light" type="video/mp4"/>
-                The AlphaWeave Capital allocation explainer will appear here after the Remotion render is exported.
+                This video is unavailable in this browser.
               </video>
 </div>
-<h3>Allocation intelligence layer</h3>
-<p>How AlphaWeave Capital reviews signals, assets, strategies, risk, sizing, and outcomes before capital moves.</p>
+<h3>From signal to capital decision, in five steps</h3>
+<p>A model's buy, sell or hold idea is reviewed against evidence and history, checked against mandate, drawdown, liquidity and exposure limits, sized, and saved as a record for the next decision.</p>
 </article>
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital strategy switching explainer" controls="" poster="assets/alphaweave-strategy-switching-poster.png?v=20260928-light" preload="none">
+<video aria-label="Animated explainer: switching strategies only when the evidence earns it" controls="" poster="assets/alphaweave-strategy-switching-poster.png?v=20260928-light" preload="none">
 <source src="assets/alphaweave-strategy-switching.mp4?v=20260928-light" type="video/mp4"/>
-                The strategy switching explainer will appear here after the Remotion render is exported.
+                This video is unavailable in this browser.
               </video>
 </div>
-<h3>Strategy switching</h3>
-<p>How the system compares an incumbent strategy to candidates and switches only when evidence, persistence, and executable signal difference are clean.</p>
+<h3>Switch strategies only when the evidence earns it</h3>
+<p>A buy-and-hold strategy stays in charge while a MACD candidate runs in the background. The candidate takes over only after it shows a better, lasting edge and would actually change what is traded.</p>
 </article>
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital asset switching explainer" controls="" poster="assets/alphaweave-asset-switching-poster.png?v=20260928-light" preload="none">
+<video aria-label="Animated explainer: moving capital toward assets that fit the strategy" controls="" poster="assets/alphaweave-asset-switching-poster.png?v=20260928-light" preload="none">
 <source src="assets/alphaweave-asset-switching.mp4?v=20260928-light" type="video/mp4"/>
-                The asset switching explainer will appear here after the Remotion render is exported.
+                This video is unavailable in this browser.
               </video>
 </div>
-<h3>Asset switching</h3>
-<p>How candidate assets are ranked by strategy fit, behavior, risk, liquidity, and contribution before capital is moved.</p>
+<h3>Move capital toward assets that fit the strategy</h3>
+<p>Candidate stocks are scored on how well they suit the current strategy, then checked for drawdown, liquidity and concentration. Only those expected to add to the result are accepted, and removed ones are closed out.</p>
 </article>
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital AI PSM explainer" controls="" poster="assets/alphaweave-ai-psm-poster.png?v=20260928-light" preload="none">
+<video aria-label="Animated explainer: AI adjusts position size inside risk caps" controls="" poster="assets/alphaweave-ai-psm-poster.png?v=20260928-light" preload="none">
 <source src="assets/alphaweave-ai-psm.mp4?v=20260928-light" type="video/mp4"/>
-                The AI/PSM explainer will appear here after the Remotion render is exported.
+                This video is unavailable in this browser.
               </video>
 </div>
-<h3>AI / PSM</h3>
-<p>How AI-assisted review adjusts conviction and size only when evidence is clean and portfolio risk controls allow it.</p>
+<h3>AI adjusts position size; risk limits cap it</h3>
+<p>AI reads market, memory and chart context and suggests whether to keep, raise, cut or exit a position's size. Risk controls cap the change, and each change is measured afterwards to see whether the AI helped.</p>
 </article>
 </div>
 </div>
@@ -329,7 +382,7 @@
 </div>
 </section>
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>

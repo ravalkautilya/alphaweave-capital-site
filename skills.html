@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
 <link rel="stylesheet" href="skills.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -31,6 +32,7 @@
 <a aria-label="AlphaWeave Capital home" class="brand" href="./"><img alt="AlphaWeave Capital" height="62" src="assets/alphaweave-brand.svg?v=brand-colors-2" width="240"/></a>
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
+<a href="assistant.html">Assistant</a>
 <a href="platform.html">Platform</a>
 <a aria-current="page" href="skills.html">Skills</a>
 <a href="pricing.html">Pricing</a>
@@ -65,9 +67,46 @@
 <h2>AI proposes, risk decides, you approve.</h2>
 </div>
 <div class="pricing-copy">
+<p>You can ask for a skill in plain words: the <a href="assistant.html">Assistant</a> finds the right one, explains it and says which skills it used in any proposal.</p>
 <p>A skill can suggest; it cannot act on its own. Whatever it proposes passes through your deterministic risk rules first, and those rules can refuse it outright. What survives is shown to a person, with the evidence behind it, before anything changes in the portfolio.</p>
 <p>Skills are versioned. When a skill changes, the new version is tested on data it has never seen and has to earn its place against the version it would replace, so the routine your desk relies on does not quietly drift.</p>
 </div>
+</div>
+</section>
+<section class="section aw-recordings" id="skill-recordings" aria-labelledby="skill-recordings-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Skills in use</p>
+<h2 id="skill-recordings-title">Pick a skill and run it, or write your own.</h2>
+<p>Narrated screen recordings from the app in paper research mode, on cached historical prices. No account money and no orders.</p>
+</div>
+<div class="video-gallery demo-video-gallery">
+<article class="video-tile" id="video-skill-finder">
+<div class="video-frame">
+<video aria-label="Choosing a moving-average strategy skill and running it on a paper portfolio" controls="" playsinline="" poster="assets/demos/skill-finder-poster.jpg" preload="none">
+<source src="assets/demos/skill-finder.mp4" type="video/mp4"/>
+                This video is unavailable in this browser.
+              </video>
+</div>
+<p class="aw-job">Skill job: choose a skill and run it</p>
+<h3>Choose a strategy skill and run it</h3>
+<p>The person picks a moving-average crossover skill, sets up a 50/50 Apple and Microsoft paper research portfolio with cached prices and trading costs, and runs it. The results show the portfolio curve, costs, the largest drawdown and a losing final day.</p>
+<p class="aw-decides"><strong>You decide:</strong> which skill to run and whether its results deserve a closer look. This is a research calculation, not a funded account.</p>
+</article>
+<article class="video-tile" id="video-strategy-editor">
+<div class="video-frame">
+<video aria-label="Writing a strategy skill in the formula editor, previewing it and saving two versions" controls="" playsinline="" poster="assets/demos/strategy-create-edit-poster.jpg" preload="none">
+<source src="assets/demos/strategy-create-edit.mp4" type="video/mp4"/>
+                This video is unavailable in this browser.
+              </video>
+</div>
+<p class="aw-job">Skill job: write your own skill</p>
+<h3>Write your own strategy skill and keep each version</h3>
+<p>In the strategy formula editor, the person writes buy and sell rules around a 10-bar moving average, has the editor check them, previews them on frozen Apple prices and saves version one. They change the average to 20 bars, preview again and save version two beside the first.</p>
+<p class="aw-decides"><strong>You decide:</strong> whether either version is worth more work. Saving creates a research draft only; it gives no permission to trade, and qualification and approval are separate steps.</p>
+</article>
+</div>
+<div class="aw-links"><a href="assistant.html#recordings">Watch a proposed change fail its test</a></div>
 </div>
 </section>
 <section class="section">
@@ -94,7 +133,7 @@
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section" id="limits">
 <div class="container split">
 <div>
 <p class="eyebrow">Day-trading limits</p>
@@ -109,19 +148,21 @@
 <div class="video-gallery demo-video-gallery">
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="Day-trading limit refusing new orders after the daily loss limit is reached" controls="" muted="" playsinline="" poster="assets/skill-limits-poster.jpg" preload="metadata">
+<video aria-label="A daily loss limit locks a paper account and overrules an AI buy proposal" controls="" muted="" playsinline="" poster="assets/skill-limits-poster.jpg" preload="metadata">
 <source src="assets/skill-limits.webm" type="video/webm"/>
 <source src="assets/skill-limits.mp4" type="video/mp4"/>
                 This video is unavailable in this browser.
               </video>
 </div>
-<h3>A daily loss limit at work</h3>
-<p>A paper account passes its $500 daily loss limit. The account locks, the next order is refused, and an AI buy suggestion is overridden by the same rule.</p>
+<p class="aw-job">Skill: day-trading limits</p>
+<h3>A daily loss limit overrules the AI</h3>
+<p>An owner sets a $500 daily loss limit on a paper account. Two losing trades take the day past it, so the account locks and the next order is refused before it reaches a broker. In a replay, the AI proposes a buy; the daily loss stop overrules it and closes the position, and the half-Kelly cap cuts proposed exposure from 50% to 12.5%.</p>
+<p class="aw-decides"><strong>You decide:</strong> only the account owner can lift the lock. Neither the trader nor the AI can.</p>
 </article>
 </div>
 </div>
 </section>
-<section class="section band">
+<section class="section band" id="learning">
 <div class="container split">
 <div>
 <p class="eyebrow">Learning from losses</p>
@@ -136,14 +177,16 @@
 <div class="video-gallery demo-video-gallery">
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="A recorded loss producing a proposed change that fails validation and is not adopted" controls="" muted="" playsinline="" poster="assets/skill-learning-poster.jpg" preload="metadata">
+<video aria-label="A losing day leads to one proposed change, which fails its test and is not adopted" controls="" muted="" playsinline="" poster="assets/skill-learning-poster.jpg" preload="metadata">
 <source src="assets/skill-learning.webm" type="video/webm"/>
 <source src="assets/skill-learning.mp4" type="video/mp4"/>
                 This video is unavailable in this browser.
               </video>
 </div>
-<h3>From a losing day to a reviewed decision</h3>
-<p>A losing day leads to a post-mortem and one proposed change. The change fails the walk-forward test, so it is not adopted; even a passing change would need 20 days of paper trading and a sign-off.</p>
+<p class="aw-job">Skill: learning from losses</p>
+<h3>A losing day becomes one proposed change, which fails its test</h3>
+<p>In a replay, a strategy's losing day is recorded and a post-mortem proposes one change to a single setting. The change is tested on periods it was not tuned on, plus a final stretch held back untouched. It fails the walk-forward test, so it is not adopted.</p>
+<p class="aw-decides"><strong>You decide:</strong> nothing changes yet. A change that passed would still need 20 days of paper trading and a person's sign-off.</p>
 </article>
 </div>
 </div>
@@ -178,7 +221,7 @@
 </section>
 
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>

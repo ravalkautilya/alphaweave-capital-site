@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -31,6 +32,7 @@
 <a aria-label="AlphaWeave Capital home" class="brand" href="./"><img alt="AlphaWeave Capital" height="62" src="assets/alphaweave-brand.svg?v=brand-colors-2" width="240"/></a>
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
+<a href="assistant.html">Assistant</a>
 <a href="platform.html">Platform</a><a href="skills.html">Skills</a>
 <a href="pricing.html">Pricing</a>
 <a href="podcasts.html">Podcasts</a>
@@ -58,6 +60,21 @@
 <div><span>Customer account</span><strong>Show organization, role, scopes, and enabled modules.</strong></div>
 <div><span>Governed run</span><strong>Configure assets, strategies, risk posture, and AI/PSM controls.</strong></div>
 <div><span>Replay evidence</span><strong>View run summary, trade events, weights, and usage metering.</strong></div>
+</div>
+</section>
+<section class="section aw-examples" id="recorded-replays" aria-labelledby="replays-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Recorded replays</p>
+<h2 id="replays-title">Each one ends with what was refused, and why.</h2>
+<p>Narrated recordings from the app in paper mode on cached historical prices. The allocation demos you can launch yourself follow below.</p>
+</div>
+<div class="aw-grid2">
+<div class="aw-card"><span class="aw-chip red">Risk decides</span><h3>A daily loss limit overrules the AI</h3><p class="aw-out">The account locks after a $500 daily loss, the next order is refused, and a stop overrules an AI buy proposal.</p><div class="aw-links"><a href="skills.html#limits">Watch on the Skills page</a></div></div>
+<div class="aw-card"><span class="aw-chip red">Learning, refused</span><h3>A losing day becomes one change, which fails its test</h3><p class="aw-out">A post-mortem proposes one change; it fails the walk-forward test and is not adopted.</p><div class="aw-links"><a href="skills.html#learning">Watch on the Skills page</a></div></div>
+<div class="aw-card"><span class="aw-chip red">Held-back test</span><h3>Learn from a result, then test the change on unseen data</h3><p class="aw-out">A weight change that looks better in testing does worse on unseen prices, so the original weights are kept.</p><div class="aw-links"><a href="assistant.html#video-loss-learning">Watch on the Assistant page</a></div></div>
+<div class="aw-card"><span class="aw-chip red">Promotion refused</span><h3>Copy a public fund, propose an improvement, refuse it</h3><p class="aw-out">A partial copy of ARK's public holdings; the proposed reweighting fails its held-back test and is not promoted.</p><div class="aw-links"><a href="assistant.html#video-ark">Watch on the Assistant page</a></div></div>
+</div>
 </div>
 </section>
 <section class="section" id="demo-portal">
@@ -234,7 +251,7 @@
 <a class="button" href="trade-blotter.html">Open trade blotter demo</a>
 </div></section>
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
 <script src="demo-help.js?v=1"></script>
 </body>

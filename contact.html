@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
+<link rel="stylesheet" href="assistant.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -30,6 +31,7 @@
 <a aria-label="AlphaWeave Capital home" class="brand" href="./"><img alt="AlphaWeave Capital" height="62" src="assets/alphaweave-brand.svg?v=brand-colors-2" width="240"/></a>
 <div class="nav-links" data-nav-links="" id="home-navigation">
 <a href="./">Home</a>
+<a href="assistant.html">Assistant</a>
 <a href="platform.html">Platform</a><a href="skills.html">Skills</a>
 <a href="pricing.html">Pricing</a>
 <a href="podcasts.html">Podcasts</a>
@@ -61,38 +63,48 @@
 <div class="section-heading video-heading">
 <p class="eyebrow">Product Demo</p>
 <h2>Watch the platform workflow.</h2>
-<p>These guided walkthroughs show the core workflow: configuring a research run, reviewing generated reports, and moving from a backtest into the trade-side reporting flow.</p>
+<p>Start with a skill in use, then follow the longer guided walkthroughs: setting up a backtest, reading its reports, and checking what a trade run did. Walkthroughs run in paper mode on a test account.</p>
 </div>
 <div class="video-gallery demo-video-gallery">
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital backtest setup walkthrough" controls="" preload="metadata">
+<video aria-label="Choosing a moving-average strategy skill and running it on a paper portfolio" controls="" playsinline="" poster="assets/demos/skill-finder-poster.jpg" preload="metadata">
+<source src="assets/demos/skill-finder.mp4" type="video/mp4"/>
+                This video is unavailable in this browser.
+              </video>
+</div>
+<h3>Choose a strategy skill and run it</h3>
+<p>The person picks a moving-average crossover skill, sets up a 50/50 Apple and Microsoft paper research portfolio with cached prices and trading costs, and runs it. The results show the portfolio curve, costs, the largest drawdown and a losing final day. You decide which skill to run and whether the results deserve a closer look.</p>
+</article>
+<article class="video-tile">
+<div class="video-frame">
+<video aria-label="Guided walkthrough: setting up and launching a backtest" controls="" preload="metadata">
 <source src="assets/playwright-backtest-setup-demo.mp4" type="video/mp4"/>
                 The backtest setup walkthrough video is unavailable in this browser.
               </video>
 </div>
-<h3>Backtest setup</h3>
-<p>Build a run configuration, choose the sleeve, strategies, assets, and review controls before launching the research job.</p>
+<h3>Set up a backtest, step by step</h3>
+<p>On the guided run setup screen, the person names the run, checks starting capital and risk defaults, builds asset and strategy groups, adds a market-neutral allocation with a hedge leg, and launches the backtest. A second start in trade mode is refused because the saved setup is a backtest. You decide every setting before launch.</p>
 </article>
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital backtest reports to trade walkthrough" controls="" poster="assets/playwright-backtest-to-trade-demo-poster.png" preload="metadata">
+<video aria-label="Guided walkthrough: reviewing backtest reports, then preparing a trade setup" controls="" poster="assets/playwright-backtest-to-trade-demo-poster.png" preload="metadata">
 <source src="assets/playwright-backtest-to-trade-demo.mp4" type="video/mp4"/>
                 The backtest reports to trade walkthrough video is unavailable in this browser.
               </video>
 </div>
-<h3>Reports to trade setup</h3>
-<p>Inspect the backtest evidence bundle, then carry the useful configuration forward into a trade-side workflow.</p>
+<h3>Read the backtest reports, then prepare a trade setup</h3>
+<p>The person opens the backtest's reports: AI-written summaries, the portfolio risk audit, the decision audit, the strategy switch audit and the profit-and-loss dashboard. They then copy the backtest setup into a trade setup and choose its execution mode and review timing before saving it.</p>
 </article>
 <article class="video-tile">
 <div class="video-frame">
-<video aria-label="AlphaWeave Capital trade reports walkthrough" controls="" poster="assets/playwright-trade-reports-demo-poster.png" preload="metadata">
+<video aria-label="Guided walkthrough: checking the reports from a trade run" controls="" poster="assets/playwright-trade-reports-demo-poster.png" preload="metadata">
 <source src="assets/playwright-trade-reports-demo.mp4" type="video/mp4"/>
                 The trade reports walkthrough video is unavailable in this browser.
               </video>
 </div>
-<h3>Trade reports</h3>
-<p>Review trade outputs, reconciliation files, report tables, and the audit trail that explains what happened.</p>
+<h3>Check what the trade run did</h3>
+<p>The person reads the trade run's reports in turn: the trade summary and overview, the reconciliation summary, the decision audit, the asset risk audit, the strategy switch audit, the skipped-trade summary, and the profit-and-loss dashboard for one sleeve. Nothing is changed; this is a review of the record.</p>
 </article>
 </div>
 </div>
@@ -131,7 +143,7 @@
 </section>
 
 </main>
-<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="platform.html">Platform</a><a href="skills.html">Skills</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20260816.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>
