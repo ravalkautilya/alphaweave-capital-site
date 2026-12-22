@@ -1327,7 +1327,7 @@ rotation, no asset switching, and no execution overlay. The table shows measured
     as enough evidence, when an LLM is allowed to run, when a switch is accepted, when AI/PSM can
     change size or duration, and how every decision must be audited.
   </p>
-<p>Outside research, such as news and analyst commentary, is kept separate from this path. The Assistant can use it for research. Today, news is rejected before it reaches a trading decision. Company figures from SEC filings can inform the AI proposal in backtest and paper runs only.</p>
+<p>Outside research, such as news and analyst commentary, is kept separate from this path. The Assistant can use it for research. Headlines never reach a trading decision. A few approved figures can inform the AI proposal: SEC company figures in backtest and paper runs, a news risk score in backtests, and days to earnings in paper runs. Live runs use none of these.</p>
 <div class="comparison">
 <div class="comp">
 <span class="label">Triage policy</span>
@@ -1497,7 +1497,7 @@ rotation, no asset switching, and no execution overlay. The table shows measured
 
 <li><strong>Macro-economic release dates</strong> as near-event context</li>
 <li><strong>Earnings calendar dates</strong> and near-event context</li>
-<li>News is <strong>rejected</strong> today before it reaches a trading decision. Company figures from SEC filings can inform the AI proposal in backtest and paper runs only</li>
+<li>News headlines <strong>never</strong> reach a trading decision. A news risk score can inform the AI proposal in backtests, and SEC company figures in backtest and paper runs</li>
 <li>Short-horizon context for the next decision window</li>
 <li>Designed for speed and recency: what changed since last bar</li>
 </ul>
@@ -2886,7 +2886,7 @@ flowchart TD
 <p>Research can use more sources than trading can. Outside information must come from an approved source with a known availability time before a trading decision may use it.</p>
 <table class="stack">
 <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Reaches trading decisions?</th></tr></thead>
-<tbody><tr><th scope="row">Market prices</th><td data-label="Used for">Signals, risk, sizing, backtests and charts. Connections exist for Alpaca, Interactive Brokers, Yahoo Finance and Coinbase.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> The main input.</td></tr><tr><th scope="row">Your runs and positions</th><td data-label="Used for">Current holdings, past decisions and their results.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> Used by the proposal and the risk checks.</td></tr><tr><th scope="row">Earnings dates</th><td data-label="Used for">Shown in research. Triage can also use them when deciding whether to ask for an AI review.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> Routing only.</td></tr><tr><th scope="row">News</th><td data-label="Used for">Assistant research, with sources.</td><td data-label="Reaches trading decisions?"><span class="aw-chip red">No</span> Research only today.</td></tr><tr><th scope="row">Company financials</th><td data-label="Used for">Assistant research, with sources. Figures from SEC filings can also inform the AI proposal.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> SEC filings, in backtest and paper runs only.</td></tr><tr><th scope="row">Public 13F filings</th><td data-label="Used for">Studying and partly rebuilding a fund’s reported holdings, dated by when the filing became public.</td><td data-label="Reaches trading decisions?"><span class="aw-chip red">No</span> Research only.</td></tr></tbody></table>
+<tbody><tr><th scope="row">Market prices</th><td data-label="Used for">Signals, risk, sizing, backtests and charts. Connections exist for Alpaca, Interactive Brokers, Yahoo Finance and Coinbase.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> The main input.</td></tr><tr><th scope="row">Your runs and positions</th><td data-label="Used for">Current holdings, past decisions and their results.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> Used by the proposal and the risk checks.</td></tr><tr><th scope="row">Earnings dates</th><td data-label="Used for">Shown in research. Triage can also use them when deciding whether to ask for an AI review.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> Routing, and days to earnings can inform the proposal in paper runs.</td></tr><tr><th scope="row">News</th><td data-label="Used for">Assistant research, with sources.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> A news risk score, in backtests only. Headlines never do.</td></tr><tr><th scope="row">Company financials</th><td data-label="Used for">Assistant research, with sources. Figures from SEC filings can also inform the AI proposal.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> SEC filings, in backtest and paper runs only.</td></tr><tr><th scope="row">Public 13F filings</th><td data-label="Used for">Studying and partly rebuilding a fund’s reported holdings, dated by when the filing became public.</td><td data-label="Reaches trading decisions?"><span class="aw-chip red">No</span> Research only.</td></tr></tbody></table>
 <p class="caption">Which sources are available depends on the accounts and data licences each workspace connects.</p>
 </section>
 <section id="learning-from-losses">
@@ -2947,7 +2947,7 @@ flowchart TD
 <h2>What It Does Not Do Today</h2>
 <ul>
 <li><strong>It does not trade live by default.</strong> Live orders are refused unless the operator deliberately enables them.</li>
-<li><strong>News does not influence trades.</strong> It is for research only. Company figures from SEC filings can inform backtest and paper proposals, never live ones.</li>
+<li><strong>News headlines and company financials do not influence live trades.</strong> In backtest and paper runs, a few approved figures can inform the AI proposal. The risk checks still run afterwards.</li>
 <li><strong>No skill is qualified for trading,</strong> and passing a software test does not make it so.</li>
 <li><strong>It does not rewrite its own rules.</strong> A person approves every change to a strategy.</li>
 <li><strong>It does not promise results.</strong> Demos use recorded, simulated or made-up data and are not investment performance.</li>
