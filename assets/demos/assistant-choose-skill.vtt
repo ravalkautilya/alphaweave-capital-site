@@ -5,21 +5,21 @@ WEBVTT
 Choose a skill. An illustration with made-up data.
 
 2
-00:00:04.033 --> 00:00:10.450
-To keep orders from moving the price, the trader asks which skill caps an order by volume.
+00:00:04.033 --> 00:00:10.683
+Before buying Stock C, the trader asks in plain words whether trading costs will eat the profit.
 
 3
-00:00:10.600 --> 00:00:16.183
-The skill finder matches the words cap and participation to one skill's title.
+00:00:10.833 --> 00:00:18.617
+The skill finder searches the catalogue's titles, summaries and example questions, and puts skills you can use today first.
 
 4
-00:00:16.333 --> 00:00:23.083
-It explains the skill: an order stays under a small share of average daily trading value.
+00:00:18.767 --> 00:00:24.783
+It explains the skill: a typical day's move has to be at least twice the round-trip cost.
 
 5
-00:00:23.233 --> 00:00:28.350
-Its label is Planned: not yet usable. The lookup ran nothing.
+00:00:24.933 --> 00:00:32.717
+Its label is Preview: usable today in research, not qualified for live trading. The lookup ran nothing.
 
 6
-00:00:28.500 --> 00:00:34.650
-You open its entry or ask again. Nothing ran, so there is nothing to approve.
+00:00:32.867 --> 00:00:39.250
+You open its entry or ask about another. Nothing ran, so there is nothing to approve.
