@@ -80,8 +80,8 @@
 <ol class="aw-loop">
 <li><span class="aw-n">1</span><strong>The Assistant researches</strong><span class="aw-d">Answers cite market data, filings, news and your runs.</span><a href="assistant.html">Assistant</a></li>
 <li><span class="aw-n">2</span><strong>AI proposes, using skills</strong><span class="aw-d">Named, versioned methods; each proposal lists the ones it used.</span><a href="skills.html">Skills</a></li>
-<li><span class="aw-n">3</span><strong>Risk decides</strong><span class="aw-d">Stops, loss limits and size caps can overrule the AI.</span><a href="#risk-decides">The checks</a></li>
-<li><span class="aw-n">4</span><strong>You confirm</strong><span class="aw-d">A person confirms each run. Its paper orders then pass the risk checks without a separate approval.</span><a href="#you-approve">What needs you</a></li>
+<li><span class="aw-n">3</span><strong>You confirm</strong><span class="aw-d">A person confirms each run. Its paper orders then pass the risk checks without a separate approval.</span><a href="#you-approve">What needs you</a></li>
+<li><span class="aw-n">4</span><strong>Risk decides</strong><span class="aw-d">Stops, loss limits and size caps can overrule the AI.</span><a href="#risk-decides">The checks</a></li>
 <li><span class="aw-n">5</span><strong>It learns from losses</strong><span class="aw-d">One proposed change, tested on held-back data before anything changes.</span><a href="assistant.html#learn-from-losses">See an answer</a></li>
 </ol>
 </div>
@@ -116,7 +116,7 @@
 <!-- prompt-cards:refused -->
 <article class="pr-card pr-type-refusal" id="answer-tlt-refused">
 <div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, TLT entry 100, stop 95, target 112, cash 200,000?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no position. The sample portfolio already holds 25% in TLT, above its 10% cap.</p>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no more TLT. The sample portfolio already holds 25%, above its 10% cap.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">TLT: no size given. Position cap allows no position.
 
 Largest size each limit allows
@@ -290,7 +290,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="section-heading">
 <p class="eyebrow">Enterprise deployment</p>
 <h2>Designed for SaaS, internal deployment, and white-labeled strategy workflows.</h2>
-<p>The platform can run as a hosted application or inside a customer-controlled environment. Authentication, entitlements, usage metering, control databases, flat-file run exports, and dashboard replay support both operating models.</p>
+<p>The platform is built to run as a hosted application or inside a customer-controlled environment. Authentication, entitlements, usage metering, control databases, flat-file run exports, and dashboard replay support both operating models.</p>
 </div>
 <div class="package-grid">
 <article class="platform-graph-card" data-graph-scene="asset-managers">
@@ -323,7 +323,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="container"><div class="assistant-scene-copy">
 <p class="eyebrow">Product</p>
 <h2>Give every allocation change a reason, a risk check, and an attribution trail.</h2>
-<p class="lede">AlphaWeave Capital is plug-and-play decision infrastructure for systematic allocation. It connects to the components institutions already have, then helps teams decide when a signal is worth capital, which asset or strategy should carry the exposure, and how much size the portfolio should allow.</p>
+<p class="lede">AlphaWeave Capital is modular decision infrastructure for systematic allocation. It has connections for Alpaca, Interactive Brokers and Coinbase today, and is built so the systems a firm already runs can be connected during deployment. It helps teams decide when a signal is worth capital, which asset or strategy should carry the exposure, and how much size the portfolio should allow.</p>
 
 </div><figure class="assistant-scene-art"><img alt="Assistant comparing asset and strategy choices" height="1086" src="assets/alphaweave-assistant-selection-1016.webp" width="1448" loading="lazy" decoding="async"/><figcaption>Compare candidate assets and strategies before allocating capital.</figcaption></figure></div>
 </section>
@@ -331,7 +331,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="container ribbon-grid">
 <div class="platform-graph-card" data-graph-scene="noise-filter"><span>Reduce noise</span><strong>Protect teams from acting on weak rotations and short-lived signal noise.</strong></div>
 <div class="platform-graph-card" data-graph-scene="governance-evidence"><span>Improve governance</span><strong>Put market context, mandate constraints, risk, and prior outcomes in one review.</strong></div>
-<div class="platform-graph-card" data-graph-scene="explain-performance"><span>Explain performance</span><strong>Show leadership what improved returns: asset selection, strategy selection, AI sizing, or execution.</strong></div>
+<div class="platform-graph-card" data-graph-scene="explain-performance"><span>Explain performance</span><strong>Show leadership what changed returns: asset selection, strategy selection, the sizing policy, or AI review.</strong></div>
 </div>
 </section>
 <section class="section intro-strip">
@@ -343,7 +343,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="intro-points">
 <p><strong>Too many dashboards stop at BUY, SELL, or HOLD.</strong> AlphaWeave Capital asks which strategy to run, which assets to trade, and how much capital to deploy.</p>
 <p><strong>Good strategies still need allocation judgment.</strong> The platform checks market context, sleeve mandate, risk budget, similar history, and execution quality.</p>
-<p><strong>Performance needs attribution.</strong> See whether asset selection, strategy rotation, AI-assisted sizing, or execution actually added value.</p>
+<p><strong>Performance needs attribution.</strong> See whether asset selection, strategy rotation, the sizing policy, or AI review actually added value.</p>
 </div>
 </div>
 </section>
@@ -442,7 +442,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p class="eyebrow">White-label infrastructure</p>
 <h2>Govern the manager's strategy without replacing the manager's identity.</h2>
 </div>
-<p>For asset managers, AlphaWeave Capital can operate as a branded allocation intelligence layer: ingest existing signals, apply approved risk and mandate constraints, produce BUY/SELL/HOLD/RESIZE rationale, and generate attribution that explains whether return and drawdown improvement came from strategy choice, asset choice, sizing, execution, or risk control.</p>
+<p>For asset managers, AlphaWeave Capital can operate as a branded allocation intelligence layer: ingest existing signals, apply approved risk and mandate constraints, produce BUY/SELL/HOLD/RESIZE rationale, and generate attribution that explains whether return and drawdown improvement came from strategy choice, asset choice, the sizing policy, or AI review.</p>
 </div>
 </section>
 <section class="section">
@@ -498,14 +498,14 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <img alt="AlphaWeave marshmallow assistant reviewing risk controls" src="assets/alphaweave-assistant-risk-1016.webp" loading="lazy" decoding="async"/>
 <div>
 <h3>Respect the guardrails</h3>
-<p>Before capital moves, exposure, drawdown, liquidity, net, gross, and beta constraints stay visible.</p>
+<p>Before capital moves, exposure, drawdown, net, gross, and beta constraints stay visible.</p>
 </div>
 </article>
 <article class="illustration-panel">
 <img alt="AlphaWeave marshmallow assistant organizing portfolio decision history" src="assets/alphaweave-assistant-memory-1016.webp" loading="lazy" decoding="async"/>
 <div>
 <h3>Remember the outcome</h3>
-<p>Each decision becomes part of the research memory, so the next review starts smarter.</p>
+<p>Each decision becomes part of the research memory, so the next review starts with the record in front of it.</p>
 </div>
 </article>
 </div>
@@ -553,7 +553,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="container ribbon-grid">
 <div class="platform-graph-card" data-graph-scene="recover-research"><span>Recover</span><strong>Protect long-running research from restarts, interruptions, and lost context.</strong></div>
 <div class="platform-graph-card" data-graph-scene="inspect-evidence"><span>Inspect</span><strong>Give teams the exact evidence, model inputs, and outputs behind each decision.</strong></div>
-<div class="platform-graph-card" data-graph-scene="attribute-stages"><span>Attribute</span><strong>Show whether asset selection, strategy selection, AI sizing, or execution added value.</strong></div>
+<div class="platform-graph-card" data-graph-scene="attribute-stages"><span>Attribute</span><strong>Show whether asset selection, strategy selection, the sizing policy, or AI review added value.</strong></div>
 </div>
 </section>
 <section class="section">
@@ -606,7 +606,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
-<div class="platform-graph-card" data-graph-scene="pair-relationship"><span>Pair-aware</span><strong>Know whether the relationship is still strong enough to trade.</strong></div>
+<div class="platform-graph-card" data-graph-scene="pair-relationship"><span>Pair-aware</span><strong>Score each strategy on the basket as a whole, not leg by leg.</strong></div>
 <div class="platform-graph-card" data-graph-scene="neutrality-envelope"><span>Neutrality</span><strong>Keep net, gross, beta, benchmark, and hedge intent visible before exposure changes.</strong></div>
 <div class="platform-graph-card" data-graph-scene="basket-outcome"><span>Outcome</span><strong>Explain whether the basket relationship produced alpha or only looked balanced.</strong></div>
 </div>
@@ -633,11 +633,11 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <section class="section">
 <div class="section-heading">
 <p class="eyebrow">Adaptive neutrality</p>
-<h2>Do not assume the pair still works. Re-validate it.</h2>
-<p>Traditional market-neutral workflows can treat a pair as valid because it was valid before. AlphaWeave Capital keeps re-checking whether the relationship is stable, degrading, or improving, then adjusts basket construction, strategy choice, and conviction sizing.</p>
+<h2>Do not assume the pair is still neutral. Re-check it.</h2>
+<p>Traditional market-neutral workflows can treat a pair as neutral because it was neutral before. AlphaWeave Capital re-checks net, gross and beta exposure each day and can change the capital on each side of the trade. In trade runs, every leg waits until the checks for the whole basket are done.</p>
 </div>
 <div class="proof-grid">
-<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>Screen for correlation stability, volatility similarity, liquidity compatibility, and spread mean reversion.</strong><p>A weak pair should not be treated as neutral just because it has two sides.</p></div>
+<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. Screening pairs on correlation and spread stability is planned.</p></div>
 <div class="platform-graph-card" data-graph-scene="regime-strategy-fit"><span>Strategy fit</span><strong>Rotate between spread, mean-reversion, relative momentum, and regime-sensitive behavior.</strong><p>The same relationship can require different logic as the regime changes.</p></div>
 <div class="platform-graph-card" data-graph-scene="long-short-capital"><span>Capital balance</span><strong>Use conviction sizing to adjust relative exposure while respecting sleeve constraints.</strong><p>PSM helps balance opportunity and risk across long and short legs.</p></div>
 </div>
@@ -739,7 +739,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p>AI use in financial workflows should be evaluated through governance, testing, and supervision.</p>
 </a>
 </div>
-<p class="market-note">AlphaWeave Capital is not trying to be a one-click trading oracle. It is strategy-agnostic, plug-and-play decision infrastructure: connect existing institutional components, review evidence, select assets and strategies, apply sleeve constraints, scale conviction through PSM, preserve the audit trail, and attribute what actually changed returns.</p>
+<p class="market-note">AlphaWeave Capital is not trying to be a one-click trading oracle. It is modular decision infrastructure for systematic strategies: connect existing institutional components, review evidence, select assets and strategies, apply sleeve constraints, scale conviction through PSM, preserve the audit trail, and attribute what actually changed returns.</p>
 </div>
 </section>
 <section class="section">

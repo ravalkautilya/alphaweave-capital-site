@@ -54,7 +54,7 @@
 <div class="container">
 <div class="assistant-scene-copy">
 <p class="eyebrow">Skills</p>
-<h1>Proven routines for your desk, run under your rules.</h1>
+<h1>Named, repeatable routines for your desk, run under your rules.</h1>
 <p class="hero-copy">A skill is a routine your team would otherwise do by hand or by judgement: checking the market backdrop, weighing candidates for capital, holding a trader to the day's limits, learning from a bad day, or chasing down a break in the books. AlphaWeave runs each one the same way every time, shows its evidence, and leaves the decisions with your risk rules and your people.</p>
 </div>
 <figure class="assistant-scene-art">
@@ -134,8 +134,8 @@ Review and save in the separate drafts list. Unsaved until you confirm. Saved dr
 <h2>Give capital to the candidates that deserve it, and explain why.</h2>
 </div>
 <div class="pricing-copy">
-<p>Portfolio skills compare candidate assets and strategies on the same footing, check whether a new position genuinely diversifies the book or just repeats an existing bet, and require a clear margin of improvement before switching out of something that is working.</p>
-<p>When the data is too thin to trust a fine-grained estimate, they fall back to a simpler, more robust allocation rather than pretending to precision. Each recommendation arrives with the comparison that produced it, so a portfolio manager can see the reasoning in a minute.</p>
+<p>Portfolio skills propose an allocation for the goal you choose, such as balanced risk, a target return or limiting the worst losses. The allocation engine compares candidate assets and strategies on the same footing, and requires a clear margin of improvement before switching out of something that is working.</p>
+<p>Each recommendation arrives with the comparison that produced it, so a portfolio manager can see the reasoning in a minute. Two more skills are planned: one checks whether a new position genuinely diversifies the book, the other falls back to a simpler allocation when the data is thin.</p>
 </div>
 </div>
 </section>
@@ -146,8 +146,8 @@ Review and save in the separate drafts list. Unsaved until you confirm. Saved dr
 <h2>Limits the software enforces, not the trader.</h2>
 </div>
 <div class="pricing-copy">
-<p>The account owner sets the rules once: how much can be lost in a day, how many trades are allowed, how much each trade may risk, which symbols are in scope, and how long to pause after a run of losses. Every trade needs a protective stop at the broker.</p>
-<p>When a limit is reached, new orders are refused before they reach the broker, and the account stays locked until the owner, and only the owner, chooses to resume. Neither the AI nor the trader can talk their way past it.</p>
+<p>The account owner or an administrator sets the rules once: how much can be lost in a day, how many trades are allowed, how much each trade may risk, which symbols are in scope, and how long to pause after a run of losses. Every new entry must carry a protective stop, and a connection that cannot place one is refused. Today that route is Alpaca paper trading for stocks, tested against a simulated broker so far.</p>
+<p>When a limit is reached, new entries are refused before they reach the broker, while these limits never block an exit. A daily loss lock holds for the rest of the session unless the owner or an administrator resumes trading. Neither the AI nor the trader can talk their way past it.</p>
 </div>
 </div>
 <div class="container pr-section">
@@ -155,7 +155,7 @@ Review and save in the separate drafts list. Unsaved until you confirm. Saved dr
 <!-- prompt-cards:limits -->
 <article class="pr-card pr-type-refusal" id="answer-tlt-refused">
 <div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, TLT entry 100, stop 95, target 112, cash 200,000?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no position. The sample portfolio already holds 25% in TLT, above its 10% cap.</p>
+<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no more TLT. The sample portfolio already holds 25%, above its 10% cap.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">TLT: no size given. Position cap allows no position.
 
 Largest size each limit allows
@@ -183,11 +183,11 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="container split">
 <div>
 <p class="eyebrow">Learning from losses</p>
-<h2>A bad day becomes a reviewed improvement, never a silent change.</h2>
+<h2>A bad day becomes a tested proposal, never a silent change.</h2>
 </div>
 <div class="pricing-copy">
 <p>When a strategy loses, AlphaWeave records it and runs a post-mortem: what happened, what it cost, and one specific change that might have helped. That change is then tested on periods it was not tuned on, including a final stretch of data held back untouched.</p>
-<p>Most proposed fixes do not survive that test, and the ones that fail are simply not adopted. A fix that passes still has to prove itself in paper trading and be signed off by a person before it replaces anything.</p>
+<p>In our recorded example the proposed fix failed that test, so it was not adopted. A fix that passes still has to prove itself in paper trading and be signed off by a person before it replaces anything. None has got that far yet.</p>
 </div>
 </div>
 <div class="container pr-section">
@@ -212,8 +212,8 @@ No history window was supplied, so streak and drawdown comparisons are not ranke
 <h2>Keep the books, the data and the models honest.</h2>
 </div>
 <div class="pricing-copy">
-<p>Operations skills trace every order to its fills and ledger entries, flag reconciliation breaks and settlement exceptions while they are still small, and screen incoming data for gaps or stale prices before anything relies on it.</p>
-<p>Oversight skills watch the models themselves: noticing when the inputs a strategy depends on start to drift, when a once-reliable strategy is decaying, or when the evidence behind a decision has gaps that a reviewer should see.</p>
+<p>Operations skills trace every order to its fills and ledger entries, flag reconciliation breaks and settlement exceptions while they are still small, and show whether data is ready and where it came from.</p>
+<p>Oversight skills show a reviewer when the evidence behind a decision has gaps. Skills that notice drifting inputs, decaying strategies and gaps or stale prices in the data are planned.</p>
 </div>
 </div>
 </section>

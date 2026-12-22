@@ -57,7 +57,7 @@
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
-<div><span>Pair-aware</span><strong>Know whether the relationship is still strong enough to trade.</strong></div>
+<div><span>Pair-aware</span><strong>Score each strategy on the basket as a whole, not leg by leg.</strong></div>
 <div><span>Neutrality</span><strong>Keep net, gross, beta, benchmark, and hedge intent visible before exposure changes.</strong></div>
 <div><span>Outcome</span><strong>Explain whether the basket relationship produced alpha or only looked balanced.</strong></div>
 </div>
@@ -84,11 +84,11 @@
 <section class="section">
 <div class="section-heading">
 <p class="eyebrow">Adaptive neutrality</p>
-<h2>Do not assume the pair still works. Re-validate it.</h2>
-<p>Traditional market-neutral workflows can treat a pair as valid because it was valid before. AlphaWeave Capital keeps re-checking whether the relationship is stable, degrading, or improving, then adjusts basket construction, strategy choice, and conviction sizing.</p>
+<h2>Do not assume the pair is still neutral. Re-check it.</h2>
+<p>Traditional market-neutral workflows can treat a pair as neutral because it was neutral before. AlphaWeave Capital re-checks net, gross and beta exposure each day and can change the capital on each side of the trade. In trade runs, every leg waits until the checks for the whole basket are done.</p>
 </div>
 <div class="proof-grid">
-<div><span>Basket quality</span><strong>Screen for correlation stability, volatility similarity, liquidity compatibility, and spread mean reversion.</strong><p>A weak pair should not be treated as neutral just because it has two sides.</p></div>
+<div><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. Screening pairs on correlation and spread stability is planned.</p></div>
 <div><span>Strategy fit</span><strong>Rotate between spread, mean-reversion, relative momentum, and regime-sensitive behavior.</strong><p>The same relationship can require different logic as the regime changes.</p></div>
 <div><span>Capital balance</span><strong>Use conviction sizing to adjust relative exposure while respecting sleeve constraints.</strong><p>PSM helps balance opportunity and risk across long and short legs.</p></div>
 </div>
