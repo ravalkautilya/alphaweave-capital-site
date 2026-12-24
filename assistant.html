@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="readability.css?v=1"/>
 <link rel="stylesheet" href="assistant.css?v=3"/>
 <link rel="stylesheet" href="prompts.css?v=1"/>
+<link rel="stylesheet" href="chats.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -57,7 +58,7 @@
 <h1>Ask it like a colleague.</h1>
 <p class="hero-copy">The AlphaWeave Assistant answers in plain words, shows its sources and names the skills it used. It can research, draft and save alerts for you; it cannot place an order or approve its own proposal. A signed-in person confirms each run before it starts. Your risk rules then check every order in it and can refuse it.</p>
 <div class="hero-actions">
-<a class="button" href="#see-it-work">See real answers</a>
+<a class="button" href="#conversations">See real conversations</a>
 <a class="button secondary" href="contact.html">Book a walkthrough</a>
 </div>
 </div>
@@ -81,6 +82,369 @@
 <li><span class="aw-n">4</span><strong>Risk decides</strong><span class="aw-d">Stops, loss limits and position-size caps run as fixed rules, and they can overrule the AI.</span></li>
 <li><span class="aw-n">5</span><strong>It learns from losses</strong><span class="aw-d">A loss becomes a review, one proposed change and a test on data held back. A failed test means no change.</span></li>
 </ol>
+</div>
+</section>
+<section class="section pr-section" id="conversations" aria-labelledby="conversations-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Conversations</p>
+<h2 id="conversations-title">You ask. It uses a tool. You see what it found.</h2>
+<p>These conversations and demo walkthroughs were run in the app on sample data. Open the line above an answer to read the recorded text behind it.</p>
+</div>
+<div class="ch-wrap" data-chats>
+<!-- chats -->
+<article class="ch-chat" id="chat-morning-check" data-group="Your portfolio" data-label="Morning check">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Morning check</h3><p>Demo walkthrough: Question a sample portfolio</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Run my morning check</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: morning check</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>morning_check</dd></div><div><dt>Given</dt><dd>Sample portfolio</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Morning check (2026-12-24T10:36+00:00 UTC). Eight fixed steps, in order.
+
+1. Market regime and suggested exposure
+Not available: SPY daily prices are not available, so no reading is given.
+
+2. Portfolio value, cash, exposure, return and drawdown
+Item · Value
+Reported modeled portfolio value · 1,000,000.00 USD
+Available allocation capital · 200,000.00 USD
+Broker cash · 200,000.00 USD
+Gross exposure / equity · 80.00%
+Net exposure / equity · 80.00%
+Recorded interval return · 0.00%
+Recorded interval maximum drawdown · -0.99%
+Needs attention · SPY recorded allocation/equity 40.00% exceeded configured 10.00% at 2026-12-24T10:33:16.155121+00:00.
+Needs attention · TLT recorded allocation/equity 25.00% exceeded configured 10.00% at 2026-12-24T10:33:16.155121+00:00.
+Source: capital_usage_history.csv. Time: 2026-12-24T10:33:16.155121+00:00.
+
+3. Holdings, their share of the portfolio and any limit broken
+Item · Value
+SPY · 800 shares, $400,000.00, 40.0% of the portfolio; breaks the 10.0% largest-position limit
+MSFT · 200 shares, $90,000.00, 9.0% of the portfolio
+AAPL · 300 shares, $60,000.00, 6.0% of the portfolio
+TLT · 2500 shares, $250,000.00, 25.0% of the portfolio; breaks the 10.0% largest-position limit
+Largest-position limit · 10.0%
+Limits broken · 2
+Source: Run marked accounting. Time: 2026-12-24T10:33:16.155121+00:00.
+
+4. Loss status for today
+Not available: No day-trader limits are set for an account you can open, so loss status is not available. Limits are set on the Day-trader limits page (/alphaweave/pipeline/admin/day-trader-limits).
+
+5. Events this week for holdings and watchlist
+Item · Value
+date not available unknown · US economy: Macro (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · US economy: Macro (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · AAPL: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · AAPL: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · MSFT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · MSFT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · SPY: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · SPY: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · TLT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+date not available unknown · TLT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan.
+Source: Finnhub; Fred; Yahoo. Time: 2026-12-24 to 2026-12-27, symbols: AAPL, MSFT, SPY, TLT.
+
+6. VCP screen on the watchlist
+Not available: choose a watchlist; the screen runs on its symbols.
+
+7. Open Trade ideas
+Item · Value
+Open ideas · none
+Source: Trade ideas (saved, cannot be edited). Time: now.
+
+8. Size for the setup you pick
+Not available: pick a setup: name a symbol (for example &quot;size AAPL&quot;); the check does not choose one. There is no open idea or VCP pass today.
+
+Research only. This check reads and calculates; it creates no order and approves nothing.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p>Eight fixed steps, in order.</p><table class="ch-table"><tbody><tr><th scope="row">Reported modeled portfolio value</th><td>1,000,000.00 USD</td></tr><tr><th scope="row">Broker cash</th><td>200,000.00 USD</td></tr><tr><th scope="row">Gross exposure / equity</th><td>80.00%</td></tr></tbody></table><table class="ch-table ch-warn"><tbody><tr><th scope="row">SPY</th><td>800 shares, $400,000.00, 40.0% of the portfolio; breaks the 10.0% largest-position limit</td></tr><tr><th scope="row">TLT</th><td>2500 shares, $250,000.00, 25.0% of the portfolio; breaks the 10.0% largest-position limit</td></tr><tr><th scope="row">Limits broken</th><td>2</td></tr></tbody></table><p>This check reads and calculates; it creates no order and approves nothing.</p><p class="ch-next">Next, for you: <strong>Open the morning check</strong></p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-position-size" data-group="Your portfolio" data-label="Size a trade">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Size a trade</h3><p>Demo walkthrough: Question a sample portfolio</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">What size should I trade if I risk 0.5% of a $1,000,000 portfolio, AAPL entry 200, stop 190, target 225, cash 200,000?</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: position size</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>position_size</dd></div><div><dt>Given</dt><dd>Sample portfolio</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">AAPL: 200 shares, decided by position cap.
+
+• Risk budget: $5,000.00
+• Risk per unit, with costs: $10.00
+• Position value: $40,000.00 (4.0% of the portfolio)
+• Loss at the stop: $2,000.00; gain at the target: $5,000.00
+• Reward-to-risk: 2.50; estimated costs: $0.00
+• Size before costs: 500 shares
+
+Whole position after this trade: 500 shares (300 shares held plus 200 shares new), worth $100,000.00 at the entry, losing about $5,000.00 at the stop. This assumes the held units use the same stop.
+
+A price gap can lose more than the stop.
+
+Portfolio used: trade run sample-portfolio, marked 2026-12-24.
+
+Largest size each limit allows
+
+• Risk budget: 500 shares
+• Cash available: 1,000 shares
+• Position cap: 200 shares (decides)
+• Gross exposure cap: 1,000 shares
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+• Volatility target: Not checked: no volatility target given.
+
+Similar past setups
+
+• Every past day with the same stop and target distance: Price history is missing or more than 5 days old, so no odds are given.
+
+This informs only; it never approves a trade and never changes the size.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">AAPL: 200 shares, decided by position cap.</p><ul><li>Risk budget: 500 shares</li><li>Cash available: 1,000 shares</li><li>Position cap: 200 shares (decides)</li><li>Gross exposure cap: 1,000 shares</li></ul><p>A price gap can lose more than the stop.</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-specification" data-group="Build" data-label="Portfolio from a specification">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Portfolio from a specification</h3><p>Demo walkthrough: Portfolio from a specification</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Build a portfolio from this specification and give me the summary: Goal: balanced growth for a family account. Capital $100k. Allowed: SPY, TLT, IEF, GLD. No single position above 60%. Keep at least 2% cash. Benchmark SPY.</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: portfolio specification read</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>portfolio_specification_read</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Your specification, read back. Nothing has run yet.
+
+Item · Value · From
+Goal · balanced growth for a family account · You said
+Capital ($) · 100000 · You said
+Allowed investments · SPY, TLT, IEF, GLD · You said
+Excluded investments · not set · Assumed
+Largest position (%) · 60 · You said
+Largest sector (%) · not set · Assumed
+Cash minimum (%) · 2 · You said
+Target risk: yearly volatility at most (%) · not set · Assumed
+Benchmark · SPY · You said
+
+Assumed, because the specification did not say: Excluded investments, Largest sector (%), Target risk: yearly volatility at most (%). Change any of them before running.
+
+Check the table and confirm the run
+
+After the backtest with costs finishes, the page checks every requirement (met, not met or can&#x27;t be checked, with the actual number) and makes the summary document in PDF and Word. Research only. A backtest with recorded costs; it is not a forecast and nothing was traded.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Your specification, read back.</p><p>Nothing has run yet.</p><table class="ch-table"><tbody><tr><th scope="row">Allowed investments</th><td>SPY, TLT, IEF, GLD</td><td>You said</td></tr><tr><th scope="row">Largest position (%)</th><td>60</td><td>You said</td></tr><tr><th scope="row">Largest sector (%)</th><td>not set</td><td>Assumed</td></tr><tr><th scope="row">Cash minimum (%)</th><td>2</td><td>You said</td></tr><tr><th scope="row">Benchmark</th><td>SPY</td><td>You said</td></tr></tbody></table><p>Change any of them before running.</p><p class="ch-next">Next, for you: <strong>Confirm the specification</strong></p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-document" data-group="Build" data-label="Create a document">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Create a document</h3><p>Demo walkthrough: Portfolio from a specification</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Build a portfolio from this specification and give me the summary: Goal: balanced growth for a family account. Capital $100k. Allowed: SPY, TLT, IEF, GLD. No single position above 60%. Keep at least 2% cash. Benchmark SPY.</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: portfolio specification read</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>portfolio_specification_read</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Your specification, read back. Nothing has run yet.
+
+Item · Value · From
+Goal · balanced growth for a family account · You said
+Capital ($) · 100000 · You said
+Allowed investments · SPY, TLT, IEF, GLD · You said
+Excluded investments · not set · Assumed
+Largest position (%) · 60 · You said
+Largest sector (%) · not set · Assumed
+Cash minimum (%) · 2 · You said
+Target risk: yearly volatility at most (%) · not set · Assumed
+Benchmark · SPY · You said
+
+Assumed, because the specification did not say: Excluded investments, Largest sector (%), Target risk: yearly volatility at most (%). Change any of them before running.
+
+Check the table and confirm the run
+
+After the backtest with costs finishes, the page checks every requirement (met, not met or can&#x27;t be checked, with the actual number) and makes the summary document in PDF and Word. Research only. A backtest with recorded costs; it is not a forecast and nothing was traded.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Your specification, read back.</p><p>Nothing has run yet.</p><p class="ch-next">Next, for you: <strong>Confirm the specification</strong></p></div></div>
+<div class="ch-you ch-act"><p class="ch-who">You click</p><p class="ch-say">Export: PDF</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Made a document from the answer</summary><div class="ch-in"><dl><div><dt>Given</dt><dd>The specification answer, exported as it stands</dd></div></dl><p class="ch-cap">Files made</p><p class="ch-full">Portfolio-specification.pdf
+Portfolio-specification.docx
+Portfolio-specification.xlsx</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave made</p><ul class="ch-files"><li>Portfolio-specification.pdf</li><li>Portfolio-specification.docx</li><li>Portfolio-specification.xlsx</li></ul><img class="ch-doc" src="assets/chat-specification-pdf.webp" alt="First page of the exported PDF: the title Portfolio specification, a research-only notice, and a table with each requirement marked You said or Assumed." width="1265" height="690" loading="lazy" decoding="async"/></div></div></div>
+</article>
+<article class="ch-chat" id="chat-strategy-card" data-group="Build" data-label="Write a strategy">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Write a strategy</h3><p>Demo walkthrough: Create and edit a strategy skill</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Buy when close crosses above the 20-day average and sell when close crosses below the 20-day average</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Filled in the strategy card: fixed rules, no AI model</summary><div class="ch-in"><p class="ch-cap">Full answer</p><p class="ch-full">Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.
+
+Name: My strategy idea (Assumed)
+Market: Not set
+Timeframe: 1d (Assumed)
+Indicator: sma 20 (Assumed)
+Entry: close crosses above sma 20 (You said)
+Exit: close crosses below sma 20 (You said)
+Stop: Not set
+Target: Not set
+Size: Not set
+Costs: Not set
+Direction: Long only (Assumed)
+Timing: Candle close (Assumed)</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><table class="ch-table"><tbody><tr><th scope="row">Entry</th><td>close crosses above sma 20</td><td>You said</td></tr><tr><th scope="row">Exit</th><td>close crosses below sma 20</td><td>You said</td></tr><tr><th scope="row">Timing</th><td>Candle close</td><td>Assumed</td></tr><tr><th scope="row">Market</th><td>Not set</td><td></td></tr></tbody></table></div></div>
+<div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Set market to SPY</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Filled in the strategy card: fixed rules, no AI model</summary><div class="ch-in"><p class="ch-cap">Full answer</p><p class="ch-full">Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.
+
+Name: My strategy idea (Assumed)
+Market: SPY (You said)
+Timeframe: 1d (Assumed)
+Indicator: sma 20 (Assumed)
+Entry: close crosses above sma 20 (You said)
+Exit: close crosses below sma 20 (You said)
+Stop: Not set
+Target: Not set
+Size: Not set
+Costs: Not set
+Direction: Long only (Assumed)
+Timing: Candle close (Assumed)</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><table class="ch-table"><tbody><tr><th scope="row">Market</th><td>SPY</td><td>You said</td></tr></tbody></table></div></div>
+<div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Use 50-day average</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Filled in the strategy card: fixed rules, no AI model</summary><div class="ch-in"><p class="ch-cap">Full answer</p><p class="ch-full">Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.
+
+Name: My strategy idea (Assumed)
+Market: SPY (You said)
+Timeframe: 1d (Assumed)
+Indicator: sma 50 (You said)
+Entry: close crosses above sma 50 (You said)
+Exit: close crosses below sma 50 (You said)
+Stop: Not set
+Target: Not set
+Size: Not set
+Costs: Not set
+Direction: Long only (Assumed)
+Timing: Candle close (Assumed)</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><table class="ch-table"><tbody><tr><th scope="row">Market</th><td>SPY</td><td>You said</td></tr><tr><th scope="row">Entry</th><td>close crosses above sma 50</td><td>You said</td></tr><tr><th scope="row">Exit</th><td>close crosses below sma 50</td><td>You said</td></tr><tr><th scope="row">Stop</th><td>Not set</td><td></td></tr></tbody></table><p>Save each version explicitly. Nothing has been tested or traded.</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-run-steps" data-group="Build" data-label="Prepare a backtest">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Prepare a backtest</h3><p>Demo walkthrough: AI backtest preparation, confirmation and execution</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">In my Core Equity configuration set the maximum position to 8%, backtest it for January to June 2025 with $100k, and if I like it start paper trading</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: step plan</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>step_plan</dd></div><div><dt>Given</dt><dd>Sample configuration: Core Equity</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Here is what I will do, in this order. Nothing has run yet.
+
+1. Edit the configuration. Save a new version of Core Equity: largest position from 50% to 8%. Needs: first confirmation.
+2. Backtest it. Backtest the new version from 2025-01-01 to 2025-06-30 with starting capital $100,000. Needs: first confirmation.
+3. Prepare a paper run. Only after you have seen the comparison: prepare a paper run of the new version. It needs its own confirmation of the exact settings; the first confirmation never starts it. Needs: its own confirmation after the comparison.
+
+Confirming the list saves the new configuration version and starts the backtest, nothing else. A paper run is prepared only after you have seen the comparison, with its own confirmation. Live trading is not offered here.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Here is what I will do, in this order. Nothing has run yet.</p><ol><li>Edit the configuration. Save a new version of Core Equity: largest position from 50% to 8%.</li><li>Backtest it. Backtest the new version from 2025-01-01 to 2025-06-30 with starting capital $100,000.</li><li>Prepare a paper run. Only after you have seen the comparison</li></ol><p>Live trading is not offered here.</p><p class="ch-next">Next, for you: <strong>Review and confirm the steps</strong></p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-find-skill" data-group="Build" data-label="Find a skill">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Find a skill</h3><p>Demo walkthrough: Question a sample portfolio</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Which skill checks whether my edge covers trading costs?</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: lookup skill catalogue</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>lookup_skill_catalogue</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Skills you can use today
+
+Compare an edge with trading costs
+Analyzes estimated edge against trading costs before an entry is considered.
+
+Usable today (Preview: research and review only, not qualified for live trading). Action type: analyzes. Used by: Trader, Risk Manager.
+
+Catalogue match: costs, edge, trading. Example: Which skill helps me compare an edge with trading costs?
+
+Limitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. v2 deviation: order size Q and ADV are not visible to expressions, so the impact term is omitted; fee and half-spread are literal configuration (5 bps each, matching the crew-pair harness costs; unreviewed) and h = 1 bar.
+
+This is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Compare an edge with trading costs</p><p>Analyzes estimated edge against trading costs before an entry is considered.</p><p>Usable today (Preview: research and review only, not qualified for live trading).</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-draft-skill" data-group="Build" data-label="Draft a skill">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Draft a skill</h3><p>Demo walkthrough: Question a sample portfolio</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Draft a skill for checking the position cap before adding to a holding</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: prepare skill draft note</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>prepare_skill_draft_note</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Draft prepared: checking the position cap before adding to a holding.
+
+Proposes a skill for human review: checking the position cap before adding to a holding.
+
+Review and save in the separate drafts list. Unsaved until you confirm. Saved drafts expire after 30 days unless you keep them. Keeping a draft does not promote it; it cannot load in trading or research scopes.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Draft prepared: checking the position cap before adding to a holding.</p><p>Unsaved until you confirm.</p><p>Keeping a draft does not promote it; it cannot load in trading or research scopes.</p><p class="ch-next">Next, for you: <strong>Review skill draft</strong></p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-run-charts" data-group="Look back" data-label="What happened in a run">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>What happened in a run</h3><p>Demo walkthrough: AI run analysis</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Explain this run&#x27;s charts</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: run chart marks</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>run_chart_marks</dd></div><div><dt>Given</dt><dd>Sample run: 10 closed trades</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">What this chart shows for Backtest started 2026-12-24
+
+• Equity peak: 100,635.79 on 2024-02-20.
+• Deepest drawdown: -0.19% on 2024-03-28, from the peak of 100,635.79 on 2024-02-20 down to 100,439.58.
+• Recovery: not yet back to the earlier peak.
+• Longest losing stretch: 3 falls in a row, 2024-02-20 to 2024-03-28 (100,635.79 to 100,439.58).
+• Biggest winning trade: MSFT, +402.87 after costs, closed 2023-12-06.
+• Biggest losing trade: MSFT, -93.29 after costs, closed 2024-03-11. To learn from it, ask &quot;Draft a skill from this run&#x27;s losing trades&quot; (drafts only; nothing changes without review).
+
+Marks sit on the saved equity line the run charts draw (Sleeve portfolio (recorded units)). Read-only.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><ul><li>Deepest drawdown: -0.19% on 2024-03-28</li><li>Longest losing stretch: 3 falls in a row</li><li>Biggest winning trade: MSFT, +402.87 after costs, closed 2023-12-06.</li><li>Biggest losing trade: MSFT, -93.29 after costs, closed 2024-03-11.</li></ul><p>Read-only.</p><p class="ch-next">Next, for you: <strong>Open the marked charts</strong></p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-losses" data-group="Look back" data-label="Learn from losing trades">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Learn from losing trades</h3><p>Demo walkthrough: Strategy lessons learned</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Draft a skill from this run&#x27;s losing trades</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: read closed trades, then draft skills from losses</summary><div class="ch-in"><dl><div><dt>Tools</dt><dd>read_closed_trades, draft_skills_from_losses</dd></div><div><dt>Given</dt><dd>Sample run: 10 closed trades</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Read 10 reconciled closed trades from run sample-closed-trades (backtest); 6 lost money.
+No loss pattern met the thresholds, so nothing was drafted.
+No history window was supplied, so streak and drawdown comparisons are not ranked against the past. Nothing was saved, registered or traded.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><p class="ch-lead">Read 10 reconciled closed trades</p><p>6 lost money.</p><p>No loss pattern met the thresholds, so nothing was drafted.</p><p>Nothing was saved, registered or traded.</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-learning" data-group="Look back" data-label="Test the lesson">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Test the lesson</h3><p>Demo walkthrough: Learn, edit weights and rerun</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">Lesson learned: edit portfolio weights</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">MSFT earned more with lower asset drawdown in development. Hypothesis: shift 25 percentage points from AAPL to MSFT. This observation may not generalize.
+User makes this research edit. It does not automatically learn, save portfolio weights or place trades.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p>Hypothesis: shift 25 percentage points from AAPL to MSFT.</p><p>This observation may not generalize.</p></div></div>
+<div class="ch-you ch-act"><p class="ch-who">You click</p><p class="ch-say">Check unseen data and discuss failure</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">The proposed improvement fails this check. Increasing MSFT helped development but did not beat the baseline on unseen data. Keep the baseline for this research comparison; do not adopt the edit.
+No approval, promotion or trading change is attempted.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p class="ch-lead ch-red">The proposed improvement fails this check.</p><p>Increasing MSFT helped development but did not beat the baseline on unseen data.</p><p>Keep the baseline for this research comparison; do not adopt the edit.</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-risk-veto" data-group="Risk decides" data-label="Risk overrules the AI">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Risk overrules the AI</h3><p>Demo walkthrough: Risk veto over the AI</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">Risk veto over the AI</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">The AI proposes; the risk engine vetoes
+RISK VETOES APPLIED
+Offline replay. No live AI, market-data request, broker order or promotion.
+Recorded BUY fixture
+Trailing stop overrides BUY
+Daily loss stop overrides BUY
+LIQUIDATE
+Failed AI
+HOLD / no submission
+Synthetic OHLC bars, recorded BUY proposals and an injected exhausted-provider exception; no live AI or broker calls.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p class="ch-lead ch-red">RISK VETOES APPLIED</p><table class="ch-table"><tbody><tr><th scope="row">Trailing stop overrides BUY</th><td>LIQUIDATE</td></tr><tr><th scope="row">Daily loss stop overrides BUY</th><td>LIQUIDATE</td></tr><tr><th scope="row">Failed AI</th><td>HOLD / no submission</td></tr></tbody></table></div></div></div>
+</article>
+<article class="ch-chat" id="chat-kelly" data-group="Risk decides" data-label="Cut an oversized bet">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Cut an oversized bet</h3><p>Demo walkthrough: Kelly sizing</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">Kelly sizing</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">Half Kelly; gross proposal 50%; 20 synthetic returns
+Kelly gross exposure
+50.00% to 12.50%
+The 20 Kelly returns are an illustrative arithmetic fixture, not qualified frozen walk-forward returns and not a production out-of-sample record.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><table class="ch-table"><tbody><tr><th scope="row">Kelly gross exposure</th><td>50.00% to 12.50%</td></tr></tbody></table><p>Half Kelly; gross proposal 50%; 20 synthetic returns</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-targets" data-group="Risk decides" data-label="Refuse a promotion">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Refuse a promotion</h3><p>Demo walkthrough: Targets: refused promotion</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">Targets: refused promotion</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">Training hits every target. Walk-forward window 2 and the untouched holdout miss the return goal; the proposal cannot advance.
+PROMOTION REFUSED
+learning_approvals
+skill_promotions
+0
+No approval or promotion is attempted. Failed research cannot supply validation; a passing run would still need independent qualification, a 20-day paper scorecard and an owner signature.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p class="ch-lead ch-red">PROMOTION REFUSED</p><p>Training hits every target. Walk-forward window 2 and the untouched holdout miss the return goal; the proposal cannot advance.</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-paper" data-group="Research" data-label="Turn a paper into a strategy">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Turn a paper into a strategy</h3><p>Demo walkthrough: Paper to strategy</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">Paper to strategy</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">Use the no-band moving-average rule: buy when the short average exceeds the long average; sell when it falls below.
+This is a manually mapped educational adaptation, not automatic PDF ingestion or a replication of the paper.
+The loss post-mortem sends one proposed parameter change through training-only selection. This is an attempted correction, not a proven improvement. No skill code is rewritten.
+PROMOTION REFUSED — a good training result is not qualification.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p>Use the no-band moving-average rule: buy when the short average exceeds the long average; sell when it falls below.</p><p>The loss post-mortem sends one proposed parameter change through training-only selection.</p><p class="ch-lead ch-red">PROMOTION REFUSED</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-ark" data-group="Research" data-label="Copy a fund, test a change">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Copy a fund, test a change</h3><p>Demo walkthrough: ARK walkthrough — partial replica</p></div></header>
+<div class="ch-body"><div class="ch-you ch-act"><p class="ch-who">You open the walkthrough</p><p class="ch-say">ARK walkthrough — partial replica</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Opened the demo walkthrough: offline, on saved data</summary><div class="ch-in"><p class="ch-cap">What the walkthrough page says</p><p class="ch-full">PARTIAL replica: only holdings with a dated ticker mapping known on each filing date are held; the rest of the book is cash.
+The improved version LOST on the holdout
+Research only. No orders, no pipeline jobs.
+Self-learning proposals (human approval required)
+awaiting human approval; never auto-promoted.</p></div></details><div class="ch-reply"><p class="ch-who">The walkthrough shows</p><p>PARTIAL replica: only holdings with a dated ticker mapping known on each filing date are held; the rest of the book is cash.</p><p class="ch-lead ch-red">The improved version LOST on the holdout</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-strategies" data-group="Research" data-label="Explain strategies">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Explain strategies</h3><p>Demo walkthrough: AI questions: markets, strategies and app help</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">Explain momentum, SMA crossover and RSI strategies. What signals do they use, which market conditions tend to suit each, and what are their main failure modes?</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: strategy implementation</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>strategy_implementation</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Strategy · General signal · Suitable conditions · Main failure modes
+Momentum · Follow the direction of recent price returns. · Persistent directional trends. · Sharp reversals; repeated direction changes in sideways markets; turnover costs.
+SMA crossover · Compare a short and a long simple moving average. · Sustained trends that last long enough to overcome smoothing lag. · Late entries/exits and repeated false crosses in choppy markets.
+RSI mean reversion · Buy weakness below a lower RSI threshold; sell strength above an upper threshold. · Range-bound, mean-reverting conditions. · Buying into continuing declines or selling into continuing rallies; RSI can remain extreme for a long time.
+
+Verified in AlphaWeave:
+
+• Momentum: computes adjusted-close percentage change over a window. Positive return gives +1, negative gives -1, otherwise 0. Catalog window: 8 bars; the signal function&#x27;s fallback is 20.
+• SMA crossover: computes rolling means of adjusted close. Short SMA above long gives +1; below gives -1; equal or insufficient data leaves 0. It uses the ongoing ordering, not only the instant of crossing. Catalog windows: 5/13 bars; function fallbacks: 20/50.
+• RSI: uses rolling simple averages of gains and losses, rather than Wilder smoothing. RSI below 45 gives +1; above 55 gives -1; otherwise 0. Catalog period: 5 bars. Function fallbacks are 14 bars and 30/70 thresholds.
+
+These are catalog values and function fallbacks, not the settings of a particular run. Windows count bars, not necessarily days. A strategy signal is not an executed order: sizing, risk controls, policies and execution settings determine the resulting trade.
+
+Sources: strategies/rule_based_strategies.py:833 (momentum); strategies/classic_strategies.py:123 (sma_crossover); strategies/classic_strategies.py:263 (rsi_strategy).</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><table class="ch-table"><thead><tr><th scope="col">Strategy</th><th scope="col">Main failure modes</th></tr></thead><tbody><tr><th scope="row">Momentum</th><td>Sharp reversals; repeated direction changes in sideways markets; turnover costs.</td></tr><tr><th scope="row">SMA crossover</th><td>Late entries/exits and repeated false crosses in choppy markets.</td></tr><tr><th scope="row">RSI mean reversion</th><td>Buying into continuing declines or selling into continuing rallies; RSI can remain extreme for a long time.</td></tr></tbody></table><p>A strategy signal is not an executed order</p></div></div></div>
+</article>
+<article class="ch-chat" id="chat-app-help" data-group="Research" data-label="Find your way around">
+<header class="ch-bar"><img src="assets/alphaweave-brand-mark.svg" alt="" width="36" height="36" loading="lazy"/><div><h3>Find your way around</h3><p>Demo walkthrough: AI questions: markets, strategies and app help</p></div></header>
+<div class="ch-body"><div class="ch-you"><p class="ch-who">You ask</p><p class="ch-say">What can I do in AlphaWeave with my current permissions? Explain where to find policy management, team discussions and notifications.</p></div>
+<div class="ch-aw"><details class="ch-tool"><summary>Used AlphaWeave: current application access checks</summary><div class="ch-in"><dl><div><dt>Tool</dt><dd>current_application_access_checks</dd></div></dl><p class="ch-cap">Full answer</p><p class="ch-full">Here is where to find these features. Access checks below use your current session, not previous conversations.
+
+• Workspace maintenance: open Workspaces to browse or select a workspace. Administrative maintenance is under Entitlements, in Workspace administration. Your administrative access is not allowed; each target desk and workspace is checked again.
+• Structure maintenance: open Structures maintenance for sleeves, legs, assets and strategy groups. Ask me to prepare new structures or configuration changes, then review and confirm saving. Access to a particular configuration or desk has not been verified by this overview.
+• Policy Management: open Policy Management to select a family and eligible source runs, review changes and compare experiments. I can help explain policies and investigate authorized evidence. Simulation and deployment permissions for a specific experiment have not been verified here. Review and confirm changes in the interface.
+• Team discussions: open Discussions. Reading is allowed; posting is allowed. Thread visibility is checked separately. Write and send messages in the interface.
+• Notifications: open Notifications to review activity and alerts. This overview has not checked any individual notification or its linked run.
+• My Runs: open My Runs, select a workspace and filter the run history. Select a run to review its available actions.
+• Reports: open Reports to browse authorized artifacts. Select a report to view tables, charts or downloads; a link does not grant access to its files.
+• Run Setup: open Create a Run, choose the workspace and configuration, then review launch checks. Saving a configuration does not launch it.
+• Demos: open Demo walkthrough hub, choose one of seven ordered stops and click Run replay or Run walkthrough. Inspect its results, then return for the next stop. ARK is a partial replica; saved walkthroughs do not start research jobs. Demo permission is required.
+• Trade blotter: open Trade blotter to inspect recorded trading activity for accessible runs.
+• Service status and connections: open Service status for worker status or Connections for provider connections. Administrative operations require their own checks.
+• Vehicles and Portfolios: open Create a Run to select a configuration, or open an existing run configuration from My Runs, then choose Edit vehicle and portfolio. The hierarchy is Vehicle → Portfolio → Sleeves. The Vehicle identifies the fund or managed account and its tax profile; the Portfolio contains its sleeves and allocation settings. Vehicle and Portfolio benchmark targets are distinct from measured beta. Access to a particular configuration has not been verified by this overview.
+
+What I can help with: explain screens and strategies, research markets, analyze authorized evidence, and prepare configurations, fund operations, scenarios, settlement refresh, the ETF rehearsal and bounded administrative workflows. Your Assistant action-drafting permission is allowed; a proposed action still needs its own validation and confirmation.
+
+What you must complete in the interface: review and confirm prepared saves, launches, deployments and administrative changes; enter secrets, upload external restore archives, change your own access, and send discussion messages. I cannot bypass access checks or grant myself permissions. No records were changed, no run evidence was evaluated, and no policy recommendation was made.</p></div></details><div class="ch-reply"><p class="ch-who">AlphaWeave answers</p><ul><li>Policy Management: open Policy Management to select a family and eligible source runs, review changes and compare experiments.</li><li>Team discussions: open Discussions. Reading is allowed; posting is allowed.</li><li>Notifications: open Notifications to review activity and alerts.</li></ul><p>I cannot bypass access checks or grant myself permissions.</p></div></div></div>
+</article>
+<!-- /chats -->
+</div>
+<p class="ch-note">Recorded from the app on December 24, 2026, and shortened to its own words. Sample data and made-up prices, except where a sample run or walkthrough replays saved daily prices or public filings. No AI model was connected, so these answers come from fixed calculations and lookups. Research only. The Assistant does not place or approve trades.</p>
 </div>
 </section>
 <section class="section band aw-examples" aria-labelledby="examples-title">
@@ -259,6 +623,7 @@ Nothing is saved yet. Approve it to save it; only you, signed in, can approve it
 </section>
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav><nav class="footer-links footer-more" aria-label="More about the platform"><span class="footer-more-title">More about the platform</span><a href="product.html">Product</a><a href="how-it-works.html">How it works</a><a href="architecture.html">Architecture</a><a href="pipeline.html">Pipeline and reports</a><a href="market-neutral.html">Market-neutral</a><a href="trade-blotter.html">Trade blotter</a></nav></div></footer>
+<script src="chats.js?v=1"></script>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>

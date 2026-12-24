@@ -1,0 +1,732 @@
+{
+ "recorded": "2026-12-24",
+ "app_commit": "9d11f49",
+ "sample_data": "Disposable paper workspace seeded by the app's own demo setup. No AI model, market data or broker was connected. One configuration was renamed to Core Equity before recording.",
+ "chats": [
+  {
+   "id": "morning-check",
+   "group": "Your portfolio",
+   "label": "Morning check",
+   "demo": "Question a sample portfolio",
+   "turns": [
+    {
+     "question": "Run my morning check",
+     "tools": [
+      "morning_check"
+     ],
+     "answer": "**Morning check** (2026-12-24T10:36+00:00 UTC). Eight fixed steps, in order.\n\n### 1. Market regime and suggested exposure\nNot available: SPY daily prices are not available, so no reading is given.\n\n### 2. Portfolio value, cash, exposure, return and drawdown\n| Item | Value |\n|---|---|\n| Reported modeled portfolio value | 1,000,000.00 USD |\n| Available allocation capital | 200,000.00 USD |\n| Broker cash | 200,000.00 USD |\n| Gross exposure / equity | 80.00% |\n| Net exposure / equity | 80.00% |\n| Recorded interval return | 0.00% |\n| Recorded interval maximum drawdown | -0.99% |\n| Needs attention | SPY recorded allocation/equity 40.00% exceeded configured 10.00% at 2026-12-24T10:33:16.155121+00:00. |\n| Needs attention | TLT recorded allocation/equity 25.00% exceeded configured 10.00% at 2026-12-24T10:33:16.155121+00:00. |\nSource: capital_usage_history.csv. Time: 2026-12-24T10:33:16.155121+00:00.\n\n### 3. Holdings, their share of the portfolio and any limit broken\n| Item | Value |\n|---|---|\n| SPY | 800 shares, $400,000.00, 40.0% of the portfolio; breaks the 10.0% largest-position limit |\n| MSFT | 200 shares, $90,000.00, 9.0% of the portfolio |\n| AAPL | 300 shares, $60,000.00, 6.0% of the portfolio |\n| TLT | 2500 shares, $250,000.00, 25.0% of the portfolio; breaks the 10.0% largest-position limit |\n| Largest-position limit | 10.0% |\n| Limits broken | 2 |\nSource: Run marked accounting. Time: 2026-12-24T10:33:16.155121+00:00.\n\n### 4. Loss status for today\nNot available: No day-trader limits are set for an account you can open, so loss status is not available. Limits are set on the Day-trader limits page (/alphaweave/pipeline/admin/day-trader-limits).\n\n### 5. Events this week for holdings and watchlist\n| Item | Value |\n|---|---|\n| date not available unknown | US economy: Macro (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | US economy: Macro (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | AAPL: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | AAPL: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | MSFT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | MSFT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | SPY: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | SPY: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | TLT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\n| date not available unknown | TLT: Earnings (unavailable). Source unavailable, not enabled, or not included in the current plan. |\nSource: Finnhub; Fred; Yahoo. Time: 2026-12-24 to 2026-12-27, symbols: AAPL, MSFT, SPY, TLT.\n\n### 6. VCP screen on the watchlist\nNot available: choose a watchlist; the screen runs on its symbols.\n\n### 7. Open Trade ideas\n| Item | Value |\n|---|---|\n| Open ideas | none |\nSource: Trade ideas (saved, cannot be edited). Time: now.\n\n### 8. Size for the setup you pick\nNot available: pick a setup: name a symbol (for example \"size AAPL\"); the check does not choose one. There is no open idea or VCP pass today.\n\nResearch only. This check reads and calculates; it creates no order and approves nothing.",
+     "next": "Open the morning check",
+     "given": "Sample portfolio",
+     "show": [
+      {
+       "p": "Eight fixed steps, in order."
+      },
+      {
+       "rows": [
+        "Reported modeled portfolio value",
+        "Broker cash",
+        "Gross exposure / equity"
+       ]
+      },
+      {
+       "rows": [
+        "SPY",
+        "TLT",
+        "Limits broken"
+       ],
+       "warn": true
+      },
+      {
+       "p": "This check reads and calculates; it creates no order and approves nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "position-size",
+   "group": "Your portfolio",
+   "label": "Size a trade",
+   "demo": "Question a sample portfolio",
+   "turns": [
+    {
+     "question": "What size should I trade if I risk 0.5% of a $1,000,000 portfolio, AAPL entry 200, stop 190, target 225, cash 200,000?",
+     "tools": [
+      "position_size"
+     ],
+     "answer": "**AAPL: 200 shares, decided by position cap.**\n\n- Risk budget: $5,000.00\n- Risk per unit, with costs: $10.00\n- Position value: $40,000.00 (4.0% of the portfolio)\n- Loss at the stop: $2,000.00; gain at the target: $5,000.00\n- Reward-to-risk: 2.50; estimated costs: $0.00\n- Size before costs: 500 shares\n\nWhole position after this trade: 500 shares (300 shares held plus 200 shares new), worth $100,000.00 at the entry, losing about $5,000.00 at the stop. This assumes the held units use the same stop.\n\n**A price gap can lose more than the stop.**\n\nPortfolio used: trade run sample-portfolio, marked 2026-12-24.\n\n**Largest size each limit allows**\n\n- Risk budget: 500 shares\n- Cash available: 1,000 shares\n- Position cap: 200 shares (decides)\n- Gross exposure cap: 1,000 shares\n- Trader limit: risk per trade: Not checked: no trader limits chosen.\n- Trader limit: largest position: Not checked: no trader limits chosen.\n- Share of daily volume: Not checked: no share of daily volume given.\n- Volatility target: Not checked: no volatility target given.\n\n**Similar past setups**\n\n- **Every past day with the same stop and target distance:** Price history is missing or more than 5 days old, so no odds are given.\n\nThis informs only; it never approves a trade and never changes the size.\n\nAdvice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.",
+     "given": "Sample portfolio",
+     "show": [
+      {
+       "h": "AAPL: 200 shares, decided by position cap."
+      },
+      {
+       "li": [
+        "Risk budget: 500 shares",
+        "Cash available: 1,000 shares",
+        "Position cap: 200 shares (decides)",
+        "Gross exposure cap: 1,000 shares"
+       ]
+      },
+      {
+       "p": "A price gap can lose more than the stop."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "specification",
+   "group": "Build",
+   "label": "Portfolio from a specification",
+   "demo": "Portfolio from a specification",
+   "turns": [
+    {
+     "question": "Build a portfolio from this specification and give me the summary: Goal: balanced growth for a family account. Capital $100k. Allowed: SPY, TLT, IEF, GLD. No single position above 60%. Keep at least 2% cash. Benchmark SPY.",
+     "tools": [
+      "portfolio_specification_read"
+     ],
+     "answer": "**Your specification, read back.** Nothing has run yet.\n\n| Item | Value | From |\n|---|---|---|\n| Goal | balanced growth for a family account | You said |\n| Capital ($) | 100000 | You said |\n| Allowed investments | SPY, TLT, IEF, GLD | You said |\n| Excluded investments | not set | Assumed |\n| Largest position (%) | 60 | You said |\n| Largest sector (%) | not set | Assumed |\n| Cash minimum (%) | 2 | You said |\n| Target risk: yearly volatility at most (%) | not set | Assumed |\n| Benchmark | SPY | You said |\n\nAssumed, because the specification did not say: Excluded investments, Largest sector (%), Target risk: yearly volatility at most (%). Change any of them before running.\n\n[Check the table and confirm the run](/alphaweave/pipeline/portfolio-specification)\n\nAfter the backtest with costs finishes, the page checks every requirement (met, not met or can't be checked, with the actual number) and makes the summary document in PDF and Word. Research only. A backtest with recorded costs; it is not a forecast and nothing was traded.",
+     "next": "Confirm the specification",
+     "show": [
+      {
+       "h": "Your specification, read back."
+      },
+      {
+       "p": "Nothing has run yet."
+      },
+      {
+       "rows": [
+        "Allowed investments",
+        "Largest position (%)",
+        "Largest sector (%)",
+        "Cash minimum (%)",
+        "Benchmark"
+       ]
+      },
+      {
+       "p": "Change any of them before running."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "document",
+   "group": "Build",
+   "label": "Create a document",
+   "demo": "Portfolio from a specification",
+   "turns": [
+    {
+     "question": "Build a portfolio from this specification and give me the summary: Goal: balanced growth for a family account. Capital $100k. Allowed: SPY, TLT, IEF, GLD. No single position above 60%. Keep at least 2% cash. Benchmark SPY.",
+     "tools": [
+      "portfolio_specification_read"
+     ],
+     "answer": "**Your specification, read back.** Nothing has run yet.\n\n| Item | Value | From |\n|---|---|---|\n| Goal | balanced growth for a family account | You said |\n| Capital ($) | 100000 | You said |\n| Allowed investments | SPY, TLT, IEF, GLD | You said |\n| Excluded investments | not set | Assumed |\n| Largest position (%) | 60 | You said |\n| Largest sector (%) | not set | Assumed |\n| Cash minimum (%) | 2 | You said |\n| Target risk: yearly volatility at most (%) | not set | Assumed |\n| Benchmark | SPY | You said |\n\nAssumed, because the specification did not say: Excluded investments, Largest sector (%), Target risk: yearly volatility at most (%). Change any of them before running.\n\n[Check the table and confirm the run](/alphaweave/pipeline/portfolio-specification)\n\nAfter the backtest with costs finishes, the page checks every requirement (met, not met or can't be checked, with the actual number) and makes the summary document in PDF and Word. Research only. A backtest with recorded costs; it is not a forecast and nothing was traded.",
+     "next": "Confirm the specification",
+     "show": [
+      {
+       "h": "Your specification, read back."
+      },
+      {
+       "p": "Nothing has run yet."
+      }
+     ]
+    },
+    {
+     "action": "Export: PDF",
+     "tool_label": "Made a document from the answer",
+     "tools": [
+      "assistant/export"
+     ],
+     "given": "The specification answer, exported as it stands",
+     "answer": "Portfolio-specification.pdf\nPortfolio-specification.docx\nPortfolio-specification.xlsx",
+     "show": [
+      {
+       "files": [
+        "Portfolio-specification.pdf",
+        "Portfolio-specification.docx",
+        "Portfolio-specification.xlsx"
+       ]
+      },
+      {
+       "image": "assets/chat-specification-pdf.webp",
+       "width": 1265,
+       "height": 690,
+       "alt": "First page of the exported PDF: the title Portfolio specification, a research-only notice, and a table with each requirement marked You said or Assumed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strategy-card",
+   "group": "Build",
+   "label": "Write a strategy",
+   "demo": "Create and edit a strategy skill",
+   "turns": [
+    {
+     "question": "Buy when close crosses above the 20-day average and sell when close crosses below the 20-day average",
+     "tools": [],
+     "answer": "Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.",
+     "card": {
+      "name": [
+       "My strategy idea",
+       "Assumed"
+      ],
+      "market": [
+       "",
+       "Not set"
+      ],
+      "timeframe": [
+       "1d",
+       "Assumed"
+      ],
+      "indicator": [
+       "sma 20",
+       "Assumed"
+      ],
+      "entry": [
+       "close crosses above sma 20",
+       "You said"
+      ],
+      "exit": [
+       "close crosses below sma 20",
+       "You said"
+      ],
+      "stop": [
+       "",
+       "Not set"
+      ],
+      "target": [
+       "",
+       "Not set"
+      ],
+      "size": [
+       "",
+       "Not set"
+      ],
+      "costs": [
+       "",
+       "Not set"
+      ],
+      "direction": [
+       "Long only",
+       "Assumed"
+      ],
+      "timing": [
+       "Candle close",
+       "Assumed"
+      ]
+     },
+     "show": [
+      {
+       "card": [
+        "entry",
+        "exit",
+        "timing",
+        "market"
+       ]
+      }
+     ]
+    },
+    {
+     "question": "Set market to SPY",
+     "tools": [],
+     "answer": "Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.",
+     "card": {
+      "name": [
+       "My strategy idea",
+       "Assumed"
+      ],
+      "market": [
+       "SPY",
+       "You said"
+      ],
+      "timeframe": [
+       "1d",
+       "Assumed"
+      ],
+      "indicator": [
+       "sma 20",
+       "Assumed"
+      ],
+      "entry": [
+       "close crosses above sma 20",
+       "You said"
+      ],
+      "exit": [
+       "close crosses below sma 20",
+       "You said"
+      ],
+      "stop": [
+       "",
+       "Not set"
+      ],
+      "target": [
+       "",
+       "Not set"
+      ],
+      "size": [
+       "",
+       "Not set"
+      ],
+      "costs": [
+       "",
+       "Not set"
+      ],
+      "direction": [
+       "Long only",
+       "Assumed"
+      ],
+      "timing": [
+       "Candle close",
+       "Assumed"
+      ]
+     },
+     "show": [
+      {
+       "card": [
+        "market"
+       ]
+      }
+     ]
+    },
+    {
+     "question": "Use 50-day average",
+     "tools": [],
+     "answer": "Review this research strategy card. Ask, for example, “Set market to SPY”, “Use 50-day average”, or “Set stop to No stop”. Save each version explicitly. Nothing has been tested or traded.",
+     "card": {
+      "name": [
+       "My strategy idea",
+       "Assumed"
+      ],
+      "market": [
+       "SPY",
+       "You said"
+      ],
+      "timeframe": [
+       "1d",
+       "Assumed"
+      ],
+      "indicator": [
+       "sma 50",
+       "You said"
+      ],
+      "entry": [
+       "close crosses above sma 50",
+       "You said"
+      ],
+      "exit": [
+       "close crosses below sma 50",
+       "You said"
+      ],
+      "stop": [
+       "",
+       "Not set"
+      ],
+      "target": [
+       "",
+       "Not set"
+      ],
+      "size": [
+       "",
+       "Not set"
+      ],
+      "costs": [
+       "",
+       "Not set"
+      ],
+      "direction": [
+       "Long only",
+       "Assumed"
+      ],
+      "timing": [
+       "Candle close",
+       "Assumed"
+      ]
+     },
+     "show": [
+      {
+       "card": [
+        "market",
+        "entry",
+        "exit",
+        "stop"
+       ]
+      },
+      {
+       "p": "Save each version explicitly. Nothing has been tested or traded."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run-steps",
+   "group": "Build",
+   "label": "Prepare a backtest",
+   "demo": "AI backtest preparation, confirmation and execution",
+   "turns": [
+    {
+     "question": "In my Core Equity configuration set the maximum position to 8%, backtest it for January to June 2025 with $100k, and if I like it start paper trading",
+     "tools": [
+      "step_plan"
+     ],
+     "answer": "**Here is what I will do, in this order. Nothing has run yet.**\n\n1. **Edit the configuration.** Save a new version of Core Equity: largest position from 50% to 8%. _Needs: first confirmation._\n2. **Backtest it.** Backtest the new version from 2025-01-01 to 2025-06-30 with starting capital $100,000. _Needs: first confirmation._\n3. **Prepare a paper run.** Only after you have seen the comparison: prepare a paper run of the new version. It needs its own confirmation of the exact settings; the first confirmation never starts it. _Needs: its own confirmation after the comparison._\n\nConfirming the list saves the new configuration version and starts the backtest, nothing else. A paper run is prepared only after you have seen the comparison, with its own confirmation. Live trading is not offered here.",
+     "next": "Review and confirm the steps",
+     "given": "Sample configuration: Core Equity",
+     "show": [
+      {
+       "h": "Here is what I will do, in this order. Nothing has run yet."
+      },
+      {
+       "ol": [
+        "Edit the configuration. Save a new version of Core Equity: largest position from 50% to 8%.",
+        "Backtest it. Backtest the new version from 2025-01-01 to 2025-06-30 with starting capital $100,000.",
+        "Prepare a paper run. Only after you have seen the comparison"
+       ]
+      },
+      {
+       "p": "Live trading is not offered here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-skill",
+   "group": "Build",
+   "label": "Find a skill",
+   "demo": "Question a sample portfolio",
+   "turns": [
+    {
+     "question": "Which skill checks whether my edge covers trading costs?",
+     "tools": [
+      "lookup_skill_catalogue"
+     ],
+     "answer": "**Skills you can use today**\n\n### [Compare an edge with trading costs](/alphaweave/pipeline/skill-maintenance#skill-trader.edge_to_cost_filter-v2)\nAnalyzes estimated edge against trading costs before an entry is considered.\n\n**Usable today (Preview: research and review only, not qualified for live trading)**. Action type: analyzes. Used by: Trader, Risk Manager.\n\nCatalogue match: costs, edge, trading. Example: Which skill helps me compare an edge with trading costs?\n\nLimitations: Registered, unqualified methodology; not available, qualified or tradable. flagship.trading is catalogue metadata, not permission. Materialized per compatible base as pinned, unqualified records. v2 deviation: order size Q and ADV are not visible to expressions, so the impact term is omitted; fee and half-spread are literal configuration (5 bps each, matching the crew-pair harness costs; unreviewed) and h = 1 bar.\n\nThis is a read-only catalogue explanation. No skill was run or promoted; these labels do not qualify live use.",
+     "show": [
+      {
+       "h": "Compare an edge with trading costs"
+      },
+      {
+       "p": "Analyzes estimated edge against trading costs before an entry is considered."
+      },
+      {
+       "p": "Usable today (Preview: research and review only, not qualified for live trading)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "draft-skill",
+   "group": "Build",
+   "label": "Draft a skill",
+   "demo": "Question a sample portfolio",
+   "turns": [
+    {
+     "question": "Draft a skill for checking the position cap before adding to a holding",
+     "tools": [
+      "prepare_skill_draft_note"
+     ],
+     "answer": "Draft prepared: **checking the position cap before adding to a holding**.\n\nProposes a skill for human review: checking the position cap before adding to a holding.\n\n[Review and save in the separate drafts list](/alphaweave/pipeline/skill-maintenance/drafts#request=Draft%20a%20skill%20for%20checking%20the%20position%20cap%20before%20adding%20to%20a%20holding). Unsaved until you confirm. Saved drafts expire after 30 days unless you keep them. Keeping a draft does not promote it; it cannot load in trading or research scopes.",
+     "next": "Review skill draft",
+     "show": [
+      {
+       "h": "Draft prepared: checking the position cap before adding to a holding."
+      },
+      {
+       "p": "Unsaved until you confirm."
+      },
+      {
+       "p": "Keeping a draft does not promote it; it cannot load in trading or research scopes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run-charts",
+   "group": "Look back",
+   "label": "What happened in a run",
+   "demo": "AI run analysis",
+   "turns": [
+    {
+     "question": "Explain this run's charts",
+     "tools": [
+      "run_chart_marks"
+     ],
+     "answer": "**What this chart shows for Backtest started 2026-12-24**\n\n- Equity peak: 100,635.79 on 2024-02-20.\n- Deepest drawdown: -0.19% on 2024-03-28, from the peak of 100,635.79 on 2024-02-20 down to 100,439.58.\n- Recovery: not yet back to the earlier peak.\n- Longest losing stretch: 3 falls in a row, 2024-02-20 to 2024-03-28 (100,635.79 to 100,439.58).\n- Biggest winning trade: MSFT, +402.87 after costs, closed 2023-12-06.\n- Biggest losing trade: MSFT, -93.29 after costs, closed 2024-03-11. To learn from it, ask \"Draft a skill from this run's losing trades\" (drafts only; nothing changes without review).\n\nMarks sit on the saved equity line the run charts draw (Sleeve portfolio (recorded units)). Read-only.",
+     "next": "Open the marked charts",
+     "given": "Sample run: 10 closed trades",
+     "show": [
+      {
+       "li": [
+        "Deepest drawdown: -0.19% on 2024-03-28",
+        "Longest losing stretch: 3 falls in a row",
+        "Biggest winning trade: MSFT, +402.87 after costs, closed 2023-12-06.",
+        "Biggest losing trade: MSFT, -93.29 after costs, closed 2024-03-11."
+       ]
+      },
+      {
+       "p": "Read-only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "losses",
+   "group": "Look back",
+   "label": "Learn from losing trades",
+   "demo": "Strategy lessons learned",
+   "turns": [
+    {
+     "question": "Draft a skill from this run's losing trades",
+     "tools": [
+      "read_closed_trades",
+      "draft_skills_from_losses"
+     ],
+     "answer": "Read **10** reconciled closed trades from run sample-closed-trades (backtest); **6** lost money.\nNo loss pattern met the thresholds, so nothing was drafted.\nNo history window was supplied, so streak and drawdown comparisons are not ranked against the past. Nothing was saved, registered or traded.",
+     "given": "Sample run: 10 closed trades",
+     "show": [
+      {
+       "h": "Read 10 reconciled closed trades"
+      },
+      {
+       "p": "6 lost money."
+      },
+      {
+       "p": "No loss pattern met the thresholds, so nothing was drafted."
+      },
+      {
+       "p": "Nothing was saved, registered or traded."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learning",
+   "group": "Look back",
+   "label": "Test the lesson",
+   "demo": "Learn, edit weights and rerun",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "MSFT earned more with lower asset drawdown in development. Hypothesis: shift 25 percentage points from AAPL to MSFT. This observation may not generalize.\nUser makes this research edit. It does not automatically learn, save portfolio weights or place trades.",
+     "action": "Lesson learned: edit portfolio weights",
+     "show": [
+      {
+       "p": "Hypothesis: shift 25 percentage points from AAPL to MSFT."
+      },
+      {
+       "p": "This observation may not generalize."
+      }
+     ]
+    },
+    {
+     "answer": "The proposed improvement fails this check. Increasing MSFT helped development but did not beat the baseline on unseen data. Keep the baseline for this research comparison; do not adopt the edit.\nNo approval, promotion or trading change is attempted.",
+     "action": "Check unseen data and discuss failure",
+     "show": [
+      {
+       "h": "The proposed improvement fails this check.",
+       "warn": true
+      },
+      {
+       "p": "Increasing MSFT helped development but did not beat the baseline on unseen data."
+      },
+      {
+       "p": "Keep the baseline for this research comparison; do not adopt the edit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risk-veto",
+   "group": "Risk decides",
+   "label": "Risk overrules the AI",
+   "demo": "Risk veto over the AI",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "The AI proposes; the risk engine vetoes\nRISK VETOES APPLIED\nOffline replay. No live AI, market-data request, broker order or promotion.\nRecorded BUY fixture\nTrailing stop overrides BUY\nDaily loss stop overrides BUY\nLIQUIDATE\nFailed AI\nHOLD / no submission\nSynthetic OHLC bars, recorded BUY proposals and an injected exhausted-provider exception; no live AI or broker calls.",
+     "action": "Risk veto over the AI",
+     "show": [
+      {
+       "h": "RISK VETOES APPLIED",
+       "warn": true
+      },
+      {
+       "pairs": [
+        [
+         "Trailing stop overrides BUY",
+         "LIQUIDATE"
+        ],
+        [
+         "Daily loss stop overrides BUY",
+         "LIQUIDATE"
+        ],
+        [
+         "Failed AI",
+         "HOLD / no submission"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kelly",
+   "group": "Risk decides",
+   "label": "Cut an oversized bet",
+   "demo": "Kelly sizing",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "Half Kelly; gross proposal 50%; 20 synthetic returns\nKelly gross exposure\n50.00% to 12.50%\nThe 20 Kelly returns are an illustrative arithmetic fixture, not qualified frozen walk-forward returns and not a production out-of-sample record.",
+     "action": "Kelly sizing",
+     "show": [
+      {
+       "pairs": [
+        [
+         "Kelly gross exposure",
+         "50.00% to 12.50%"
+        ]
+       ]
+      },
+      {
+       "p": "Half Kelly; gross proposal 50%; 20 synthetic returns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "group": "Risk decides",
+   "label": "Refuse a promotion",
+   "demo": "Targets: refused promotion",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "Training hits every target. Walk-forward window 2 and the untouched holdout miss the return goal; the proposal cannot advance.\nPROMOTION REFUSED\nlearning_approvals\nskill_promotions\n0\nNo approval or promotion is attempted. Failed research cannot supply validation; a passing run would still need independent qualification, a 20-day paper scorecard and an owner signature.",
+     "action": "Targets: refused promotion",
+     "show": [
+      {
+       "h": "PROMOTION REFUSED",
+       "warn": true
+      },
+      {
+       "p": "Training hits every target. Walk-forward window 2 and the untouched holdout miss the return goal; the proposal cannot advance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "group": "Research",
+   "label": "Turn a paper into a strategy",
+   "demo": "Paper to strategy",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "Use the no-band moving-average rule: buy when the short average exceeds the long average; sell when it falls below.\nThis is a manually mapped educational adaptation, not automatic PDF ingestion or a replication of the paper.\nThe loss post-mortem sends one proposed parameter change through training-only selection. This is an attempted correction, not a proven improvement. No skill code is rewritten.\nPROMOTION REFUSED — a good training result is not qualification.",
+     "action": "Paper to strategy",
+     "show": [
+      {
+       "p": "Use the no-band moving-average rule: buy when the short average exceeds the long average; sell when it falls below."
+      },
+      {
+       "p": "The loss post-mortem sends one proposed parameter change through training-only selection."
+      },
+      {
+       "h": "PROMOTION REFUSED",
+       "warn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ark",
+   "group": "Research",
+   "label": "Copy a fund, test a change",
+   "demo": "ARK walkthrough — partial replica",
+   "replay": true,
+   "turns": [
+    {
+     "answer": "PARTIAL replica: only holdings with a dated ticker mapping known on each filing date are held; the rest of the book is cash.\nThe improved version LOST on the holdout\nResearch only. No orders, no pipeline jobs.\nSelf-learning proposals (human approval required)\nawaiting human approval; never auto-promoted.",
+     "action": "ARK walkthrough — partial replica",
+     "show": [
+      {
+       "p": "PARTIAL replica: only holdings with a dated ticker mapping known on each filing date are held; the rest of the book is cash."
+      },
+      {
+       "h": "The improved version LOST on the holdout",
+       "warn": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strategies",
+   "group": "Research",
+   "label": "Explain strategies",
+   "demo": "AI questions: markets, strategies and app help",
+   "turns": [
+    {
+     "question": "Explain momentum, SMA crossover and RSI strategies. What signals do they use, which market conditions tend to suit each, and what are their main failure modes?",
+     "tools": [
+      "strategy_implementation"
+     ],
+     "answer": "| Strategy | General signal | Suitable conditions | Main failure modes |\n|---|---|---|---|\n| Momentum | Follow the direction of recent price returns. | Persistent directional trends. | Sharp reversals; repeated direction changes in sideways markets; turnover costs. |\n| SMA crossover | Compare a short and a long simple moving average. | Sustained trends that last long enough to overcome smoothing lag. | Late entries/exits and repeated false crosses in choppy markets. |\n| RSI mean reversion | Buy weakness below a lower RSI threshold; sell strength above an upper threshold. | Range-bound, mean-reverting conditions. | Buying into continuing declines or selling into continuing rallies; RSI can remain extreme for a long time. |\n\nVerified in AlphaWeave:\n\n- **Momentum:** computes adjusted-close percentage change over a window. Positive return gives +1, negative gives -1, otherwise 0. Catalog window: **8 bars**; the signal function's fallback is 20.\n- **SMA crossover:** computes rolling means of adjusted close. Short SMA above long gives +1; below gives -1; equal or insufficient data leaves 0. It uses the ongoing ordering, not only the instant of crossing. Catalog windows: **5/13 bars**; function fallbacks: 20/50.\n- **RSI:** uses rolling simple averages of gains and losses, rather than Wilder smoothing. RSI below **45** gives +1; above **55** gives -1; otherwise 0. Catalog period: **5 bars**. Function fallbacks are 14 bars and 30/70 thresholds.\n\nThese are catalog values and function fallbacks, not the settings of a particular run. Windows count bars, not necessarily days. A strategy signal is not an executed order: sizing, risk controls, policies and execution settings determine the resulting trade.\n\nSources: strategies/rule_based_strategies.py:833 (momentum); strategies/classic_strategies.py:123 (sma_crossover); strategies/classic_strategies.py:263 (rsi_strategy).",
+     "show": [
+      {
+       "table": [
+        0,
+        3
+       ]
+      },
+      {
+       "p": "A strategy signal is not an executed order"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app-help",
+   "group": "Research",
+   "label": "Find your way around",
+   "demo": "AI questions: markets, strategies and app help",
+   "turns": [
+    {
+     "question": "What can I do in AlphaWeave with my current permissions? Explain where to find policy management, team discussions and notifications.",
+     "tools": [
+      "current_application_access_checks"
+     ],
+     "answer": "Here is where to find these features. Access checks below use your current session, not previous conversations.\n\n- **Workspace maintenance:** open [Workspaces](/alphaweave/pipeline/workspaces) to browse or select a workspace. Administrative maintenance is under [Entitlements](/alphaweave/pipeline/admin/entitlements), in Workspace administration. Your administrative access is **not allowed**; each target desk and workspace is checked again.\n- **Structure maintenance:** open [Structures maintenance](/config-editor/structures) for sleeves, legs, assets and strategy groups. Ask me to prepare new structures or configuration changes, then review and confirm saving. Access to a particular configuration or desk has not been verified by this overview.\n- **Policy Management:** open [Policy Management](/alphaweave/pipeline/policies) to select a family and eligible source runs, review changes and compare experiments. I can help explain policies and investigate authorized evidence. Simulation and deployment permissions for a specific experiment have not been verified here. Review and confirm changes in the interface.\n- **Team discussions:** open [Discussions](/alphaweave/pipeline/discussions). Reading is **allowed**; posting is **allowed**. Thread visibility is checked separately. Write and send messages in the interface.\n- **Notifications:** open [Notifications](/alphaweave/pipeline/notifications) to review activity and alerts. This overview has not checked any individual notification or its linked run.\n- **My Runs:** open [My Runs](/alphaweave/pipeline#my-runs), select a workspace and filter the run history. Select a run to review its available actions.\n- **Reports:** open [Reports](/reports) to browse authorized artifacts. Select a report to view tables, charts or downloads; a link does not grant access to its files.\n- **Run Setup:** open [Create a Run](/alphaweave/pipeline/new), choose the workspace and configuration, then review launch checks. Saving a configuration does not launch it.\n- **Demos:** open [Demo walkthrough hub](/alphaweave/pipeline/demo/walkthroughs), choose one of seven ordered stops and click Run replay or Run walkthrough. Inspect its results, then return for the next stop. ARK is a partial replica; saved walkthroughs do not start research jobs. Demo permission is required.\n- **Trade blotter:** open [Trade blotter](/trade-blotter) to inspect recorded trading activity for accessible runs.\n- **Service status and connections:** open [Service status](/alphaweave/pipeline/services) for worker status or [Connections](/alphaweave/pipeline/connections) for provider connections. Administrative operations require their own checks.\n- **Vehicles and Portfolios:** open [Create a Run](/alphaweave/pipeline/new) to select a configuration, or open an existing run configuration from [My Runs](/alphaweave/pipeline#my-runs), then choose **Edit vehicle and portfolio**. The hierarchy is Vehicle → Portfolio → Sleeves. The Vehicle identifies the fund or managed account and its tax profile; the Portfolio contains its sleeves and allocation settings. Vehicle and Portfolio benchmark targets are distinct from measured beta. Access to a particular configuration has not been verified by this overview.\n\n**What I can help with:** explain screens and strategies, research markets, analyze authorized evidence, and prepare configurations, fund operations, scenarios, settlement refresh, the ETF rehearsal and bounded administrative workflows. Your Assistant action-drafting permission is **allowed**; a proposed action still needs its own validation and confirmation.\n\n**What you must complete in the interface:** review and confirm prepared saves, launches, deployments and administrative changes; enter secrets, upload external restore archives, change your own access, and send discussion messages. I cannot bypass access checks or grant myself permissions. No records were changed, no run evidence was evaluated, and no policy recommendation was made.",
+     "show": [
+      {
+       "li": [
+        "Policy Management: open Policy Management to select a family and eligible source runs, review changes and compare experiments.",
+        "Team discussions: open Discussions. Reading is allowed; posting is allowed.",
+        "Notifications: open Notifications to review activity and alerts."
+       ]
+      },
+      {
+       "p": "I cannot bypass access checks or grant myself permissions."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
