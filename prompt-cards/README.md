@@ -9,3 +9,9 @@ To add a question:
 3. Run `python prompt-cards/build.py` and open the page.
 
 The script reads sizes, limits and amounts from the saved answer. It stops if a headline or reason uses a number that is not in the question or the answer. A slot is a pair of `<!-- prompt-cards:name -->` comments in the page. Do not edit between them: the script replaces what is there.
+
+## Conversations on the Assistant page
+
+`chats.json` holds the conversations: each question, the tools the app reported (`tool_trace`), the recorded answer, and `show`, the parts of the answer that appear in the chat. Entries marked `replay` hold text from a demo walkthrough page instead of an Assistant answer, and the page says so.
+
+To add one, ask the question in the app on sample data, copy the question, tools and answer, choose the parts to show, and run `python prompt-cards/build_chats.py`. It stops if a shown part is not in the recorded answer. Do not edit between the `<!-- chats -->` comments.
