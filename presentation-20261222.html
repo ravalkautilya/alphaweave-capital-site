@@ -284,7 +284,7 @@
 </div>
 </header>
 <main>
-<p style="margin:26px 0 16px;padding:12px 16px;border:1px solid #cad8ce;border-radius:8px;background:#eef2eb"><strong>Updated December 22, 2026.</strong> Trading is on paper by default, and no skill is qualified for trading. New in this update: <a href="#assistant-automation">what you can get done by asking the Assistant</a>, <a href="#skills-library">skills</a>, <a href="#weights">editing weights</a>, <a href="#mcp">connecting AI apps</a>, <a href="#search-improvements">better search</a>,  <a href="#ai-trading-tools">how it compares with other AI trading tools</a>, <a href="#decision-path">who decides at each step</a>, <a href="#risk-and-limits">risk and day-trading limits</a>, <a href="#data-sources">data sources</a>, <a href="#learning-from-losses">learning from losses</a>, <a href="#separation-and-audit">client separation and audit</a>, <a href="#forensic-evidence">tracing a trade</a>, and <a href="#limits">what it does not do</a>.</p>
+<p style="margin:26px 0 16px;padding:12px 16px;border:1px solid #cad8ce;border-radius:8px;background:#eef2eb"><strong>Updated December 28, 2026.</strong> Trading is on paper by default, and no skill is qualified for trading. New in this update: <a href="#assistant-automation">what you can get done by asking the Assistant</a>, <a href="#skills-library">skills</a>, <a href="#weights">editing weights</a>, <a href="#mcp">connecting AI apps</a>, <a href="#search-improvements">better search</a>,  <a href="#ai-trading-tools">how it compares with other AI trading tools</a>, <a href="#decision-path">who decides at each step</a>, <a href="#risk-and-limits">risk and day-trading limits</a>, <a href="#data-sources">data sources</a>, <a href="#learning-from-losses">learning from losses</a>, <a href="#separation-and-audit">client separation and audit</a>, <a href="#forensic-evidence">tracing a trade</a>, and <a href="#limits">what it does not do</a>.</p>
 <section id="executive-summary">
 <h2>Executive Summary</h2>
 <p>
@@ -514,7 +514,7 @@ main a{color:#075644}
 <h3 id="assistant-boundaries">Where it stops</h3>
 <ul>
 <li>It does not place, approve or draft broker orders, and it cannot press Confirm for you.</li>
-<li>It does not run a chain of separate jobs from one message, such as edit, backtest, compare and then start paper trading. Each prepared step waits for you.</li>
+<li>It does not plan its own chain of jobs. One message can ask it to edit a configuration, backtest it, compare it with your last run and prepare a paper run. It shows that fixed list first. Your first confirmation covers the edit and the backtest only, and the paper run needs its own.</li>
 <li>It does not write strategy code. New rules must fit the application's closed formula language.</li>
 <li>It cannot change account risk limits, credentials or who has access, and it cannot promote a strategy or a skill.</li>
 <li>Specific wording matters. Asking it to create, change, add or prepare something, and naming the configuration or run, gives the most reliable result.</li>
@@ -525,8 +525,8 @@ main a{color:#075644}
 <section id="skills-library">
 <h2>Skills: Reusable Research Methods</h2>
 <p>A <a href="https://alphaweavecapital.com/skills.html">skill</a> is a named research method with a version, stated inputs and stated limits. Skills give people and AI agents the same defined building blocks, so a question about chasing a move or covering trading costs gets the same method every time.</p>
-<p><span class="aw-chip green">94 in Preview</span> <span class="aw-chip gold">42 planned</span> <span class="aw-chip red">0 qualified for trading</span></p>
-<p>On December 22, 2026 the catalog held 136 skills. Preview skills can be used for research and review. Planned skills cannot be used yet. Qualification needs test evidence for the exact version and sign-off from an independent reviewer, and no skill has either yet.</p>
+<p><span class="aw-chip green">157 in Preview</span> <span class="aw-chip gold">42 planned</span> <span class="aw-chip red">0 qualified for trading</span></p>
+<p>On December 28, 2026 the catalog held 199 skills. Preview skills can be used for research and review. Planned skills cannot be used yet. Qualification needs test evidence for the exact version and sign-off from an independent reviewer, and no skill has either yet.</p>
 <table class="performance-table aw-stack">
 <thead><tr><th>Job</th><th>Preview skills include</th></tr></thead>
 <tbody>
@@ -572,7 +572,7 @@ main a{color:#075644}
 flowchart TB
   APP["AI app, such as<br/>Claude Desktop"] --> MCP["AlphaWeave MCP server"]
   MCP --> CHECK["Sign-in, workspace and<br/>permission check<br/>on every call"]
-  CHECK --> TOOLS["Twelve read-only<br/>research tools"]
+  CHECK --> TOOLS["Read-only<br/>research tools"]
   TOOLS --> ANSWER["Answer with numbers,<br/>chart data and evidence"]
   CHECK -. "refused" .-> STOP["Orders, saves,<br/>approvals and<br/>limit changes"]
 </div></div>
@@ -663,7 +663,7 @@ Shared styling uses restrained controls and clear headings . Missing performance
 <h3>Play the demo from the main application</h3>
 <p>After starting the app and preparing demo data, sign in as an administrator and open
 <strong>Tools and administration → Help and examples → Demo walkthroughs</strong>.
-The hub lists seven stops in order, each with its result and its limits. They use saved evidence or cached calculations, place no orders and make no live AI calls.</p>
+The page has recorded walkthroughs to watch and guided demos that play in the app itself on sample data. Some guided demos ask a connected AI model. None of them places a live order.</p>
 </section>
 <section id="assistant-conversation-memory" aria-labelledby="assistant-conversation-memory-title">
 <h2 id="assistant-conversation-memory-title">AI Assistant: Private Conversation Memory</h2>
@@ -1327,7 +1327,7 @@ rotation, no asset switching, and no execution overlay. The table shows measured
     as enough evidence, when an LLM is allowed to run, when a switch is accepted, when AI/PSM can
     change size or duration, and how every decision must be audited.
   </p>
-<p>Outside research, such as news and analyst commentary, is kept separate from this path. The Assistant can use it for research. Headlines never reach a trading decision. A few approved figures can inform the AI proposal: SEC company figures in backtest and paper runs, a news risk score in backtests, and days to earnings in paper runs. Live runs use none of these.</p>
+<p>Outside research, such as news and analyst commentary, is kept separate from this path. The Assistant can use it for research. Headlines never reach a trading decision. A few approved figures can inform the AI proposal: SEC company figures in backtest and paper runs, a news risk score in backtest and paper runs, and days to earnings in paper runs. Live runs use none of these.</p>
 <div class="comparison">
 <div class="comp">
 <span class="label">Triage policy</span>
@@ -2880,14 +2880,14 @@ flowchart TD
 <li>Every result on this site comes from paper runs, backtests or sample data. None of it is a real-money result.</li>
 <li>A platform-wide kill switch refuses new live orders, exits included. It does not close positions or cancel orders already placed.</li></ul></div>
 </div>
-<p class="caption">The protective stop is sent with the entry on the Alpaca paper stock route. It has been tested against a simulated broker. Testing at the paper venue itself is still to do.</p>
+<p class="caption">The protective stop is sent with the entry on the Alpaca paper stock route. On December 23, 2026 it was tested on Alpaca’s own paper account: the stop was accepted with the entry, and a later stop filled. A partly filled order has not been seen there yet.</p>
 </section>
 <section id="data-sources">
 <h2>Data: What Reaches a Trading Decision</h2>
 <p>Research can use more sources than trading can. Outside information must come from an approved source with a known availability time before a trading decision may use it.</p>
 <table class="stack">
 <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Reaches trading decisions?</th></tr></thead>
-<tbody><tr><th scope="row">Market prices</th><td data-label="Used for">Signals, risk, sizing, backtests and charts. Connections exist for Alpaca, Interactive Brokers, Yahoo Finance and Coinbase.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> The main input.</td></tr><tr><th scope="row">Your runs and positions</th><td data-label="Used for">Current holdings, past decisions and their results.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> Used by the proposal and the risk checks.</td></tr><tr><th scope="row">Earnings dates</th><td data-label="Used for">Shown in research. Triage can also use them when deciding whether to ask for an AI review.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> Routing, and days to earnings can inform the proposal in paper runs.</td></tr><tr><th scope="row">News</th><td data-label="Used for">Assistant research, with sources.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> A news risk score, in backtests only. Headlines never do.</td></tr><tr><th scope="row">Company financials</th><td data-label="Used for">Assistant research, with sources. Figures from SEC filings can also inform the AI proposal.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> SEC filings, in backtest and paper runs only.</td></tr><tr><th scope="row">Public 13F filings</th><td data-label="Used for">Studying and partly rebuilding a fund’s reported holdings, dated by when the filing became public.</td><td data-label="Reaches trading decisions?"><span class="aw-chip red">No</span> Research only.</td></tr></tbody></table>
+<tbody><tr><th scope="row">Market prices</th><td data-label="Used for">Signals, risk, sizing, backtests and charts. Price connections exist for Alpaca, Interactive Brokers, Yahoo Finance and Coinbase (crypto prices only, no orders).</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> The main input.</td></tr><tr><th scope="row">Your runs and positions</th><td data-label="Used for">Current holdings, past decisions and their results.</td><td data-label="Reaches trading decisions?"><span class="aw-chip green">Yes</span> Used by the proposal and the risk checks.</td></tr><tr><th scope="row">Earnings dates</th><td data-label="Used for">Shown in research. Triage can also use them when deciding whether to ask for an AI review.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> Routing, and days to earnings can inform the proposal in paper runs.</td></tr><tr><th scope="row">News</th><td data-label="Used for">Assistant research, with sources.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> A news risk score, in backtest and paper runs only. Headlines never do.</td></tr><tr><th scope="row">Company financials</th><td data-label="Used for">Assistant research, with sources. Figures from SEC filings can also inform the AI proposal.</td><td data-label="Reaches trading decisions?"><span class="aw-chip gold">Limited</span> SEC filings, in backtest and paper runs only.</td></tr><tr><th scope="row">Public 13F filings</th><td data-label="Used for">Studying and partly rebuilding a fund’s reported holdings, dated by when the filing became public.</td><td data-label="Reaches trading decisions?"><span class="aw-chip red">No</span> Research only.</td></tr></tbody></table>
 <p class="caption">Which sources are available depends on the accounts and data licences each workspace connects.</p>
 </section>
 <section id="learning-from-losses">

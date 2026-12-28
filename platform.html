@@ -494,7 +494,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="container"><div class="assistant-scene-copy">
 <p class="eyebrow">Product</p>
 <h2>Give every allocation change a reason, a risk check, and an attribution trail.</h2>
-<p class="lede">AlphaWeave Capital is modular decision infrastructure for systematic allocation. It has connections for Alpaca, Interactive Brokers and Coinbase today, and is built so the systems a firm already runs can be connected during deployment. It helps teams decide when a signal is worth capital, which asset or strategy should carry the exposure, and how much size the portfolio should allow.</p>
+<p class="lede">AlphaWeave Capital is modular decision infrastructure for systematic allocation. It has broker connections for Alpaca and Interactive Brokers today, reads crypto prices from Coinbase, and is built so the systems a firm already runs can be connected during deployment. It helps teams decide when a signal is worth capital, which asset or strategy should carry the exposure, and how much size the portfolio should allow.</p>
 
 </div><figure class="assistant-scene-art"><img alt="Assistant comparing asset and strategy choices" height="1086" src="assets/alphaweave-assistant-selection-1016.webp" width="1448" loading="lazy" decoding="async"/><figcaption>Compare candidate assets and strategies before allocating capital.</figcaption></figure></div>
 </section>
@@ -808,7 +808,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p>Traditional market-neutral workflows can treat a pair as neutral because it was neutral before. AlphaWeave Capital re-checks net, gross and beta exposure each day and can change the capital on each side of the trade. In trade runs, every leg waits until the checks for the whole basket are done.</p>
 </div>
 <div class="proof-grid">
-<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. Screening pairs on correlation and spread stability is planned.</p></div>
+<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. A research page finds pairs in your watchlist whose daily moves are correlated, then checks them on later data. It does not change a basket. Screening on spread stability is planned.</p></div>
 <div class="platform-graph-card" data-graph-scene="regime-strategy-fit"><span>Strategy fit</span><strong>Rotate between spread, mean-reversion, relative momentum, and regime-sensitive behavior.</strong><p>The same relationship can require different logic as the regime changes.</p></div>
 <div class="platform-graph-card" data-graph-scene="long-short-capital"><span>Capital balance</span><strong>Use conviction sizing to adjust relative exposure while respecting sleeve constraints.</strong><p>PSM helps balance opportunity and risk across long and short legs.</p></div>
 </div>
