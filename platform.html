@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="readability.css?v=1"/>
 <link rel="stylesheet" href="assistant.css?v=3"/>
 <link rel="stylesheet" href="prompts.css?v=1"/>
+<link rel="stylesheet" href="markets.css?v=1"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -338,6 +339,43 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <!-- /prompt-cards:volume -->
 </div>
 <p class="pr-note">Recorded from the app on December 22, 2026. Sample data, with made-up prices and volumes. Research only. The Assistant does not place or approve trades.</p>
+</div>
+</section>
+<section class="section" id="markets" aria-labelledby="markets-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Markets</p>
+<h2 id="markets-title">What you can trade and test.</h2>
+<p>You can test seven kinds of market in the app. Sending orders is narrower, and the last column says how far each one goes today. Live orders are off by default, and we publish no real-money results.</p>
+</div>
+<table class="markets-table">
+<thead><tr><th scope="col">Market</th><th scope="col">What you can test</th><th scope="col">Where orders can go today</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stocks</th><td data-label="Test">Backtests, simulations and paper runs. A sleeve can also sell short when its rules allow it.</td><td data-label="Orders">Paper orders through Alpaca, filled on its paper account in December 2026.</td></tr>
+<tr><th scope="row">ETFs</th><td data-label="Test">Simulated trades with volume limits, trading costs and a check that cash and holdings add up.</td><td data-label="Orders">ETF research is simulation only and submits no orders.</td></tr>
+<tr><th scope="row">Options and futures</th><td data-label="Test">Simulated trades in listed contracts, with contract multipliers, margin and costs.</td><td data-label="Orders">An Interactive Brokers connection for exactly identified listed contracts. Acceptance testing with a connected account is not finished.</td></tr>
+<tr><th scope="row">Crypto</th><td data-label="Test">Price data, including Coinbase prices, and simulations.</td><td data-label="Orders">A spot order connection through Alpaca, not yet proven with a real account.</td></tr>
+<tr><th scope="row">Currencies</th><td data-label="Test">Backtests with currency conversion in the accounts.</td><td data-label="Orders">OANDA Practice accounts only.</td></tr>
+<tr><th scope="row">Bonds</th><td data-label="Test">Simulated purchases, sales, coupons and repayment. US Treasuries can use delayed New York Fed prices.</td><td data-label="Orders">Preview only. The app can show an estimate and does not send the order.</td></tr>
+<tr><th scope="row">Prediction markets</th><td data-label="Test">A paper portfolio with fees, exposure by event and a cash check.</td><td data-label="Orders">Limit orders in Kalshi’s demo environment only.</td></tr>
+</tbody>
+</table>
+<h3>What it looks like in the app</h3>
+<p>These are the app’s own result screens, recorded on December 28, 2026. All four are simulations. No orders were sent, and the results show how the screens work, not how a strategy performs. Select a picture to see it full size.</p>
+<div class="markets-shots">
+<figure><a href="assets/app-bonds.webp"><img src="assets/app-bonds.webp" width="1200" height="1188" loading="lazy" alt="Bond simulation in the app: starting capital, ending equity, coupons, principal repaid and a chart of value"/></a><figcaption><strong>Bonds.</strong> One US Treasury bought in January 2021 and held until it was repaid in October 2021. Prices are real, delayed New York Fed disclosures. The purchase is simulated.</figcaption></figure>
+<figure><a href="assets/app-options-futures.webp"><img src="assets/app-options-futures.webp" width="1200" height="1084" loading="lazy" alt="Options and futures simulation in the app: portfolio value chart, drawdown chart, return and volatility"/></a><figcaption><strong>Options and futures.</strong> A simulated account holding sample call options and futures. The contracts and prices are made up.</figcaption></figure>
+<figure><a href="assets/app-etf.webp"><img src="assets/app-etf.webp" width="1200" height="828" loading="lazy" alt="ETF simulation in the app: result, total costs and holdings in SPY and TLT"/></a><figcaption><strong>ETFs.</strong> Simulated trades in two funds, with costs and holdings. The prices and volumes are made up.</figcaption></figure>
+<figure><a href="assets/app-prediction.webp"><img src="assets/app-prediction.webp" width="1200" height="1087" loading="lazy" alt="Prediction market paper portfolio in the app: value, loss, fees, cash check and two sample contracts"/></a><figcaption><strong>Prediction markets.</strong> A paper portfolio showing a small loss after fees. The contracts and quotes are made up.</figcaption></figure>
+</div>
+<h3>Controls around your orders</h3>
+<ul>
+<li><strong>Restricted list.</strong> The workspace owner can mark a symbol “no new buying” or “no trading”. The list is checked before every order, and orders are refused if it cannot be read. Backtests ignore it unless you switch it on.</li>
+<li><strong>Closing paper positions.</strong> A signed-in person can close an Alpaca paper position or cancel an open order in the app, with one confirmation for each.</li>
+<li><strong>SnapTrade.</strong> Sized stock decisions wait for a person’s explicit approval. This route is long only.</li>
+<li><strong>Running a skill.</strong> You can ask the Assistant, Claude Code or Codex to run a research skill that has a calculation behind it. That tool cannot place orders, start runs or approve anything.</li>
+</ul>
+<p class="footnote">Research and paper trading only. Not investment advice.</p>
 </div>
 </section>
 <section class="section band" id="runs-on" aria-labelledby="runs-on-title">
