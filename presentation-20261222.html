@@ -174,6 +174,7 @@ footer{padding:24px;color:var(--muted);font-size:15px;border-top:1px solid var(-
 <div class="tw"><table class="st"><caption>Things you can ask for</caption><thead><tr><th scope="col">Job</th><th scope="col">Examples</th><th scope="col">What you get</th></tr></thead><tbody>
 <tr><th scope="row">Research</th><td data-l="Examples">A market brief, a company, interest rates, an option’s payoff, pairs that move together</td><td data-l="What you get">An answer with its sources. No order.</td></tr>
 <tr><th scope="row">Strategies</th><td data-l="Examples">Write a rule, test it, bring your own Python, change a built-in strategy, turn on switching</td><td data-l="What you get">A tested draft or a changed copy to confirm</td></tr>
+<tr><th scope="row">Losing strategies</th><td data-l="Examples">Let AI correct my losing strategy</td><td data-l="What you get">One change proposed by a live AI, tested on prices kept back, for you to approve</td></tr>
 <tr><th scope="row">Portfolio</th><td data-l="Examples">Review my portfolio, what would hurt it most, do my weights beat equal weights</td><td data-l="What you get">The calculation, and what needs a look</td></tr>
 <tr><th scope="row">Funds</th><td data-l="Examples">Rebuild a fund from its public filings and try to improve it</td><td data-l="What you get">A partial copy, and an honest test on data held back</td></tr>
 <tr><th scope="row">Tax</th><td data-l="Examples">What could replace a fund I sell at a loss</td><td data-l="What you get">Funds compared by what they hold, with any that look too similar marked</td></tr>
@@ -287,7 +288,12 @@ footer{padding:24px;color:var(--muted);font-size:15px;border-top:1px solid var(-
 <h2>Learning from losses, with a person in charge</h2>
 <figure><div class="map"><div class="flow"><div class="b d"><strong>A loss</strong>Losing trades that match the broker’s records</div><div class="b ai"><strong>A review</strong>Looks for the cause in what the run recorded</div><div class="b ai"><strong>One change</strong>A single setting from an approved list</div><div class="b s"><strong>Tests</strong>Later periods, data held back, then 20 trading days on paper</div><div class="b h"><strong>The owner decides</strong>Nothing is used without a signed approval</div></div></div>
 <figcaption>This runs beside trading. It cannot touch risk limits, broker settings or approvals.</figcaption></figure>
-<p>The final approval step is still being finished, so no change has gone live this way. In the recorded demonstrations, one loss led to one proposed change, which failed its tests. In another, a strategy met all six of its targets in training after 26 tries, then missed its goal on the held-back period and was refused.</p>
+<h3>Ask a live AI to correct a losing strategy</h3>
+<p>There is also a shorter path for a strategy written in the Assistant. Say “Let AI correct my losing strategy”. A live AI reads the rules and the measured results, without the company, dates or prices, and proposes one change. Fixed code tests it on the first dates, then on dates kept back, and writes the verdict. A person approves it as a new version or turns it down.</p>
+<figure><img src="assets/boeing-ai-stop.webp" width="1868" height="1182" alt="Boeing daily candles from July to December 2024 with the 20-day average, buy and sell arrows, and account value with and without the AI’s 5% stop." loading="lazy" style="width:100%;height:auto"/>
+<figcaption>A recorded run on Boeing. The AI proposed a 5% stop (orange arrows). On the dates kept back, the strategy lost 1.96% instead of 2.79%, with 8 finished trades each. On the earlier dates it did slightly worse, a 2.29% loss against 2.05%. It still lost money, and 8 trades are too few to be sure. Redrawn with the app’s test code on Yahoo Finance daily prices. <a href="trade-blotter.html">See every trade</a>.</figcaption></figure>
+<h3>The longer loop, for runs</h3>
+<p>The final approval step is still being finished, so no change has gone live through the loop at the top of this section. In the recorded demonstrations, one loss led to one proposed change, which failed its tests. In another, a strategy met all six of its targets in training after 26 tries, then missed its goal on the held-back period and was refused.</p>
 </section>
 
 <section id="performance-summary">

@@ -23,4 +23,11 @@ main .mk-tools button[aria-pressed=true],main .ai-stop-picks button[aria-pressed
 .ai-stop-who li{padding:16px 18px;border:1px solid #cad8ce;border-radius:12px;background:#fffef9;font-size:15px;line-height:1.55;color:#40564b}.ai-stop-who b{display:block;margin-bottom:4px;color:#075644}
 @media(max-width:900px){.ai-stop{grid-template-columns:minmax(0,1fr)}.ai-stop-who{grid-template-columns:minmax(0,1fr)}.mk-head{flex-direction:column;min-height:0}}
 .hero .market-history{width:100%;max-width:100%;min-width:0}.hero .market-history .mk{box-shadow:0 15px 22px #07564415}
-#ai-fix .pr-note a{text-decoration:underline}
+.pr-note a{text-decoration:underline}
+
+.trade-table{max-height:420px;overflow:auto;margin-top:14px;border:1px solid #cad8ce;border-radius:10px;background:#fffef9}
+.trade-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}.trade-table th,.trade-table td{padding:10px 12px;border-bottom:1px solid #e1e8e2;text-align:left;font-variant-numeric:tabular-nums}
+.trade-table th{position:sticky;top:0;background:#eef2eb;color:#075644;z-index:1}.trade-table tr>:nth-child(n+4):nth-child(-n+6){text-align:right}
+.try-rule label{display:grid;gap:5px;font-size:14px;color:#40564b}.try-rule select{min-height:40px;max-width:100%;padding:8px 10px;font:15px system-ui,sans-serif;color:#142321;background:#fffef9;border:1px solid #a6bcb0;border-radius:6px}
+.try-rule .ai-stop-picks{align-items:flex-end;gap:12px 18px}.try-tabs{display:flex;gap:6px;margin-bottom:10px;align-items:center}.try-tabs[hidden]{display:none}
+@media(max-width:900px){.ai-stop-picks label{flex:1 1 100%}.ai-stop-picks select{width:100%}}
