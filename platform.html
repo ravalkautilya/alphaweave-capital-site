@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="assistant.css?v=3"/>
 <link rel="stylesheet" href="prompts.css?v=1"/>
 <link rel="stylesheet" href="markets.css?v=1"/>
+<link href="market-chart.css?v=3" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -61,7 +62,7 @@
 
 <a class="button secondary" data-content-icon="settings" href="pricing.html"><svg aria-hidden="true" class="action-icon" data-icon="settings" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16 M8 3v6M16 9v6M10 15v6"></path></svg>View commercial model</a>
 </div>
-</div><figure class="assistant-scene-art"><img alt="Assistant connecting data, decisions and reports" height="1086" src="assets/alphaweave-assistant-workflow-1016.webp" width="1448"/><figcaption>Connect inputs, decisions and evidence in one workflow.</figcaption></figure></div>
+</div><figure class="assistant-scene-art app-shot"><div data-ai-mini=""></div><figcaption>A live AI proposed the 5% stop (orange arrows). Fixed rules tested it on prices kept back: it lost 1.96% instead of 2.79%. Only 8 trades each. <a href="trade-blotter.html">See every trade</a></figcaption></figure></div>
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
@@ -523,13 +524,13 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </section>
 <section class="platform-library section" id="platform-details"><div class="platform-library-inner"><h2>Explore the platform</h2><p>Open a topic for the complete explanation, illustrations, and interactive detail cards.</p>
 <details class="platform-topic" id="topic-product"><summary><strong>Product capabilities</strong><span>Asset and strategy selection, portfolio controls, and attribution.</span></summary><div class="platform-topic-content">
-<section class="hero compact assistant-scene" style="--hero-image: var(--stock-market-laptop)">
+<section class="hero compact" style="--hero-image: var(--stock-market-laptop)">
 <div class="container"><div class="assistant-scene-copy">
 <p class="eyebrow">Product</p>
 <h2>Give every allocation change a reason, a risk check, and an attribution trail.</h2>
 <p class="lede">AlphaWeave Capital is modular decision infrastructure for systematic allocation. It has broker connections for Alpaca and Interactive Brokers today, reads crypto prices from Coinbase, and is built so the systems a firm already runs can be connected during deployment. It helps teams decide when a signal is worth capital, which asset or strategy should carry the exposure, and how much size the portfolio should allow.</p>
 
-</div><figure class="assistant-scene-art"><img alt="Assistant comparing asset and strategy choices" height="1086" src="assets/alphaweave-assistant-selection-1016.webp" width="1448" loading="lazy" decoding="async"/><figcaption>Compare candidate assets and strategies before allocating capital.</figcaption></figure></div>
+</div></div>
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
@@ -692,21 +693,18 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </div>
 <div class="illustration-grid">
 <article class="illustration-panel">
-<img alt="AlphaWeave marshmallow assistant reviewing a trading chart" src="assets/alphaweave-home-assistant-1016.webp" loading="lazy" decoding="async"/>
 <div>
 <h3>Review the signal</h3>
 <p>Start with the strategy output, then ask whether today's context supports acting on it.</p>
 </div>
 </article>
 <article class="illustration-panel">
-<img alt="AlphaWeave marshmallow assistant reviewing risk controls" src="assets/alphaweave-assistant-risk-1016.webp" loading="lazy" decoding="async"/>
 <div>
 <h3>Respect the guardrails</h3>
 <p>Before capital moves, exposure, drawdown, net, gross, and beta constraints stay visible.</p>
 </div>
 </article>
 <article class="illustration-panel">
-<img alt="AlphaWeave marshmallow assistant organizing portfolio decision history" src="assets/alphaweave-assistant-memory-1016.webp" loading="lazy" decoding="async"/>
 <div>
 <h3>Remember the outcome</h3>
 <p>Each decision becomes part of the research memory, so the next review starts with the record in front of it.</p>
@@ -745,13 +743,13 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </section>
 </div></details>
 <details class="platform-topic" id="topic-pipeline"><summary><strong>Pipeline and reporting</strong><span>Inspect decision records, reports, validation, and diagnostics.</span></summary><div class="platform-topic-content">
-<section class="hero compact assistant-scene" style="--hero-image: var(--stock-analytics-dashboard)">
+<section class="hero compact" style="--hero-image: var(--stock-analytics-dashboard)">
 <div class="hero-overlay"></div>
 <div class="container"><div class="assistant-scene-copy">
 <p class="eyebrow">Operations</p>
 <h2>Run allocation research with an institutional-grade decision trail.</h2>
 <p class="hero-copy">AlphaWeave Capital gives research and portfolio teams operating infrastructure for long allocation experiments. It plugs into existing configuration, data, run, report, and recovery workflows so teams can inspect what changed, reuse evidence safely, and explain whether asset selection, strategy selection, or AI-assisted sizing helped performance.</p>
-</div><figure class="assistant-scene-art"><img alt="Assistant guiding connected pipeline stages" height="1086" src="assets/alphaweave-assistant-workflow-1016.webp" width="1448" loading="lazy" decoding="async"/><figcaption>Follow each stage from data to decision to report.</figcaption></figure></div>
+</div></div>
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
@@ -848,13 +846,13 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </section>
 </div></details>
 <details class="platform-topic" id="topic-architecture"><summary><strong>Architecture and AI controls</strong><span>Understand reviewers, model routing, memory, and safeguards.</span></summary><div class="platform-topic-content">
-<section class="hero compact assistant-scene" style="--hero-image: var(--stock-data-infrastructure)">
+<section class="hero compact" style="--hero-image: var(--stock-data-infrastructure)">
 <div class="hero-overlay"></div>
 <div class="container"><div class="assistant-scene-copy">
 <p class="eyebrow">Architecture</p>
 <h2>Allocation intelligence your organization can inspect.</h2>
 <p class="hero-copy">AlphaWeave Capital breaks the path from signal to capital into visible reviewers, deterministic controls, and audit-ready reports. It is built to plug into institutional data, model, risk, execution, and reporting components so AI can help summarize and compare evidence without hiding the handoffs, attribution, or final allocation logic.</p>
-</div><figure class="assistant-scene-art"><img alt="Assistant connecting modular software components" height="1086" src="assets/alphaweave-assistant-workflow-1016.webp" width="1448" loading="lazy" decoding="async"/><figcaption>See how the platform components fit together.</figcaption></figure></div>
+</div></div>
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
@@ -968,6 +966,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </div></section>
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav><nav class="footer-links footer-more" aria-label="More about the platform"><span class="footer-more-title">More about the platform</span><a href="product.html">Product</a><a href="how-it-works.html">How it works</a><a href="architecture.html">Architecture</a><a href="pipeline.html">Pipeline and reports</a><a href="market-neutral.html">Market-neutral</a><a href="trade-blotter.html">Trade blotter</a></nav></div></footer>
+<script src="market-chart.js?v=3"></script>
 <script src="site.js?v=3"></script>
 <script src="prompts.js?v=1"></script>
 </body>

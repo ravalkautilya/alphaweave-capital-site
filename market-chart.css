@@ -31,3 +31,4 @@ main .mk-tools button[aria-pressed=true],main .ai-stop-picks button[aria-pressed
 .try-rule label{display:grid;gap:5px;font-size:14px;color:#40564b}.try-rule select{min-height:40px;max-width:100%;padding:8px 10px;font:15px system-ui,sans-serif;color:#142321;background:#fffef9;border:1px solid #a6bcb0;border-radius:6px}
 .try-rule .ai-stop-picks{align-items:flex-end;gap:12px 18px}.try-tabs{display:flex;gap:6px;margin-bottom:10px;align-items:center}.try-tabs[hidden]{display:none}
 @media(max-width:900px){.ai-stop-picks label{flex:1 1 100%}.ai-stop-picks select{width:100%}}
+.app-shot img{display:block;width:100%;height:auto;border:1px solid #cad8ce;border-radius:12px;background:#fffef9;object-fit:contain}.app-shot figcaption a{text-decoration:underline}[data-ai-mini]{min-height:470px}

@@ -161,6 +161,14 @@
     show();
   }).catch(failed(root.querySelector('[data-chart]')))));
 
+  // The same run, small: kept-back dates, with the AI's stop.
+  document.querySelectorAll('[data-ai-mini]').forEach(root => load('assets/boeing-ai-stop.json').then(file => {
+    const w = file.windows.unseen, {stop, now} = w.runs;
+    new MarketChart(root, {label: 'Boeing with the AI’s 5% stop'}).set({name: 'Boeing (BA)', compact: true, ...w, lines: [{name: '20-day average', color: PLUM, values: w.average}],
+      marks: stop.marks.map(([at, side, price, shares, why]) => ({at, side, stop: why === 'stop', text: `${side === 'buy' ? 'Bought' : why === 'stop' ? 'AI’s stop: sold' : 'Sold'} ${shares} shares at $${num(price)}.`})),
+      value: {title: 'Account value, from $10,000', lines: [{name: 'Without the stop', color: SOFT, dash: '5 4', values: now.value}, {name: 'With the AI’s stop', color: BLUE, values: stop.value}]}});
+  }).catch(failed(root)));
+
   // One stock with bands, volume and dates.
   document.querySelectorAll('[data-stock-chart]').forEach(root => load('assets/prices-2026.json').then(file => {
     const rows = file.prices[root.dataset.stockChart], col = n => rows.map(r => r[n]), close = col(3), mid = mean(close, 20);
