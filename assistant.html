@@ -56,7 +56,7 @@
 <div class="assistant-scene-copy">
 <p class="eyebrow">Assistant and skills</p>
 <h1>Ask it like a colleague.</h1>
-<p class="hero-copy">The AlphaWeave Assistant answers in plain words, shows its sources and names the skills it used. It can research, draft and save alerts for you; it cannot place an order or approve its own proposal. A signed-in person confirms each run before it starts. Your risk rules then check every order in it and can refuse it.</p>
+<p class="hero-copy">The AlphaWeave Assistant answers in plain words, shows its sources and names the skills it used. It can research, draft, test ideas on past prices and save alerts for you; it cannot open a trade on its own or approve its own proposal. A signed-in person confirms each run before it starts. Your risk rules then check every order in it and can refuse it.</p>
 <div class="hero-actions">
 <a class="button" href="#conversations">See real conversations</a>
 <a class="button secondary" href="contact.html">Book a walkthrough</a>
@@ -444,7 +444,7 @@ What you must complete in the interface: review and confirm prepared saves, laun
 </article>
 <!-- /chats -->
 </div>
-<p class="ch-note">Recorded from the app on December 24, 2026, and shortened to its own words. Sample data and made-up prices, except where a sample run or walkthrough replays saved daily prices or public filings. No AI model was connected, so these answers come from fixed calculations and lookups. Research only. The Assistant does not place or approve trades.</p>
+<p class="ch-note">Recorded from the app on December 24, 2026, and shortened to its own words. Sample data and made-up prices, except where a sample run or walkthrough replays saved daily prices or public filings. No AI model was connected, so these answers come from fixed calculations and lookups. Research only. Nothing shown here places or approves a trade.</p>
 </div>
 </section>
 <section class="section band aw-examples" aria-labelledby="examples-title">
@@ -452,7 +452,7 @@ What you must complete in the interface: review and confirm prepared saves, laun
 <div class="section-heading">
 <p class="eyebrow">What you can ask</p>
 <h2 id="examples-title">Grouped by the job you are doing.</h2>
-<p>Each card shows a question, the skills or records it uses, and what comes back. Research answers never place orders.</p>
+<p>Each card shows a question, the skills or records it uses, and what comes back. Research answers never place orders. Answers show equations as proper maths, and you can export them to PDF, Word or Excel.</p>
 </div>
 <div class="aw-group"><h3>Research</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Research a symbol</span><p class="aw-ask">“What's driving NVDA this month, and is volatility unusual?”</p><span class="aw-chip">news and earnings</span><span class="aw-chip">volatility check</span><p class="aw-out">A summary with its sources and a volatility reading. Research only: no proposal, no order.</p></div>
@@ -464,6 +464,11 @@ What you must complete in the interface: review and confirm prepared saves, laun
 <div class="aw-card"><span class="aw-chip">Size a position</span><p class="aw-ask">“Why was the proposed size cut in the risk replay?”</p><span class="aw-chip red">half-Kelly cap</span><span class="aw-chip red">volatility limit</span><p class="aw-out">The half-Kelly cap cut the proposed exposure from 50% to 12.5% of capital.</p></div>
 <div class="aw-card"><span class="aw-chip">Copy a fund, then try to improve it</span><p class="aw-ask">“Rebuild ARK's latest public holdings and propose an improvement.”</p><span class="aw-chip">public 13F filings</span><span class="aw-chip red">held-back test</span><p class="aw-out">Only part of the fund can be matched, so the copy is partial. The proposed improvement failed its held-back test and was not promoted.</p></div>
 </div></div>
+<div class="aw-group"><h3>Strategies</h3><div class="aw-grid3">
+<div class="aw-card"><span class="aw-chip">Write a rule in words</span><p class="aw-ask">“Buy AAPL when Momentum says buy and RSI($close, 14) &lt; 70, sell when it says sell.”</p><span class="aw-chip">built-in strategy</span><span class="aw-chip">formula</span><p class="aw-out">The rule read back in plain words. It asks for what is missing, such as a stop, then tests the rule on past prices. One rule can mix formulas with the app’s built-in Python strategies. Fixed rules read the sentence, not an AI model.</p></div>
+<div class="aw-card"><span class="aw-chip">Bring your own Python</span><p class="aw-ask">“Test my own Python strategy.”</p><span class="aw-chip red">walled off</span><span class="aw-chip red">never live</span><p class="aw-out">You choose the file, then check, save and test it. It runs without access to your accounts, keys, files or the internet, and it is not sent to an AI model. It can be used in backtests, simulations and paper runs.</p></div>
+<div class="aw-card"><span class="aw-chip">Change settings and turn on switching</span><p class="aw-ask">“Change momentum to look back 20 days and turn on asset switching.”</p><span class="aw-chip">copy of an earlier backtest</span><p class="aw-out">The change on a copy, ready for you to confirm. The comparison with the original shows when each run switched and why.</p></div>
+</div></div>
 <div class="aw-group"><h3>Risk and limits</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Day-trading limits</span><p class="aw-ask">“How much can I still lose today before my limits lock?”</p><span class="aw-chip red">daily loss lock</span><span class="aw-chip red">regular hours</span><p class="aw-out">It points you to your limits page. The Assistant cannot read or change limits; only the account owner or an administrator can.</p><a class="aw-watch" href="platform.html#answer-tlt-refused">See a limit refuse a trade</a></div>
 <div class="aw-card"><span class="aw-chip">Risk overruled the AI</span><p class="aw-ask">“The AI said BUY. Why didn't it trade?”</p><span class="aw-chip red">trailing stop</span><span class="aw-chip red">daily loss stop</span><p class="aw-out">The stops overruled the recorded BUY, and a data-provider failure stopped the order from being sent.</p></div>
@@ -474,6 +479,7 @@ What you must complete in the interface: review and confirm prepared saves, laun
 </div></div>
 <div class="aw-group"><h3>Operations</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Reconcile positions</span><p class="aw-ask">“Reconcile my paper positions with the broker records for this run.”</p><span class="aw-chip">trading records</span><span class="aw-chip">reconciliation breaks</span><p class="aw-out">The breaks it found and a proposed plan for you to review. It reads; it does not change records.</p></div>
+<div class="aw-card"><span class="aw-chip">Close a paper position</span><p class="aw-ask">“Close my AAPL paper position.”</p><span class="aw-chip green">your confirmation</span><span class="aw-chip red">paper only</span><p class="aw-out">The position and the order it would send. Nothing goes to the paper account until you confirm.</p></div>
 <div class="aw-card"><span class="aw-chip">Summarize the day</span><p class="aw-ask">“Summarize today for the fund book: what changed and what needs attention?”</p><span class="aw-chip">fund book</span><p class="aw-out">Book capital, the change since the previous close, and tasks that are due.</p></div>
 <div class="aw-card"><span class="aw-chip">Compare two runs</span><p class="aw-ask">“Compare these two runs: which one took more risk for its return?”</p><span class="aw-chip">run comparison</span><p class="aw-out">A side-by-side with exact numbers and where each came from.</p></div>
 </div></div>
@@ -554,7 +560,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </article>
 <!-- /prompt-cards:sizes -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. Nothing shown here places or approves a trade.</p>
 <p class="pr-more"><a href="platform.html#risk-decides">See what happens when a limit is already full</a></p>
 </div>
 </section>
@@ -576,7 +582,7 @@ No history window was supplied, so streak and drawdown comparisons are not ranke
 </article>
 <!-- /prompt-cards:losses -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. Nothing shown here places or approves a trade.</p>
 <p class="pr-more"><a href="skills.html#learning">How a loss becomes a tested change</a></p>
 </div>
 </section>
@@ -603,7 +609,7 @@ Nothing is saved yet. Approve it to save it; only you, signed in, can approve it
 </article>
 <!-- /prompt-cards:memory -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. Nothing shown here places or approves a trade.</p>
 </div>
 </section>
 <section class="section">

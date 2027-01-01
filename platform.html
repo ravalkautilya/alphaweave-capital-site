@@ -273,7 +273,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </article>
 <!-- /prompt-cards:more-limits -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. Nothing shown here places or approves a trade.</p>
 </div>
 <p class="aw-note">Read how day-trading limits lock an account on <a href="skills.html#limits">the Skills page</a>. For how the reviewers and guardrails fit together, read <a href="architecture.html">How it is built</a>.</p>
 </div>
@@ -338,7 +338,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </article>
 <!-- /prompt-cards:volume -->
 </div>
-<p class="pr-note">Recorded from the app on December 22, 2026. Sample data, with made-up prices and volumes. Research only. The Assistant does not place or approve trades.</p>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data, with made-up prices and volumes. Research only. Nothing shown here places or approves a trade.</p>
 </div>
 </section>
 <section class="section" id="markets" aria-labelledby="markets-title">
@@ -361,19 +361,19 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </tbody>
 </table>
 <h3>What it looks like in the app</h3>
-<p>These are the app’s own result screens, recorded on December 28, 2026. All four are simulations. No orders were sent, and the results show how the screens work, not how a strategy performs. Select a picture to see it full size.</p>
+<p>One results screen now covers shares, bonds, options, futures and event contracts, and one screen tests a whole portfolio. These are the app’s own screens, recorded on January 1, 2027. The runs and the account are samples that use past market prices. No real money was traded, and they show how the screens work, not how a strategy performs. Select a picture to see it full size.</p>
 <div class="markets-shots">
-<figure><a href="assets/app-bonds.webp"><img src="assets/app-bonds.webp" width="1200" height="1188" loading="lazy" alt="Bond simulation in the app: starting capital, ending equity, coupons, principal repaid and a chart of value"/></a><figcaption><strong>Bonds.</strong> One US Treasury bought in January 2021 and held until it was repaid in October 2021. Prices are real, delayed New York Fed disclosures. The purchase is simulated.</figcaption></figure>
-<figure><a href="assets/app-options-futures.webp"><img src="assets/app-options-futures.webp" width="1200" height="1084" loading="lazy" alt="Options and futures simulation in the app: portfolio value chart, drawdown chart, return and volatility"/></a><figcaption><strong>Options and futures.</strong> A simulated account holding sample call options and futures. The contracts and prices are made up.</figcaption></figure>
-<figure><a href="assets/app-etf.webp"><img src="assets/app-etf.webp" width="1200" height="828" loading="lazy" alt="ETF simulation in the app: result, total costs and holdings in SPY and TLT"/></a><figcaption><strong>ETFs.</strong> Simulated trades in two funds, with costs and holdings. The prices and volumes are made up.</figcaption></figure>
-<figure><a href="assets/app-prediction.webp"><img src="assets/app-prediction.webp" width="1200" height="1087" loading="lazy" alt="Prediction market paper portfolio in the app: value, loss, fees, cash check and two sample contracts"/></a><figcaption><strong>Prediction markets.</strong> A paper portfolio showing a small loss after fees. The contracts and quotes are made up.</figcaption></figure>
+<figure><a href="assets/app-run-results.webp"><img src="assets/app-run-results.webp" width="1600" height="358" loading="lazy" alt="Run results in the app: value at the end, money made before costs, worst fall, and a note that no trading costs were set"/></a><figcaption><strong>Run results.</strong> What the run was worth, what it made or lost and its worst fall. Here it also warns that no trading costs were set.</figcaption></figure>
+<figure><a href="assets/app-run-money.webp"><img src="assets/app-run-money.webp" width="1600" height="371" loading="lazy" alt="Run results in the app: what each holding made or lost, and what was held at the end"/></a><figcaption><strong>Where the money came from.</strong> Gains and losses by holding, and what was held at the end. Every trade and payment follows below it, with checks that the cash and holdings add up.</figcaption></figure>
+<figure><a href="assets/app-portfolio.webp"><img src="assets/app-portfolio.webp" width="1400" height="372" loading="lazy" alt="Portfolio screen in the app: total value, cash, largest holding and a note that the account figures are old"/></a><figcaption><strong>Portfolio.</strong> Imported holdings in one place, with anything that needs a look at the top. Here the sample account is out of date.</figcaption></figure>
+<figure><a href="assets/app-test-portfolio.webp"><img src="assets/app-test-portfolio.webp" width="1242" height="645" loading="lazy" alt="Test this portfolio in the app: returns after a bad start and higher costs, other ways of choosing weights, and whether the trades could be filled"/></a><figcaption><strong>Test this portfolio.</strong> A bad start, higher costs, other weights on days they had not seen, and whether the trades fit real volume. In this sample, equal weights did better.</figcaption></figure>
 </div>
 <h3>Controls around your orders</h3>
 <ul>
 <li><strong>Restricted list.</strong> The workspace owner can mark a symbol “no new buying” or “no trading”. The list is checked before every order, and orders are refused if it cannot be read. Backtests ignore it unless you switch it on.</li>
-<li><strong>Closing paper positions.</strong> A signed-in person can close an Alpaca paper position or cancel an open order in the app, with one confirmation for each.</li>
+<li><strong>Closing paper positions.</strong> A signed-in person can close an Alpaca paper position or cancel an open paper order, in the app or by asking the Assistant, with one confirmation for each.</li>
 <li><strong>SnapTrade.</strong> Sized stock decisions wait for a person’s explicit approval. This route is long only.</li>
-<li><strong>Running a skill.</strong> You can ask the Assistant, Claude Code or Codex to run a research skill that has a calculation behind it. That tool cannot place orders, start runs or approve anything.</li>
+<li><strong>Running a skill.</strong> You can ask the Assistant, or a connected app such as Claude Code or Codex, to run a research skill that has a calculation behind it. Connected apps can also change a built-in strategy’s settings on a copy of an earlier backtest, and start that backtest after you say yes. They cannot place orders, start paper or live runs, or approve anything.</li>
 </ul>
 <p class="footnote">Research and paper trading only. Not investment advice.</p>
 </div>
@@ -398,7 +398,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p>AlphaWeave Capital is designed for asset managers, bank trading teams, and quantamental groups that need AI-assisted allocation without losing governance. It turns signals, historical context, sleeve rules, risk caps, and model review into auditable trade decisions.</p>
 </div>
 <div class="proof-grid">
-<div class="platform-graph-card" data-graph-scene="switch-selection"><span>Strategy and asset switching</span><strong>Compare candidates before replacing the incumbent exposure.</strong><p>The platform can evaluate which strategy and asset should carry the sleeve at each decision point.</p></div>
+<div class="platform-graph-card" data-graph-scene="switch-selection"><span>Strategy and asset switching</span><strong>Compare candidates before replacing the incumbent exposure.</strong><p>Turn on asset switching, strategy switching or both for a run. The comparison then shows when each run switched and why.</p></div>
 <div class="platform-graph-card" data-graph-scene="conviction-review"><span>AI/PSM review</span><strong>Use AI to adjust conviction, not to bypass discipline.</strong><p>PSM means position size multiple. The overlay can press, reduce, or hold size inside policy and risk limits.</p></div>
 <div class="platform-graph-card" data-graph-scene="replay-attribution"><span>Replay and attribution</span><strong>Show exactly what changed returns and drawdown.</strong><p>Trade tracker events, risk-capped weights, and run reports make the decision path inspectable after the fact.</p></div>
 </div>
@@ -416,7 +416,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div><h3>Reuse it for the next experiment</h3><p>Keep the current workspace when testing another strategy, changing assets, adjusting dates, or comparing backtests for the same project. You do not need a new workspace for every configuration or run.</p></div>
 <div><h3>Keep organization separate from investment choices</h3><p>The workspace identifies where the work belongs. The run configuration defines the portfolio through sleeves, basket legs, allocation groups, assets, and strategies. A run executes that configuration and produces results.</p></div>
 </div>
-<p><strong>In the application:</strong> choose <strong>Create backtest</strong> to start the wizard. Select a workspace and click <strong>Next: Configuration</strong>, or create one with <strong>Create workspace and Next</strong>. Then choose or edit a configuration, review readiness, and start. <strong>My runs</strong> groups accessible runs by workspace; editing a run copy retains its original workspace without repeating the selection step. Workspace maintenance is separate: creating a workspace there does not automatically select it.</p>
+<p><strong>In the application:</strong> choose <strong>Create A Run</strong>. Select a workspace and click <strong>Configure Run in Workspace</strong>, or choose <strong>Create New Workspace</strong>. Then choose or edit a configuration, review readiness, and start. <strong>My runs</strong> groups accessible runs by workspace; editing a run copy retains its original workspace without repeating the selection step. Workspace maintenance is separate: creating a workspace there does not automatically select it.</p>
 </div>
 </section>
 <section class="section risk-management" id="risk-management" aria-labelledby="risk-management-title">
@@ -767,9 +767,9 @@ Advice only. This does not create an order, change a risk limit or replace the r
 </section>
 <section class="section">
 <div class="ops-console">
-<button data-click-card="" data-content-icon="workflow" data-detail="The pipeline GUI is the mission console: start staged experiments, recover interrupted work, and compare each layer of contribution." data-title="Pipeline GUI" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-workflow-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Run</span><strong><svg aria-hidden="true" class="action-icon" data-icon="workflow" focusable="false" viewbox="0 0 24 24"><path d="M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M9 6h9v9"></path></svg>Pipeline GUI</strong><em>Staged experiments, recovery, and stage comparison.</em></button>
-<button data-click-card="" data-content-icon="report" data-detail="The report GUI is the research binder: monthly tables, model input review, cache checks, flow validation, and risk artifacts in one review surface." data-title="Report GUI" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-memory-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Inspect</span><strong><svg aria-hidden="true" class="action-icon" data-icon="report" focusable="false" viewbox="0 0 24 24"><path d="M4 3v18h17 M8 16l4-5 4 2 5-7"></path></svg>Report GUI</strong><em>Monthly tables, model review, cache checks, and risk artifacts.</em></button>
-<button data-click-card="" data-content-icon="settings" data-detail="Config management is the rulebook: portfolio mandates, strategies, assets, policy, and model routing stay explicit and versionable." data-title="Config Management" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-workflow-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Configure</span><strong><svg aria-hidden="true" class="action-icon" data-icon="settings" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16 M8 3v6M16 9v6M10 15v6"></path></svg>Config Management</strong><em>Mandates, strategies, assets, routing, and policy settings.</em></button>
+<button data-click-card="" data-content-icon="workflow" data-detail="Create A Run and My runs are the mission console: set up a run, check it, start it, recover interrupted work, and compare runs." data-title="Runs" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-workflow-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Run</span><strong><svg aria-hidden="true" class="action-icon" data-icon="workflow" focusable="false" viewbox="0 0 24 24"><path d="M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M9 6h9v9"></path></svg>Pipeline GUI</strong><em>Staged experiments, recovery, and stage comparison.</em></button>
+<button data-click-card="" data-content-icon="report" data-detail="Run results is the research binder: value over time, what made and lost money, every trade and payment, and checks that the numbers add up. Detailed reports open from the same screen." data-title="Run results" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-memory-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Inspect</span><strong><svg aria-hidden="true" class="action-icon" data-icon="report" focusable="false" viewbox="0 0 24 24"><path d="M4 3v18h17 M8 16l4-5 4 2 5-7"></path></svg>Report GUI</strong><em>Monthly tables, model review, cache checks, and risk artifacts.</em></button>
+<button data-click-card="" data-content-icon="settings" data-detail="Run Setup is the rulebook: sleeves, strategies, assets, weights, policies and dates are chosen in one place and saved with each run." data-title="Run Setup" type="button"><img class="mascot-card-scene" src="assets/alphaweave-assistant-workflow-480.webp" alt="" loading="lazy" decoding="async" width="1448" height="1086"/><span>Configure</span><strong><svg aria-hidden="true" class="action-icon" data-icon="settings" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16 M8 3v6M16 9v6M10 15v6"></path></svg>Config Management</strong><em>Mandates, strategies, assets, routing, and policy settings.</em></button>
 </div>
 <p class="detail-note" data-card-detail="">Click an operations surface to see what it controls.</p>
 </section>
@@ -846,7 +846,7 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p>Traditional market-neutral workflows can treat a pair as neutral because it was neutral before. AlphaWeave Capital re-checks net, gross and beta exposure each day and can change the capital on each side of the trade. In trade runs, every leg waits until the checks for the whole basket are done.</p>
 </div>
 <div class="proof-grid">
-<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. A research page finds pairs in your watchlist whose daily moves are correlated, then checks them on later data. It does not change a basket. Screening on spread stability is planned.</p></div>
+<div class="platform-graph-card" data-graph-scene="basket-quality"><span>Basket quality</span><strong>You choose the legs. AlphaWeave records the return, trend, volatility, drawdown and liquidity of each one.</strong><p>A weak pair is not neutral just because it has two sides. Ask the Assistant to find pairs among the symbols you name: it chooses them on one year of prices, then tests trading the gap on later prices. It does not change a basket. Screening on spread stability is planned.</p></div>
 <div class="platform-graph-card" data-graph-scene="regime-strategy-fit"><span>Strategy fit</span><strong>Rotate between spread, mean-reversion, relative momentum, and regime-sensitive behavior.</strong><p>The same relationship can require different logic as the regime changes.</p></div>
 <div class="platform-graph-card" data-graph-scene="long-short-capital"><span>Capital balance</span><strong>Use conviction sizing to adjust relative exposure while respecting sleeve constraints.</strong><p>PSM helps balance opportunity and risk across long and short legs.</p></div>
 </div>
