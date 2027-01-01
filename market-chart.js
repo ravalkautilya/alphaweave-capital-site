@@ -45,7 +45,7 @@
     }
     draw() {
       const d = this.data, width = Math.floor(this.svg.getBoundingClientRect().width); if (!d || width < 120) return;
-      const small = width < 560, axis = small ? 46 : 58, right = width - axis, svg = this.svg, last = d.end ?? d.dates.length - 1;
+      const small = width < 560, axis = small ? 56 : 58, right = width - axis, svg = this.svg, last = d.end ?? d.dates.length - 1;
       const bars = Math.min(this.range || d.dates.length, last + 1), from = this.from = last + 1 - bars, to = this.to = last;
       const step = this.step = right / bars, x = i => (i - from + .5) * step;
       const priceH = d.compact ? 250 : small ? 250 : 320, valueH = d.value ? (small ? 110 : 130) : 0, gap = d.value ? 30 : 0, height = priceH + gap + valueH + 24;
@@ -118,19 +118,25 @@
 
   const load = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const near = (node, act) => { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); act(); } }, {rootMargin: '600px'}); io.observe(node); };
-  const failed = node => () => { node.textContent = 'The chart could not load. Please refresh the page.'; };
+  const failed = node => e => { console.error(e); node.textContent = 'The chart could not load. Please refresh the page.'; };
   const press = (buttons, on) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
   const mean = (v, n) => v.map((_, i) => i < n - 1 ? null : v.slice(i - n + 1, i + 1).reduce((a, b) => a + b) / n);
 
+  const fillTable = (body, rows) => body.replaceChildren(...rows.reverse().map(([date, stock, action, shares, price, share, why]) => {
+    const tr = el('tr');
+    [date, stock, action, num(shares, 0), '$' + num(price), num(share * 100, 0) + '%', why].forEach(text => tr.append(el('td', text)));
+    return tr;
+  }));
+
   // The recorded AI change: the same strategy with and without the stop the AI proposed.
   document.querySelectorAll('[data-ai-stop]').forEach(root => near(root, () => load('assets/boeing-ai-stop.json').then(file => {
-    const host = root.querySelector('[data-chart]'), list = root.querySelector('[data-trades]'), said = root.querySelector('[data-said]');
+    const host = root.querySelector('[data-chart]'), list = root.querySelector('[data-trades]'), said = root.querySelector('[data-said]'), table = root.querySelector('[data-trade-table]');
     const chart = new MarketChart(host, {label: 'Boeing daily candles with the strategy’s buys and sells'});
     const dates = [...root.querySelectorAll('[data-window]')], runs = [...root.querySelectorAll('[data-run]')], play = root.querySelector('[data-play]');
     let when = 'unseen', run = 'stop', timer = null, end = null;
     const show = () => {
       const w = file.windows[when], mine = w.runs[run], stop = end ?? w.dates.length - 1;
-      const marks = mine.marks.map(([at, side, price, shares, why]) => ({at, side, stop: why === 'stop', text:
+      const marks = mine.marks.map(([at, side, price, shares, why]) => ({at, side, shares, price, share: side === 'buy' ? shares * price / mine.value[at] : 0, stop: why === 'stop', text:
         side === 'buy' ? `Bought ${shares} shares at $${num(price)} at the close, above the 20-day average.` :
           why === 'stop' ? `Sold ${shares} shares at $${num(price)}: the AI’s 5% stop.` : `Sold ${shares} shares at $${num(price)} at the close, below the 20-day average.`}));
       const values = [{name: 'Without the stop', color: SOFT, values: w.runs.now.value, dash: run === 'stop' ? '5 4' : ''}];
@@ -139,6 +145,7 @@
       for (const name of ['now', 'stop']) for (const key of ['return_pct', 'worst_fall_pct', 'trades'])
         root.querySelector(`[data-${name}-${key.replaceAll('_', '-')}]`).textContent = key === 'trades' ? w.runs[name].trades : key === 'return_pct' ? `${w.runs[name].return_pct < 0 ? '−' : '+'}${num(Math.abs(w.runs[name].return_pct))}%` : `−${num(w.runs[name].worst_fall_pct)}%`;
       said.textContent = when === 'unseen' ? 'On prices the AI was never given results for, its stop lost less. It still lost money, and 8 trades are too few to be sure.' : 'On the earlier prices the stop did slightly worse. That is why the change had to be tested on other dates too.';
+      if (table) fillTable(table, marks.filter(m => m.at <= stop).map(m => [day(w.dates[m.at]), 'BA', m.side === 'buy' ? 'Bought' : 'Sold', m.shares, m.price, m.share, m.side === 'buy' ? 'Closed above the 20-day average' : m.stop ? 'The AI’s 5% stop' : 'Closed below the 20-day average']));
       if (list) list.replaceChildren(...marks.filter(m => m.at <= stop).slice(-3).reverse().map(m => { const li = el('li'); li.append(el('b', day(w.dates[m.at])), ' ' + m.text); return li; }));
     };
     const halt = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play it day by day'; };
@@ -161,4 +168,75 @@
     new MarketChart(root, {ranges: [['3 months', 63], ['6 months', 126], ['1 year', 251]]}).set({name: root.dataset.name, compact: true, dates: file.dates, open: col(0), high: col(1), low: col(2), close, volume: col(4),
       lines: [{name: '20-day average', color: BLUE, values: mid}, {color: PLUM, values: mid.map((m, i) => m === null ? null : m + wide[i])}, {name: 'Lower band', color: PLUM, values: mid.map((m, i) => m === null ? null : m - wide[i])}]});
   }).catch(failed(root)));
+
+  // Try it: fixed rules on past prices, worked out in the browser. No AI takes part.
+  const RULES = {
+    trend20: {make: c => { const m = mean(c, 20); return {lines: [{name: '20-day average', color: BLUE, values: m}], hold: i => m[i] !== null && c[i] > m[i]}; }},
+    trend50: {make: c => { const m = mean(c, 50); return {lines: [{name: '50-day average', color: BLUE, values: m}], hold: i => m[i] !== null && c[i] > m[i]}; }},
+    bands: {make: c => {
+      const m = mean(c, 20), sd = c.map((_, i) => i < 19 ? null : 2 * Math.sqrt(c.slice(i - 19, i + 1).reduce((a, b) => a + (b - m[i]) ** 2, 0) / 20)), low = m.map((v, i) => v === null ? null : v - sd[i]);
+      return {lines: [{name: '20-day average', color: BLUE, values: m}, {name: 'Lower band', color: PLUM, values: low}], hold: (i, held) => m[i] !== null && (held ? c[i] < m[i] : c[i] < low[i])};
+    }},
+    hold: {make: () => ({lines: [], hold: () => true})}
+  };
+  const WHY = {trend20: ['Closed above the 20-day average', 'Closed below the 20-day average'], trend50: ['Closed above the 50-day average', 'Closed below the 50-day average'],
+    bands: ['Closed below the lower band', 'Closed back at the 20-day average'], hold: ['Bought on the first day and kept', '']};
+
+  function simulate(file, names, rule, cap, stop) {
+    const first = file.dates.findIndex(d => d >= '2026-01-01'), made = {}, held = {}, trades = [], value = file.dates.map(() => null), invested = [];
+    let cash = 100000, costs = 0;
+    const size = Math.min(cap, 1 / names.length), price = (n, i, k = 3) => file.prices[n][i][k];
+    names.forEach(n => { made[n] = RULES[rule].make(file.prices[n].map(r => r[3])); });
+    const worth = i => cash + names.reduce((t, n) => t + (held[n] ? held[n].shares * price(n, i) : 0), 0);
+    const sell = (n, i, at, why, stopped) => { const {shares} = held[n], fee = shares * at * .0005; cash += shares * at - fee; costs += fee; delete held[n]; trades.push({i, n, side: 'sell', shares, price: at, share: 0, why, stop: stopped}); };
+    for (let i = first; i < file.dates.length; i++) {
+      const out = new Set();
+      names.forEach(n => {
+        if (!held[n]) return;
+        const line = held[n].price * (1 - stop);
+        if (stop && i > held[n].i && price(n, i, 2) <= line) { sell(n, i, Math.min(line, price(n, i, 0)), `Fell ${stop * 100}% below the buy price`, true); out.add(n); }
+        else if (!made[n].hold(i, true)) sell(n, i, price(n, i), WHY[rule][1]);
+      });
+      names.forEach(n => {
+        if (held[n] || out.has(n) || !made[n].hold(i, false)) return;
+        if (rule === 'hold' && trades.some(t => t.n === n)) return;
+        const at = price(n, i), total = worth(i), shares = Math.floor(Math.min(total * size, cash / 1.0005) / at); if (shares < 1) return;
+        cash -= shares * at * 1.0005; costs += shares * at * .0005; held[n] = {shares, price: at, i};
+        trades.push({i, n, side: 'buy', shares, price: at, share: shares * at / total, why: WHY[rule][0]});
+      });
+      value[i] = worth(i); invested.push(1 - cash / value[i]);
+    }
+    let peak = 0, fall = 0; value.forEach(v => { if (v === null) return; peak = Math.max(peak, v); fall = Math.min(fall, v / peak - 1); });
+    return {first, value, trades, costs, fall, made, cash: 1 - invested.reduce((a, b) => a + b) / invested.length, end: value.at(-1)};
+  }
+
+  document.querySelectorAll('[data-try-rule]').forEach(root => near(root, () => load('assets/prices-2026.json').then(file => {
+    const pick = s => root.querySelector(s), stocks = [...root.querySelectorAll('[data-stock]')], tabs = pick('[data-tabs]');
+    const chart = new MarketChart(pick('[data-chart]'), {label: 'Daily candles with the rule’s buys and sells', ranges: [['6 months', 126], ['3 months', 63], ['All of 2026', 251]]});
+    let shown = null;
+    const update = () => {
+      const names = stocks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.stock);
+      if (!names.includes(shown)) shown = names[0];
+      const rule = pick('[data-rule]').value, cap = +pick('[data-cap]').value, stop = +pick('[data-stop]').value;
+      const r = simulate(file, names, rule, cap, stop), kept = simulate(file, names, 'hold', cap, 0), i0 = r.first, rows = file.prices[shown], col = n => rows.slice(i0).map(x => x[n]);
+      tabs.replaceChildren(...(names.length > 1 ? names : []).map(n => { const b = el('button', n); b.type = 'button'; b.setAttribute('aria-pressed', String(n === shown)); b.addEventListener('click', () => { shown = n; update(); }); return b; }));
+      tabs.parentElement.hidden = names.length < 2;
+      const lines = [{name: 'Your rule', color: BLUE, values: r.value.slice(i0)}]; if (rule !== 'hold') lines.unshift({name: 'Bought and kept', color: SOFT, dash: '5 4', values: kept.value.slice(i0)});
+      chart.set({name: shown, dates: file.dates.slice(i0), open: col(0), high: col(1), low: col(2), close: col(3), volume: col(4), lines: r.made[shown].lines.map(l => ({...l, values: l.values.slice(i0)})),
+        marks: r.trades.filter(t => t.n === shown).map(t => ({at: t.i - i0, side: t.side, stop: t.stop, text: `${t.side === 'buy' ? 'Bought' : 'Sold'} ${num(t.shares, 0)} shares at $${num(t.price)}. ${t.why}.`})),
+        value: {title: 'Whole account, from $100,000', lines}});
+      const put = (k, v) => { pick(`[data-out=${k}]`).textContent = v; }, money = v => '$' + num(v, 0);
+      put('end', money(r.end)); put('kept', money(kept.end)); put('fall', `−${num(-r.fall * 100, 1)}%`); put('cash', num(r.cash * 100, 0) + '%'); put('trades', num(r.trades.length, 0)); put('costs', money(r.costs));
+      const gap = r.end - kept.end;
+      put('said', rule === 'hold' ? `Buying on the first day and keeping the shares ended 2026 at ${money(r.end)}.` : Math.abs(gap) < 1 ? 'The rule and simply keeping the shares ended level.' : `The rule ended 2026 ${money(Math.abs(gap))} ${gap > 0 ? 'ahead of' : 'behind'} buying the same stocks and keeping them.${gap > 0 ? ' One year is not proof that it works.' : ''}`);
+      fillTable(pick('[data-trade-table]'), r.trades.map(t => [day(file.dates[t.i]), t.n, t.side === 'buy' ? 'Bought' : 'Sold', t.shares, t.price, t.share, t.why]));
+    };
+    stocks.forEach(b => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      if (on && stocks.filter(x => x.getAttribute('aria-pressed') === 'true').length === 1) return;
+      b.setAttribute('aria-pressed', String(!on)); update();
+    }));
+    root.querySelectorAll('select').forEach(s => s.addEventListener('change', update));
+    update();
+  }).catch(failed(root.querySelector('[data-chart]')))));
 })();

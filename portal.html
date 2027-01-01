@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Trading Demos: Risk Limits and Replays | AlphaWeave</title>
-<meta content="Set up a sample research run, generate a trade blotter, replay decisions and see what risk limits refused. The demo runs entirely in your browser." name="description"/>
+<meta content="Pick stocks, a trading rule and a stop, and see every trade it would have made on real 2026 prices. Then follow a run where a live AI proposed the change." name="description"/>
 <link href="assets/alphaweave-brand-mark.svg?v=brand-colors-2" rel="icon"/>
 <link href="site.css?v=20261222-webp" rel="stylesheet"/>
 <link href="site-header.css?v=4" rel="stylesheet"/><link href="light-theme.css?v=3" rel="stylesheet"/>
@@ -14,20 +14,21 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="AlphaWeave Capital"/>
 <meta property="og:title" content="Trading Demos: Risk Limits and Replays | AlphaWeave"/>
-<meta property="og:description" content="Set up a sample research run, generate a trade blotter, replay decisions and see what risk limits refused. The demo runs entirely in your browser."/>
+<meta property="og:description" content="Pick stocks, a trading rule and a stop, and see every trade it would have made on real 2026 prices. Then follow a run where a live AI proposed the change."/>
 <meta property="og:url" content="https://alphaweavecapital.com/portal.html"/>
 <meta property="og:image" content="https://alphaweavecapital.com/assets/alphaweave-share.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta property="og:image:alt" content="AlphaWeave assistant comparing asset and strategy choices"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://alphaweavecapital.com/#organization", "name": "AlphaWeave Capital", "url": "https://alphaweavecapital.com/", "logo": "https://alphaweavecapital.com/assets/alphaweave-brand.svg?v=brand-colors-2"}, {"@type": "WebSite", "@id": "https://alphaweavecapital.com/#website", "name": "AlphaWeave Capital", "url": "https://alphaweavecapital.com/", "publisher": {"@id": "https://alphaweavecapital.com/#organization"}}, {"@type": "WebPage", "@id": "https://alphaweavecapital.com/portal.html#webpage", "url": "https://alphaweavecapital.com/portal.html", "name": "Trading Demos: Risk Limits and Replays | AlphaWeave", "description": "Set up a sample research run, generate a trade blotter, replay decisions and see what risk limits refused. The demo runs entirely in your browser.", "isPartOf": {"@id": "https://alphaweavecapital.com/#website"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://alphaweavecapital.com/#organization", "name": "AlphaWeave Capital", "url": "https://alphaweavecapital.com/", "logo": "https://alphaweavecapital.com/assets/alphaweave-brand.svg?v=brand-colors-2"}, {"@type": "WebSite", "@id": "https://alphaweavecapital.com/#website", "name": "AlphaWeave Capital", "url": "https://alphaweavecapital.com/", "publisher": {"@id": "https://alphaweavecapital.com/#organization"}}, {"@type": "WebPage", "@id": "https://alphaweavecapital.com/portal.html#webpage", "url": "https://alphaweavecapital.com/portal.html", "name": "Trading Demos: Risk Limits and Replays | AlphaWeave", "description": "Pick stocks, a trading rule and a stop, and see every trade it would have made on real 2026 prices. Then follow a run where a live AI proposed the change.", "isPartOf": {"@id": "https://alphaweavecapital.com/#website"}}]}</script>
 <link href="mobile.css?v=1" rel="stylesheet"/>
-<link href="demo-help.css?v=1" rel="stylesheet"/>
 <link rel="stylesheet" href="button-controls.css?v=1"/>
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
 <link rel="stylesheet" href="assistant.css?v=3"/>
+<link rel="stylesheet" href="prompts.css?v=1"/>
+<link href="market-chart.css?v=2" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -51,19 +52,19 @@
 <section class="hero compact" style="--hero-image: var(--stock-analytics-dashboard)">
 <div class="container">
 <p class="eyebrow">Browser demo portal</p>
-<h1>Try the governed allocation workflow before enterprise integration.</h1>
-<p class="lede">The demo portal shows how a customer account can configure a research run, check licensed modules, generate a sample blotter, replay decisions, and see usage records. The public website version runs entirely in the browser for preview.</p>
+<h1>Try a rule on real past prices, then see what the AI did.</h1>
+<p class="lede">Pick stocks, a rule and a stop, and see each trade on a real chart. Then follow a recorded run in which a live AI proposed a change to a losing strategy.</p>
 <div class="hero-actions">
-<a class="button" href="#demo-portal">Try run setup</a>
+<a class="button" href="#demo-portal">Try a rule</a>
 <a class="button secondary" data-content-icon="workflow" href="platform.html"><svg aria-hidden="true" class="action-icon" data-icon="workflow" focusable="false" viewBox="0 0 24 24"><path d="M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M9 6h9v9"></path></svg>View platform</a>
 </div>
 </div>
 </section>
 <section class="section value-ribbon">
 <div class="container ribbon-grid">
-<div><span>Customer account</span><strong>Show organization, role, scopes, and enabled modules.</strong></div>
-<div><span>Governed run</span><strong>Configure assets, strategies, risk posture, and AI/PSM controls.</strong></div>
-<div><span>Replay evidence</span><strong>View run summary, trade events, weights, and usage metering.</strong></div>
+<div><span>Try a rule</span><strong>Real 2026 prices, with costs, cash and every trade shown.</strong></div>
+<div><span>Follow the AI</span><strong>One proposed change, tested on prices it was not given results for.</strong></div>
+<div><span>See what was refused</span><strong>Recorded runs where a limit or a failed test said no.</strong></div>
 </div>
 </section>
 <section class="section aw-examples" id="recorded-replays" aria-labelledby="replays-title">
@@ -71,7 +72,7 @@
 <div class="section-heading">
 <p class="eyebrow">Recorded replays</p>
 <h2 id="replays-title">Each one ends with what was refused, and why.</h2>
-<p>What recorded paper runs showed, on cached historical prices. The allocation demos you can launch yourself follow below.</p>
+<p>What recorded paper runs showed, on cached historical prices. A rule you can try yourself follows below.</p>
 </div>
 <div class="aw-grid2">
 <div class="aw-card"><span class="aw-chip red">Risk decides</span><h3>A daily loss limit overrules the AI</h3><p class="aw-out">The account locks after a $500 daily loss, the next order is refused, and a stop overrules an AI buy proposal.</p><div class="aw-links"><a href="skills.html#limits">Read about the limits</a></div></div>
@@ -81,182 +82,49 @@
 </div>
 </div>
 </section>
-<section class="section" id="demo-portal">
+<section class="section pr-section" id="demo-portal">
 <div class="container">
 <div class="section-heading">
-<p class="eyebrow">Demo workspace</p>
-<h2>Build a sample allocation run and inspect the records behind it.</h2>
-<p>This is a preview that runs in your browser and shows made-up results, not a backtest on market data. A private deployment connects the same operating flow to the AlphaWeave control database, auth config, run database, assistant, and worker queue.</p>
+<p class="eyebrow">Try a rule</p>
+<h2>Pick the stocks and the rule. See every trade it would have made.</h2>
+<p>Real 2026 prices, worked out in your browser. Fixed rules decide every trade here; no AI takes part.</p>
 </div>
-<div class="portal-shell" data-demo-portal="">
-<aside class="portal-sidebar">
-<div class="portal-account">
-<span>Signed in as</span>
-<strong data-portal-user="">demo-admin@alphaweave</strong>
-<em data-portal-org="">organization: asset-manager-demo</em>
+<div class="ai-stop try-rule" data-try-rule="">
+<div class="ai-stop-picks">
+<div role="group" aria-label="Stocks"><span>Stocks</span><button type="button" data-stock="AAPL" aria-pressed="true">AAPL</button><button type="button" data-stock="TSLA" aria-pressed="true">TSLA</button><button type="button" data-stock="MSFT" aria-pressed="false">MSFT</button><button type="button" data-stock="NVDA" aria-pressed="false">NVDA</button><button type="button" data-stock="COIN" aria-pressed="false">COIN</button></div>
+<label>Rule<select data-rule=""><option value="trend20" selected="">Hold while above the 20-day average</option><option value="trend50">Hold while above the 50-day average</option><option value="bands">Buy a sharp dip, sell at the average</option><option value="hold">Buy once and keep</option></select></label>
+<label>Most in one stock<select data-cap=""><option value="0.1">10% of the account</option><option value="0.25" selected="">25% of the account</option><option value="0.5">50% of the account</option></select></label>
+<label>Stop<select data-stop=""><option value="0" selected="">No stop</option><option value="0.05">5% below the buy price</option><option value="0.1">10% below the buy price</option></select></label>
 </div>
-<div aria-label="Demo portal sections" class="portal-menu" role="tablist">
-<button class="is-active" data-portal-view="setup" type="button">Run setup</button>
-<button data-portal-view="runs" type="button">Saved runs</button>
-<button data-portal-view="replay" type="button">Trade replay</button>
-<button data-portal-view="usage" type="button">Usage and billing</button>
+<div><div class="try-tabs ai-stop-picks"><div data-tabs="" role="group" aria-label="Stock shown in the chart"></div></div><div data-chart=""></div>
+<ul class="ai-stop-key"><li><i></i>Buy</li><li><i class="sell"></i>Sell: the rule</li><li><i class="stop"></i>Sell: the stop</li></ul></div>
+<div class="ai-stop-side">
+<table><tbody>
+<tr><th scope="row">Your rule ended at</th><td data-out="end"></td></tr>
+<tr><th scope="row">Bought and kept</th><td data-out="kept"></td></tr>
+<tr><th scope="row">Worst fall</th><td data-out="fall"></td></tr>
+<tr><th scope="row">Average in cash</th><td data-out="cash"></td></tr>
+<tr><th scope="row">Buys and sells</th><td data-out="trades"></td></tr>
+<tr><th scope="row">Trading costs</th><td data-out="costs"></td></tr>
+</tbody></table>
+<p class="ai-stop-said" data-out="said" aria-live="polite"></p>
+<p>In the app you can type a rule like this to the Assistant, test it, and ask a live AI to correct it if it loses. <a style="text-decoration:underline" href="assistant.html#ai-fix">See that run</a></p>
 </div>
-<div class="portal-entitlements">
-<span>Enabled modules</span>
-<label><input checked="" data-portal-module="backtest" type="checkbox"/> Backtest</label>
-<label><input checked="" data-portal-module="ai_psm" type="checkbox"/> AI/PSM</label>
-<label><input checked="" data-portal-module="policy" type="checkbox"/> Policy simulator</label>
-<label><input checked="" data-portal-module="paper" type="checkbox"/> Paper trade replay</label>
-<label><input data-portal-module="live" type="checkbox"/> Live trading governance</label>
+<div style="grid-column:1/-1"><h3 style="margin-top:36px">Every trade, newest first</h3>
+<div class="trade-table" tabindex="0" role="region" aria-label="Every trade"><table><thead><tr><th scope="col">Date</th><th scope="col">Stock</th><th scope="col">What happened</th><th scope="col">Shares</th><th scope="col">Price</th><th scope="col">Share of account</th><th scope="col">Why</th></tr></thead><tbody data-trade-table=""></tbody></table></div></div>
 </div>
-</aside>
-<section class="portal-main">
-<div class="portal-view is-active" data-portal-panel="setup">
-<div class="portal-card">
-<div class="portal-card-heading">
-<span>Run setup</span>
-<strong>Configure the sample allocation run.</strong>
-</div>
-<div class="portal-form-grid">
-<label>
-<span>Run name</span>
-<input data-portal-run-name="" value="Demo AI allocation review"/>
-</label>
-<label>
-<span>Run type</span>
-<select data-portal-run-type="">
-<option value="sample_backtest">Sample backtest</option>
-<option value="paper_trade_scheduler">Paper trade replay</option>
-</select>
-</label>
-<div class="control-block portal-picker-block">
-<span class="control-label">Candidate assets</span>
-<div class="asset-picker portal-picker" data-portal-asset-picker="">
-<button class="is-active" data-help="Include NVDA in the preview run's candidate asset universe." data-portal-asset="NVDA" type="button">NVDA</button>
-<button class="is-active" data-help="Include COIN in the candidate universe and replay weight output." data-portal-asset="COIN" type="button">COIN</button>
-<button data-help="Include MSFT as a candidate that may become active in the generated replay." data-portal-asset="MSFT" type="button">MSFT</button>
-<button data-help="Include AAPL as a candidate for asset switching and paper replay." data-portal-asset="AAPL" type="button">AAPL</button>
-<button data-help="Include TSLA as a candidate; selection depends on target active assets." data-portal-asset="TSLA" type="button">TSLA</button>
-<button data-help="Include GOOGL in the configured asset count and run payload." data-portal-asset="GOOGL" type="button">GOOGL</button>
-<button data-help="Include AMD in the preview candidate universe." data-portal-asset="AMD" type="button">AMD</button>
-<button data-help="Include AMZN in the replay-ready demo request." data-portal-asset="AMZN" type="button">AMZN</button>
-</div>
-</div>
-<div class="control-block portal-picker-block">
-<span class="control-label">Candidate strategies</span>
-<div class="asset-picker portal-picker" data-portal-strategy-picker="">
-<button class="is-active" data-help="Include momentum as a candidate strategy for the run." data-portal-strategy="momentum" type="button">Momentum</button>
-<button class="is-active" data-help="Include MACD crossover as a candidate strategy." data-portal-strategy="macd_crossover" type="button">MACD</button>
-<button data-help="Include RSI as a candidate strategy in the configured strategy count." data-portal-strategy="rsi_strategy" type="button">RSI</button>
-<button data-help="Include Bollinger bands as a candidate strategy." data-portal-strategy="bollinger_bands" type="button">Bollinger</button>
-<button data-help="Include buy and hold as an incumbent or fallback strategy candidate." data-portal-strategy="buy_and_hold" type="button">Buy and hold</button>
-</div>
-</div>
-<label>
-<span>Target active assets</span>
-<select data-portal-target-assets="">
-<option value="1">1 asset</option>
-<option selected="" value="2">2 assets</option>
-<option value="3">3 assets</option>
-<option value="4">4 assets</option>
-</select>
-</label>
-<label>
-<span>Risk posture</span>
-<select data-portal-risk="">
-<option value="balanced">Balanced</option>
-<option value="risk_off">Risk-off</option>
-<option value="press">Press winners</option>
-</select>
-</label>
-<label>
-<span>Granularity</span>
-<select data-portal-granularity="">
-<option value="6h">6h</option>
-<option value="1d">1d</option>
-<option value="15m">15m</option>
-</select>
-</label>
-</div>
-<button class="button portal-run-button" data-portal-run="" type="button">Generate sample run</button>
-</div>
-<div class="portal-status-grid">
-<div><span>Entitlement check</span><strong data-portal-entitlement="">Status pending</strong></div>
-<div><span>Decision modules</span><strong data-portal-module-summary="">Backtest / AI/PSM / Policy / Paper</strong></div>
-<div><span>Configured breadth</span><strong data-portal-counts="">2 assets / 2 strategies / 1 sleeve</strong></div>
-</div>
-</div>
-<div class="portal-view" data-portal-panel="runs">
-<div class="portal-card">
-<div class="portal-card-heading">
-<span>Saved runs</span>
-<strong>Review generated demo runs.</strong>
-</div>
-<div class="portal-run-list" data-portal-run-list=""></div>
-</div>
-</div>
-<div class="portal-view" data-portal-panel="replay">
-<div class="portal-card">
-<div class="portal-card-heading">
-<span>Trade replay</span>
-<strong data-portal-replay-title="">No run selected</strong>
-</div>
-<div class="portal-kpis">
-<div><span>Return</span><strong data-portal-return="">0.00%</strong></div>
-<div><span>Max drawdown</span><strong data-portal-drawdown="">0.00%</strong></div>
-<div><span>Final PSM</span><strong data-portal-psm="">1.00</strong></div>
-<div><span>Risk-capped weights</span><strong data-portal-weights="">None</strong></div>
-</div>
-<div aria-label="Demo portal replay path" class="demo-chart portal-chart">
-<svg aria-labelledby="portal-chart-title" role="img" viewbox="0 0 640 180">
-<title id="portal-chart-title">Demo portal replay path</title>
-<g class="demo-grid">
-<line x1="36" x2="616" y1="36" y2="36"></line>
-<line x1="36" x2="616" y1="86" y2="86"></line>
-<line x1="36" x2="616" y1="136" y2="136"></line>
-</g>
-<polyline data-portal-line="" points="36,120 180,108 324,78 468,88 616,52"></polyline>
-<g data-portal-markers=""></g>
-</svg>
-</div>
-<div class="demo-blotter-wrap">
-<table class="demo-blotter">
-<thead>
-<tr><th>Time</th><th>Asset</th><th>Strategy</th><th>Event</th><th>Action</th><th>PSM</th><th>Weight</th><th>Reason</th></tr>
-</thead>
-<tbody data-portal-events=""></tbody>
-</table>
-</div>
-</div>
-</div>
-<div class="portal-view" data-portal-panel="usage">
-<div class="portal-card">
-<div class="portal-card-heading">
-<span>Usage and billing controls</span>
-<strong>See what a control DB usage report would meter.</strong>
-</div>
-<div class="portal-usage-grid">
-<div><span>Backtest runs</span><strong data-usage-runs="">0</strong></div>
-<div><span>Configured assets</span><strong data-usage-assets="">0</strong></div>
-<div><span>Configured strategies</span><strong data-usage-strategies="">0</strong></div>
-<div><span>Dashboard views</span><strong data-usage-views="">0</strong></div>
-</div>
-<div class="portal-code" data-usage-json="">{}</div>
-</div>
-</div>
-</section>
-</div>
+<p class="pr-note">Prices: <a href="https://finance.yahoo.com/">Yahoo Finance</a>, January 2 to December 31, 2026, adjusted for splits; dividends are left out. Starts with $100,000. Trades at the day’s close, except stops. Each buy or sell costs 0.05%. Five well-known stocks are offered, which flatters most rules. This is a small copy for the website, not the app itself. Research only, not investment advice. Past results do not predict future ones.</p>
 </div>
 </section>
 <section class="section" id="trade-blotter-demo"><div class="container">
-<div class="section-heading"><p class="eyebrow">Trade-event replay</p>
-<h2>Follow simulated trades through a market regime.</h2>
-<p>The run setup preview above demonstrates configuring and saving a sample run. This separate blotter demo focuses on stepping through simulated trade events, position changes, and risk-capped weights.</p></div>
-<a class="button" href="trade-blotter.html">Open trade blotter demo</a>
+<div class="section-heading"><p class="eyebrow">Trade blotter</p>
+<h2>Follow a run where the AI proposed the change.</h2>
+<p>A recorded run, day by day: the losing strategy, the stop a live AI proposed, the test on prices kept back, and every trade.</p></div>
+<a class="button" href="trade-blotter.html">Open the trade blotter</a>
 </div></section>
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav><nav class="footer-links footer-more" aria-label="More about the platform"><span class="footer-more-title">More about the platform</span><a href="product.html">Product</a><a href="how-it-works.html">How it works</a><a href="architecture.html">Architecture</a><a href="pipeline.html">Pipeline and reports</a><a href="market-neutral.html">Market-neutral</a><a href="trade-blotter.html">Trade blotter</a></nav></div></footer>
-<script src="site.js?v=20260928-media"></script>
-<script src="demo-help.js?v=1"></script>
+<script src="site.js?v=3"></script>
+<script src="market-chart.js?v=2"></script>
 </body>
 </html>
