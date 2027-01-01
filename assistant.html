@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assistant.css?v=3"/>
 <link rel="stylesheet" href="prompts.css?v=1"/>
 <link rel="stylesheet" href="chats.css?v=1"/>
+<link href="market-chart.css?v=1" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header aw-site-header">
@@ -447,7 +448,7 @@ What you must complete in the interface: review and confirm prepared saves, laun
 <p class="ch-note">Recorded from the app on December 24, 2026, and shortened to its own words. Sample data and made-up prices, except where a sample run or walkthrough replays saved daily prices or public filings. No AI model was connected, so these answers come from fixed calculations and lookups. Research only. Nothing shown here places or approves a trade.</p>
 </div>
 </section>
-<section class="section band aw-examples" aria-labelledby="examples-title">
+<section class="section band aw-examples" id="examples" aria-labelledby="examples-title">
 <div class="container">
 <div class="section-heading">
 <p class="eyebrow">What you can ask</p>
@@ -462,12 +463,17 @@ What you must complete in the interface: review and confirm prepared saves, laun
 <div class="aw-group"><h3>Propose</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Backtest an idea</span><p class="aw-ask">“Backtest a 5/13 moving-average crossover on AAPL and MSFT with five basis points of cost.”</p><span class="aw-chip">prepared run</span><span class="aw-chip">edge against costs</span><p class="aw-out">A prepared backtest. It starts only when you confirm it.</p></div>
 <div class="aw-card"><span class="aw-chip">Size a position</span><p class="aw-ask">“Why was the proposed size cut in the risk replay?”</p><span class="aw-chip red">half-Kelly cap</span><span class="aw-chip red">volatility limit</span><p class="aw-out">The half-Kelly cap cut the proposed exposure from 50% to 12.5% of capital.</p></div>
-<div class="aw-card"><span class="aw-chip">Copy a fund, then try to improve it</span><p class="aw-ask">“Rebuild ARK's latest public holdings and propose an improvement.”</p><span class="aw-chip">public 13F filings</span><span class="aw-chip red">held-back test</span><p class="aw-out">Only part of the fund can be matched, so the copy is partial. The proposed improvement failed its held-back test and was not promoted.</p></div>
+<div class="aw-card" id="fund-example"><span class="aw-chip">Copy a fund, then try to improve it</span><p class="aw-ask">“Rebuild ARK's latest public holdings and propose an improvement.”</p><span class="aw-chip">public 13F filings</span><span class="aw-chip red">held-back test</span><p class="aw-out">Only part of the fund can be matched, so the copy is partial. The proposed improvement failed its held-back test and was not promoted. Also try “Rebuild OEF from its holdings” and “Improve OEF”.</p><a class="aw-watch" href="#chat-ark">See the recorded answer</a></div>
 </div></div>
 <div class="aw-group"><h3>Strategies</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Write a rule in words</span><p class="aw-ask">“Buy AAPL when Momentum says buy and RSI($close, 14) &lt; 70, sell when it says sell.”</p><span class="aw-chip">built-in strategy</span><span class="aw-chip">formula</span><p class="aw-out">The rule read back in plain words. It asks for what is missing, such as a stop, then tests the rule on past prices. One rule can mix formulas with the app’s built-in Python strategies. Fixed rules read the sentence, not an AI model.</p></div>
 <div class="aw-card"><span class="aw-chip">Bring your own Python</span><p class="aw-ask">“Test my own Python strategy.”</p><span class="aw-chip red">walled off</span><span class="aw-chip red">never live</span><p class="aw-out">You choose the file, then check, save and test it. It runs without access to your accounts, keys, files or the internet, and it is not sent to an AI model. It can be used in backtests, simulations and paper runs.</p></div>
 <div class="aw-card"><span class="aw-chip">Change settings and turn on switching</span><p class="aw-ask">“Change momentum to look back 20 days and turn on asset switching.”</p><span class="aw-chip">copy of an earlier backtest</span><p class="aw-out">The change on a copy, ready for you to confirm. The comparison with the original shows when each run switched and why.</p></div>
+</div></div>
+<div class="aw-group" id="portfolio-example"><h3>Your portfolio</h3><div class="aw-grid3">
+<div class="aw-card"><span class="aw-chip">Review it</span><p class="aw-ask">“Review my portfolio.”</p><span class="aw-chip">your holdings</span><p class="aw-out">What you hold, what it is worth and what needs a look first. Calculated from your records, not written by an AI.</p></div>
+<div class="aw-card"><span class="aw-chip">Find the weak spot</span><p class="aw-ask">“What would hurt this portfolio most?”</p><span class="aw-chip">past prices</span><p class="aw-out">The falls and concentrations that would cost the most, in dollars.</p></div>
+<div class="aw-card"><span class="aw-chip">Challenge the weights</span><p class="aw-ask">“Do my weights beat equal weights?”</p><span class="aw-chip red">prices kept back</span><p class="aw-out">Your weights against simple alternatives on days they were not chosen on. In the sample portfolio, equal weights did better.</p><a class="aw-watch" href="platform.html#markets">See the screen</a></div>
 </div></div>
 <div class="aw-group"><h3>Risk and limits</h3><div class="aw-grid3">
 <div class="aw-card"><span class="aw-chip">Day-trading limits</span><p class="aw-ask">“How much can I still lose today before my limits lock?”</p><span class="aw-chip red">daily loss lock</span><span class="aw-chip red">regular hours</span><p class="aw-out">It points you to your limits page. The Assistant cannot read or change limits; only the account owner or an administrator can.</p><a class="aw-watch" href="platform.html#answer-tlt-refused">See a limit refuse a trade</a></div>
@@ -565,6 +571,175 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <p class="pr-more"><a href="platform.html#risk-decides">See what happens when a limit is already full</a></p>
 </div>
 </section>
+<section class="section pr-section" id="change-one-thing" aria-labelledby="change-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Try a version</p>
+<h2 id="change-title">Change one thing in the question. The answer changes too.</h2>
+<p>Same made-up stock, same $100,000 account. Pick a version.</p>
+</div>
+<div class="pr-grid pr-picker" data-prompt-picker>
+<!-- prompt-cards:picker -->
+<article class="pr-card pr-type-size" id="answer-acme-plain" data-label="The trade">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I <mark>risk 1%</mark> of a $100,000 account, ACME entry 50, stop 48, target 56?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><strong>500</strong><span>ACME shares</span></p><p class="pr-reason">$1,000 of risk at $2.00 a share gives 500 shares.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li class="pr-on"><span class="pr-row"><span>Risk budget (decides)</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:25.0%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>2,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$1,000</dd></div><div><dt>Gain at the target</dt><dd>$3,000</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$25,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">ACME: 500 shares, decided by risk budget.
+
+• Risk budget: $1,000.00
+• Risk per unit, with costs: $2.00
+• Position value: $25,000.00 (25.0% of the portfolio)
+• Loss at the stop: $1,000.00; gain at the target: $3,000.00
+• Reward-to-risk: 3.00; estimated costs: $0.00
+• Size before costs: 500 shares
+
+A price gap can lose more than the stop.
+
+Largest size each limit allows
+
+• Risk budget: 500 shares (decides)
+• Cash available: 2,000 shares
+• Position cap: Not checked: no account chosen.
+• Gross exposure cap: Not checked: no account chosen.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-size" id="answer-acme-cost" data-label="Add trading costs">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $100,000 account, ACME entry 50, stop 48, target 56, <mark>cost 0.25</mark>?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>500</s><strong>444</strong><span>ACME shares</span></p><p class="pr-reason">A round-trip cost of $0.25 raises the risk to $2.25 a share, so the same budget buys fewer shares.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li class="pr-on"><span class="pr-row"><span>Risk budget (decides)</span><span>444 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:22.3%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>1,990 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$999</dd></div><div><dt>Gain at the target</dt><dd>$2,553</dd></div><div><dt>Reward-to-risk</dt><dd>2.56</dd></div><div><dt>Position value</dt><dd>$22,200</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">ACME: 444 shares, decided by risk budget.
+
+• Risk budget: $1,000.00
+• Risk per unit, with costs: $2.25
+• Position value: $22,200.00 (22.2% of the portfolio)
+• Loss at the stop: $999.00; gain at the target: $2,553.00
+• Reward-to-risk: 2.56; estimated costs: $111.00
+• Size before costs: 500 shares
+
+A price gap can lose more than the stop.
+
+Largest size each limit allows
+
+• Risk budget: 444 shares (decides)
+• Cash available: 1,990 shares
+• Position cap: Not checked: no account chosen.
+• Gross exposure cap: Not checked: no account chosen.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-size" id="answer-acme-cash" data-label="Less cash">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $100,000 account, ACME entry 50, stop 48, target 56, <mark>cash 15,000</mark>?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>500</s><strong>300</strong><span>ACME shares</span></p><p class="pr-reason">$15,000 buys 300 shares at $50, so cash sets the size.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Cash available (decides)</span><span>300 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:60.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$600</dd></div><div><dt>Gain at the target</dt><dd>$1,800</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$15,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">ACME: 300 shares, decided by cash available.
+
+• Risk budget: $1,000.00
+• Risk per unit, with costs: $2.00
+• Position value: $15,000.00 (15.0% of the portfolio)
+• Loss at the stop: $600.00; gain at the target: $1,800.00
+• Reward-to-risk: 3.00; estimated costs: $0.00
+• Size before costs: 500 shares
+
+A price gap can lose more than the stop.
+
+Largest size each limit allows
+
+• Risk budget: 500 shares
+• Cash available: 300 shares (decides)
+• Position cap: Not checked: no account chosen.
+• Gross exposure cap: Not checked: no account chosen.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<article class="pr-card pr-type-size" id="answer-acme-tight" data-label="A very tight stop">
+<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $100,000 account, ACME entry 50, <mark>stop 49.90, target 52</mark>?</h3></div>
+<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>10,000</s><strong>2,000</strong><span>ACME shares</span></p><p class="pr-reason">The risk budget alone would allow 10,000 shares. Cash stops it at 2,000, which is the whole account in one stock. No portfolio was chosen here, so no position cap was checked.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>10,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Cash available (decides)</span><span>2,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:20.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$200</dd></div><div><dt>Gain at the target</dt><dd>$4,000</dd></div><div><dt>Reward-to-risk</dt><dd>20.00</dd></div><div><dt>Position value</dt><dd>$100,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<details><summary>Show the full answer</summary><p class="pr-full">ACME: 2,000 shares, decided by cash available.
+
+• Risk budget: $1,000.00
+• Risk per unit, with costs: $0.10
+• Position value: $100,000.00 (100.0% of the portfolio)
+• Loss at the stop: $200.00; gain at the target: $4,000.00
+• Reward-to-risk: 20.00; estimated costs: $0.00
+• Size before costs: 10,000 shares
+
+A price gap can lose more than the stop.
+
+Largest size each limit allows
+
+• Risk budget: 10,000 shares
+• Cash available: 2,000 shares (decides)
+• Position cap: Not checked: no account chosen.
+• Gross exposure cap: Not checked: no account chosen.
+• Trader limit: risk per trade: Not checked: no trader limits chosen.
+• Trader limit: largest position: Not checked: no trader limits chosen.
+• Share of daily volume: Not checked: no share of daily volume given.
+
+Similar past setups
+
+Price history is missing or more than 5 days old, so no odds are given.
+
+Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
+</article>
+<!-- /prompt-cards:picker -->
+</div>
+<p class="pr-note">Recorded from the app on December 22, 2026. Sample data and made-up prices. Research only. Nothing shown here places or approves a trade.</p>
+</div>
+</section>
+<section class="section band pr-section" id="ai-fix" aria-labelledby="ai-fix-title">
+<div class="container">
+<div class="section-heading">
+<p class="eyebrow">Live AI</p>
+<h2 id="ai-fix-title">Ask the AI to correct a losing strategy.</h2>
+<p>Write a strategy in the Assistant, test it, and if it loses money say “Let AI correct my losing strategy”. The AI proposes one change to the average, the buy or sell rule, the stop or the target. The app tests it twice, on the first dates and then on dates kept back, before you can approve it.</p>
+</div>
+<div class="ai-stop" data-ai-stop="">
+<div class="ai-stop-picks">
+<div role="group" aria-label="Choose the rules"><span>Rules</span><button type="button" data-run="stop" aria-pressed="true">With the AI’s 5% stop</button><button type="button" data-run="now" aria-pressed="false">As first written</button></div>
+<div role="group" aria-label="Choose the dates"><span>Prices</span><button type="button" data-window="unseen" aria-pressed="true">Kept back: Jul to Dec 2024</button><button type="button" data-window="earlier" aria-pressed="false">First test: Jan 2023 to Jun 2024</button></div>
+<div><button type="button" data-play="">Play it day by day</button></div>
+</div>
+<div><div data-chart=""></div>
+<ul class="ai-stop-key"><li><i></i>Buy</li><li><i class="sell"></i>Sell: closed below the average</li><li><i class="stop"></i>Sell: the AI’s 5% stop</li></ul></div>
+<div class="ai-stop-side">
+<table><thead><tr><th scope="col">These dates</th><th scope="col">As written</th><th scope="col">With stop</th></tr></thead><tbody>
+<tr><th scope="row">Gain or loss</th><td data-now-return-pct="">−2.79%</td><td data-stop-return-pct="">−1.96%</td></tr>
+<tr><th scope="row">Worst fall</th><td data-now-worst-fall-pct="">−7.10%</td><td data-stop-worst-fall-pct="">−6.28%</td></tr>
+<tr><th scope="row">Finished trades</th><td data-now-trades="">8</td><td data-stop-trades="">8</td></tr>
+</tbody></table>
+<p class="ai-stop-said" data-said="" aria-live="polite">On prices the AI was never given results for, its stop lost less. It still lost money, and 8 trades are too few to be sure.</p>
+<p>Latest trades shown:</p>
+<ul data-trades=""></ul>
+</div>
+<ul class="ai-stop-who">
+<li><b>What the live AI did</b>Read the rules and the measured losses, without the company name, dates or prices, and proposed one change: a 5% stop.</li>
+<li><b>What fixed rules did</b>Ran both versions on both sets of dates, counted every trade and cost, and wrote the verdict. The AI does not mark its own work.</li>
+<li><b>What the person did</b>Read both results and approved the change as version 2. Version 1 stays on file. Nothing is saved without that approval.</li>
+</ul>
+</div>
+<p class="pr-note">The AI’s proposal and the results come from a run recorded in the app in January 2027. The chart was redrawn with the app’s own test code on <a href="https://finance.yahoo.com/quote/BA/history/">Yahoo Finance</a> daily prices and gives the same results. It starts with $10,000, puts 25% in each trade and pays 0.05% each time it buys or sells. Research only, no orders. Past results do not predict future ones.</p>
+<p>If no AI answers within 90 seconds, the app says so and shows its own fixed-rule review instead. A change you turn down is remembered, so the next proposal can try something else.</p>
+</div>
+</section>
 <section class="section pr-section" id="learn-from-losses" aria-labelledby="losses-title">
 <div class="container">
 <div class="section-heading">
@@ -631,6 +806,8 @@ Nothing is saved yet. Approve it to save it; only you, signed in, can approve it
 </main>
 <footer class="site-footer aw-site-footer"><div class="footer-inner"><nav class="footer-links" aria-label="Footer navigation"><a href="./">Home</a><a href="assistant.html">Assistant</a><a href="skills.html">Skills</a><a href="platform.html">Platform</a><a href="pricing.html">Pricing</a><a href="podcasts.html">Podcasts</a><a href="portal.html">Demo portal</a><a href="contact.html">Contact / walkthrough</a><a href="presentation-20261222.html">For Nerds</a><a href="disclaimer.html">Disclaimer</a></nav><nav class="footer-links footer-more" aria-label="More about the platform"><span class="footer-more-title">More about the platform</span><a href="product.html">Product</a><a href="how-it-works.html">How it works</a><a href="architecture.html">Architecture</a><a href="pipeline.html">Pipeline and reports</a><a href="market-neutral.html">Market-neutral</a><a href="trade-blotter.html">Trade blotter</a></nav></div></footer>
 <script src="chats.js?v=1"></script>
+<script src="market-chart.js?v=1"></script>
+<script src="prompts.js?v=1"></script>
 <script src="site.js?v=20260928-media"></script>
 </body>
 </html>
