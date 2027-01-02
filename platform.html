@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="typography.css?v=1"/>
 <link rel="stylesheet" href="readability.css?v=1"/>
 <link rel="stylesheet" href="assistant.css?v=3"/>
-<link rel="stylesheet" href="prompts.css?v=1"/>
+<link rel="stylesheet" href="prompts.css?v=2"/>
 <link rel="stylesheet" href="markets.css?v=1"/>
 <link href="market-chart.css?v=3" rel="stylesheet"/>
 </head>
@@ -116,8 +116,8 @@
 <div class="pr-grid pr-one">
 <!-- prompt-cards:refused -->
 <article class="pr-card pr-type-refusal" id="answer-tlt-refused">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, TLT entry 100, stop 95, target 112, cash 200,000?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">TLT: no size given.</p><p class="pr-reason">The position cap allows no more TLT. The sample portfolio already holds 25%, above its 10% cap.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, TLT entry 100, stop 95, target 112, cash 200,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">No TLT shares allowed. You already hold too much.</p><p class="pr-reason">The most you can hold in one stock or fund is 10% of the portfolio. TLT is already 25%.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">TLT: no size given. Position cap allows no position.
 
 Largest size each limit allows
@@ -144,8 +144,8 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="pr-grid pr-picker" data-prompt-picker>
 <!-- prompt-cards:more-limits -->
 <article class="pr-card pr-type-size" id="answer-msft-nearly-full" data-label="Position nearly full">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, <mark>MSFT</mark> entry 400, stop 380, target 460, cash 200,000?</h3></div>
-<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>500</s><strong>25</strong><span>MSFT shares</span></p><p class="pr-reason">The risk budget allows 500. The sample portfolio already holds $90,000 of MSFT, so the 10% position cap leaves room for 25.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Position cap (decides)</span><span>25 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:5.0%"></span></span></li><li><span class="pr-row"><span>Gross exposure cap</span><span>500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$500</dd></div><div><dt>Gain at the target</dt><dd>$1,500</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$10,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, <mark>MSFT</mark> entry 400, stop 380, target 460, cash 200,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">You could risk 500 shares. The rules allow 25.</p><div class="pr-split"><div class="pr-nums"><div class="pr-num"><span>By your risk</span><strong>500</strong><small>$10,000 at risk ÷ $20 a share</small></div><div class="pr-num pr-on"><span>Allowed</span><strong>25</strong><small>MSFT shares</small></div></div><div><p class="pr-label">Why 25</p><ol class="pr-steps"><li><span>Most you can hold in one stock: 10% of $1,000,000</span><b>$100,000</b></li><li><span>MSFT you already hold</span><b>− $90,000</b></li><li><span>Room left</span><b>$10,000</b></li><li class="pr-total"><span>At $400 a share</span><b>25 shares</b></li></ol></div></div><dl class="pr-facts"><div><dt>Cost to buy</dt><dd>$10,000</dd></div><div><dt>Loss if the stop is hit</dt><dd>$500</dd></div><div><dt>Gain if the target is hit</dt><dd>$1,500</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">MSFT: 25 shares, decided by position cap.
 
 • Risk budget: $10,000.00
@@ -176,8 +176,8 @@ Price history is missing or more than 5 days old, so no odds are given.
 Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
 </article>
 <article class="pr-card pr-type-size" id="answer-xom-cash" data-label="Cash that is not there">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, XOM entry 100, stop 96, target 112, <mark>cash 500,000</mark>?</h3></div>
-<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><s><span class="pr-sr">Size before costs and limits: </span>2,500</s><strong>1,000</strong><span>XOM shares</span></p><p class="pr-reason">The full answer flags the cash: the question says $500,000, the account shows $200,000. The position cap sets the size.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li><span class="pr-row"><span>Risk budget</span><span>2,500 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:50.0%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>5,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li><li class="pr-on"><span class="pr-row"><span>Position cap (decides)</span><span>1,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:20.0%"></span></span></li><li><span class="pr-row"><span>Gross exposure cap</span><span>2,000 shares</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:40.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$4,000</dd></div><div><dt>Gain at the target</dt><dd>$12,000</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$100,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, XOM entry 100, stop 96, target 112, <mark>cash 500,000</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">You could risk 2,500 shares. The rules allow 1,000.</p><div class="pr-split"><div class="pr-nums"><div class="pr-num"><span>By your risk</span><strong>2,500</strong><small>$10,000 at risk ÷ $4 a share</small></div><div class="pr-num pr-on"><span>Allowed</span><strong>1,000</strong><small>XOM shares</small></div></div><div><p class="pr-label">Why 1,000</p><ol class="pr-steps"><li><span>Most you can hold in one stock: 10% of $1,000,000</span><b>$100,000</b></li><li class="pr-total"><span>At $100 a share</span><b>1,000 shares</b></li></ol><p class="pr-reason">It also caught a mistake: the question says $500,000 in cash, but the account shows $200,000.</p></div></div><dl class="pr-facts"><div><dt>Cost to buy</dt><dd>$100,000</dd></div><div><dt>Loss if the stop is hit</dt><dd>$4,000</dd></div><div><dt>Gain if the target is hit</dt><dd>$12,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">XOM: 1,000 shares, decided by position cap.
 
 • Risk budget: $10,000.00
@@ -212,8 +212,8 @@ Price history is missing or more than 5 days old, so no odds are given.
 Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
 </article>
 <article class="pr-card pr-type-size" id="answer-btc-size" data-label="Bitcoin">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 account, <mark>BTC</mark> entry 100,000, stop 92,000, target 124,000?</h3></div>
-<div class="pr-answer"><div class="pr-split"><div><p class="pr-label">AlphaWeave answers</p><p class="pr-size"><strong>0.625</strong><span>BTC BTC</span></p><p class="pr-reason">$5,000 of risk at $8,000 a coin gives 0.625 BTC. Coins can be split; shares are rounded down.</p></div><div><p class="pr-label">Largest size each limit allows</p><ul class="pr-limits"><li class="pr-on"><span class="pr-row"><span>Risk budget (decides)</span><span>0.625 BTC</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:6.2%"></span></span></li><li><span class="pr-row"><span>Cash available</span><span>10 BTC</span></span><span class="pr-track" aria-hidden="true"><span class="pr-bar" style="width:100.0%"></span></span></li></ul></div></div><dl class="pr-facts"><div><dt>Loss at the stop</dt><dd>$5,000</dd></div><div><dt>Gain at the target</dt><dd>$15,000</dd></div><div><dt>Reward-to-risk</dt><dd>3.00</dd></div><div><dt>Position value</dt><dd>$62,500</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 account, <mark>BTC</mark> entry 100,000, stop 92,000, target 124,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">Risking $5,000 here means 0.625 BTC.</p><div class="pr-split"><div class="pr-nums"><div class="pr-num pr-on"><span>By your risk</span><strong>0.625</strong><small>BTC</small></div></div><div><p class="pr-label">Why 0.625</p><ol class="pr-steps"><li><span>You risk 0.5% of $1,000,000</span><b>$5,000</b></li><li><span>Loss per coin, from 100,000 down to 92,000</span><b>$8,000</b></li><li class="pr-total"><span>$5,000 ÷ $8,000</span><b>0.625 BTC</b></li></ol><p class="pr-reason">Coins can be split. Shares are rounded down.</p></div></div><dl class="pr-facts"><div><dt>Cost to buy</dt><dd>$62,500</dd></div><div><dt>Loss if the stop is hit</dt><dd>$5,000</dd></div><div><dt>Gain if the target is hit</dt><dd>$15,000</dd></div></dl><p class="pr-warn">A price gap can lose more than the stop.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">BTC: 0.625 BTC, decided by risk budget.
 
 • Risk budget: $5,000.00
@@ -244,13 +244,13 @@ Price history is missing or more than 5 days old, so no odds are given.
 Advice only. This does not create an order, change a risk limit or replace the risk checks and human approval. A price gap can lose more than the stop.</p></details></div>
 </article>
 <article class="pr-card pr-type-refusal" id="answer-nvda-no-stop" data-label="No stop">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, NVDA <mark>entry 100, target 130</mark>?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">No size given yet.</p><p class="pr-reason">It asks for the stop price. Without one, there is no loss to size against.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 1% of a $1,000,000 portfolio, NVDA <mark>entry 100, target 130</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">No size yet. Where would you get out?</p><p class="pr-reason">It asks for the stop price. Without one, it can’t tell how much each share could lose.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">No size given yet. To size this trade I need the stop price. Ask on the Trade proposal page with its fields filled in, or include them, for example: &quot;What size should I trade if I risk 0.5% of a $250,000 portfolio, AAPL entry 230, stop 224, target 245?&quot;</p></details></div>
 </article>
 <article class="pr-card pr-type-refusal" id="answer-aapl-old-account" data-label="Out-of-date account">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, <mark>AAPL</mark> entry 200, stop 190, target 225, cash 200,000?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">AAPL: no size given.</p><p class="pr-reason">The account was last marked on 2026-12-17, more than 3 days before the question. It will not size from old holdings.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>What size should I trade if I risk 0.5% of a $1,000,000 portfolio, <mark>AAPL</mark> entry 200, stop 190, target 225, cash 200,000?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">No size. Your account figures are too old.</p><p class="pr-reason">The account was last updated on December 17, 2026, more than 3 days before the question. It will not work from old holdings.</p><p class="pr-who">Ask in plain words. Fixed risk rules set the size, and the AI can’t override them.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">AAPL: no size given. No size is given because some data is missing or old. Position cap: The account was last marked on 2026-12-17, more than 3 days ago. Gross exposure cap: The account was last marked on 2026-12-17, more than 3 days ago.
 
 Portfolio used: none. Trade run sample-portfolio-1 was chosen but could not be used, so no size is given.
@@ -295,8 +295,8 @@ Advice only. This does not create an order, change a risk limit or replace the r
 <div class="pr-grid pr-one pr-picker" data-prompt-picker>
 <!-- prompt-cards:volume -->
 <article class="pr-card pr-type-text" id="answer-widgt-volume" data-label="5% of volume">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at <mark>5% of average daily volume</mark>?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">10,000 shares, about $400,000.</p><p class="pr-reason">Trading in this stock has slowed. It uses the lower 20-day average of $8,000,000 a day, not the 60-day average of $10,666,667.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>How big can my WIDGT order be at <mark>5% of average daily volume</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">Up to 10,000 shares, about $400,000.</p><p class="pr-reason">That is 5% of the $8,000,000 traded on an average day. Trading has slowed, so it uses the last 20 days, not the higher 60-day average of $10,666,667.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">WIDGT: largest order at 5% of average daily dollar volume: 10,000 shares, about $400,000.
 
 • Average daily dollar volume, last 20 trading days (2026-11-24 to 2026-12-21): $8,000,000
@@ -309,8 +309,8 @@ Skill: Order size by volume (Preview, research only). It is the research version
 If a trade recorded with this skill loses money, it goes through the existing post-mortem: any change is tested out of sample and needs human approval before promotion.</p></details></div>
 </article>
 <article class="pr-card pr-type-text" id="answer-widgt-three-days" data-label="Over 3 days">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at 5% of average daily volume <mark>over 3 days</mark>?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">30,000 shares, about $1,200,000.</p><p class="pr-reason">The same 5% share, spread over 3 days.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>How big can my WIDGT order be at 5% of average daily volume <mark>over 3 days</mark>?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">Up to 30,000 shares over 3 days, about $1,200,000.</p><p class="pr-reason">That is 10,000 shares a day for 3 days: still 5% of each day’s trading.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">WIDGT: largest order at 5% of average daily dollar volume over 3 days: 30,000 shares, about $1,200,000.
 
 • Average daily dollar volume, last 20 trading days (2026-11-24 to 2026-12-21): $8,000,000
@@ -323,15 +323,15 @@ Skill: Order size by volume (Preview, research only). It is the research version
 If a trade recorded with this skill loses money, it goes through the existing post-mortem: any change is tested out of sample and needs human approval before promotion.</p></details></div>
 </article>
 <article class="pr-card pr-type-refusal" id="answer-widgt-too-much" data-label="25% of volume">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my WIDGT order be at <mark>25%</mark> of average daily volume?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">WIDGT: no order size given.</p><p class="pr-reason">This skill allows a share of daily volume from 1% to 10%. It will not calculate above that.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>How big can my WIDGT order be at <mark>25%</mark> of average daily volume?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">No size. 25% of a day’s trading is too much.</p><p class="pr-reason">This skill allows 1% to 10% of a day’s volume. It will not calculate above that.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">WIDGT: no order size given. Choose a share of daily volume from 1% to 10%, the range this skill allows.
 
 Advice only. This does not create an order, change a risk limit or replace the risk checks, which still apply to any order. Research calculation; the skill is not qualified for live trading.</p></details></div>
 </article>
 <article class="pr-card pr-type-refusal" id="answer-acme-volume" data-label="No volume data">
-<div class="pr-ask"><p class="pr-label">You ask</p><h3>How big can my ACME order be at 5% of average daily volume?</h3></div>
-<div class="pr-answer"><p class="pr-label">AlphaWeave answers</p><p class="pr-headline">ACME: no order size given.</p><p class="pr-reason">Only 0 closed daily bars were found; 60 are needed. No number is given.</p>
+<div class="pr-ask"><p class="pr-label">You ask the AI Assistant</p><h3>How big can my ACME order be at 5% of average daily volume?</h3></div>
+<div class="pr-answer"><p class="pr-label">The AI Assistant answers</p><p class="pr-headline">No size. There is no trading history to use.</p><p class="pr-reason">It needs 60 days of prices and volume, and found none. It does not guess.</p>
 <details><summary>Show the full answer</summary><p class="pr-full">ACME: no order size given. Only 0 closed daily bars were found; 60 are needed. No number is given.
 
 Advice only. This does not create an order, change a risk limit or replace the risk checks, which still apply to any order. Research calculation; the skill is not qualified for live trading.</p></details></div>
